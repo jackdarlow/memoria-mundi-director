@@ -6,11 +6,16 @@ import { runCp1Reviser } from "./cp1-reviser.js";
 import { runCp2StressTester } from "./cp2-stress-tester.js";
 import { runCp2Auditor } from "./cp2-auditor.js";
 import { runCp2Reviser } from "./cp2-reviser.js";
+import { runCp3StructuralEditor } from "./cp3-structural-editor.js";
+import { runCp3Auditor } from "./cp3-auditor.js";
+import { runCp3Reviser } from "./cp3-reviser.js";
 import type { CP0Assessment } from "../schemas/cp0.js";
 import type { CP1Discovery } from "../schemas/cp1.js";
 import type { CP2StressTest } from "../schemas/cp2.js";
+import type { CP3StructuralFreeze } from "../schemas/cp3.js";
 import type { CheckpointAudit, AuditCriterion } from "../schemas/audit.js";
 import type { QualityCriterion, QualityProfileName } from "../config/quality-rubric.js";
+import type { StructuralEscalation } from "../schemas/volume-state.js";
 
 /**
  * Production AgentRunner: calls the real OpenAI Agents SDK.
@@ -92,5 +97,46 @@ export class RealAgentRunner implements AgentRunner {
     revisionNumber: number;
   }): Promise<CP2StressTest> {
     return runCp2Reviser(options);
+  }
+
+  async runCp3StructuralEditor(options: {
+    rawCp0Text: string;
+    cp0Assessment: CP0Assessment;
+    approvedCp1: CP1Discovery;
+    approvedCp2: CP2StressTest;
+    cp2Audit: CheckpointAudit | null;
+    adjacentVolumeContext?: string;
+    structuralEscalation: StructuralEscalation | null;
+    revisionNumber: number;
+  }): Promise<CP3StructuralFreeze> {
+    return runCp3StructuralEditor(options);
+  }
+
+  async runCp3Auditor(options: {
+    rawCp0Text: string;
+    cp0Assessment: CP0Assessment;
+    approvedCp1: CP1Discovery;
+    approvedCp2: CP2StressTest;
+    cp3: CP3StructuralFreeze;
+    rubricCriteria: QualityCriterion[];
+    profile: QualityProfileName;
+    adjacentVolumeContext?: string;
+    revisionNumber: number;
+  }): Promise<CheckpointAudit> {
+    return runCp3Auditor(options);
+  }
+
+  async runCp3Reviser(options: {
+    rawCp0Text: string;
+    cp0Assessment: CP0Assessment;
+    approvedCp1: CP1Discovery;
+    approvedCp2: CP2StressTest;
+    currentCp3: CP3StructuralFreeze;
+    failedCriteria: AuditCriterion[];
+    revisionInstructions: string[];
+    adjacentVolumeContext?: string;
+    revisionNumber: number;
+  }): Promise<CP3StructuralFreeze> {
+    return runCp3Reviser(options);
   }
 }

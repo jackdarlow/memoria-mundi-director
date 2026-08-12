@@ -2,7 +2,9 @@ import type { AgentRunner } from "./agent-runner.js";
 import type { CP0Assessment } from "../schemas/cp0.js";
 import type { CP1Discovery } from "../schemas/cp1.js";
 import type { CP2StressTest } from "../schemas/cp2.js";
+import type { CP3StructuralFreeze } from "../schemas/cp3.js";
 import type { CheckpointAudit, AuditCriterion } from "../schemas/audit.js";
+import type { StructuralEscalation } from "../schemas/volume-state.js";
 import type { QualityCriterion, QualityProfileName } from "../config/quality-rubric.js";
 import { qualityRubric } from "../config/quality-rubric.js";
 
@@ -134,6 +136,70 @@ export function buildFailingCp2Audit(
   };
 }
 
+// ─── CP3 mock audit helpers ────────────────────────────────────────────────────
+
+export function buildPassingCp3Audit(rubricCriteria?: QualityCriterion[]): CheckpointAudit {
+  const criteria = (rubricCriteria ?? qualityRubric.criteria.cp3).map(
+    (rc): AuditCriterion => ({
+      id: rc.id,
+      checkpoint: "cp3",
+      section: rc.section,
+      description: rc.description,
+      score: 4,
+      weight: rc.weight,
+      critical: rc.critical,
+      passed: true,
+      problems: [],
+      requiredRevision: "No revision required.",
+    })
+  );
+  return {
+    checkpoint: "cp3",
+    passed: true,
+    score: 4,
+    criticalFailures: [],
+    criteria,
+    revisionInstructions: [],
+  };
+}
+
+export function buildFailingCp3Audit(
+  failingCriterionIds: string[],
+  rubricCriteria?: QualityCriterion[]
+): CheckpointAudit {
+  const failSet = new Set(failingCriterionIds);
+  const criteria = (rubricCriteria ?? qualityRubric.criteria.cp3).map(
+    (rc): AuditCriterion => {
+      const failing = failSet.has(rc.id);
+      return {
+        id: rc.id,
+        checkpoint: "cp3",
+        section: rc.section,
+        description: rc.description,
+        score: failing ? 2 : 4,
+        weight: rc.weight,
+        critical: rc.critical,
+        passed: !failing,
+        problems: failing ? [`CP3 does not adequately resolve this criterion.`] : [],
+        requiredRevision: failing
+          ? `Revise ${rc.id} with historically grounded adjudication.`
+          : "No revision required.",
+      };
+    }
+  );
+  const criticalFailures = criteria.filter((c) => c.critical && !c.passed).map((c) => c.id);
+  return {
+    checkpoint: "cp3",
+    passed: false,
+    score: 2,
+    criticalFailures,
+    criteria,
+    revisionInstructions: failingCriterionIds.map(
+      (id) => `Revise ${id}: provide specific historical evidence for your adjudication decision.`
+    ),
+  };
+}
+
 // ─── CP2 fixture builders ──────────────────────────────────────────────────────
 
 const STRONG_STRUCTURAL_CASE = {
@@ -141,13 +207,6 @@ const STRONG_STRUCTURAL_CASE = {
   argument: "This option is historically defensible based on evidence of administrative reorganization around 875 BC.",
   evidence: ["Administrative tablets show a clear break in record-keeping around 875 BC."],
   consequences: ["Adjacent volume must absorb the transition period (900-875 BC)."],
-};
-
-const WEAK_STRUCTURAL_CASE = {
-  viable: false,
-  argument: "This option is not viable for this volume.",
-  evidence: ["The current structure is coherent."],
-  consequences: ["No changes required."],
 };
 
 export function buildDefaultCp2(verdict: import("../schemas/cp2.js").CP2Verdict = "retain"): CP2StressTest {
@@ -172,9 +231,9 @@ export function buildDefaultCp2(verdict: import("../schemas/cp2.js").CP2Verdict 
     },
     splitCase: {
       viable: true,
-      argument: "A split at 850 BC is defensible: the pre-850 period is one of consolidation while post-850 is one of fragmentation under succession pressure. These are genuinely different historical problems.",
-      evidence: ["The 855 BC succession crisis marks a clear break in administrative continuity.", "Post-850 inscriptions reference a different political vocabulary (fragmentation, regional governors)."],
-      consequences: ["Creates Volume IVa (900–850 BC) and Volume IVb (850–800 BC). Adjacent volumes unaffected; both proposed volumes have sufficient material."],
+      argument: "A split at 850 BC is defensible: the pre-850 period is one of consolidation while post-850 is one of fragmentation under succession pressure.",
+      evidence: ["The 855 BC succession crisis marks a clear break in administrative continuity.", "Post-850 inscriptions reference a different political vocabulary."],
+      consequences: ["Creates Volume IVa (900–850 BC) and Volume IVb (850–800 BC). Adjacent volumes unaffected."],
     },
     combineCase: {
       viable: false,
@@ -182,54 +241,16 @@ export function buildDefaultCp2(verdict: import("../schemas/cp2.js").CP2Verdict 
       evidence: ["Bronze Age vs. Iron Age state organization are categorically distinct."],
       consequences: ["Would produce an incoherent volume spanning two different historical worlds."],
     },
-    chronologyProblems: [
-      {
-        category: "Periodization",
-        severity: "medium",
-        finding: "The 875–850 BC thin period identified in CP1 may reflect source survival rather than historical thinning. The current structure risks treating absence of evidence as evidence of absence.",
-        evidence: ["Survey archaeology in the eastern region is incomplete."],
-        requiredResolution: "Distinguish attested thin periods from surveyed gaps before finalizing the chronology.",
-      },
-    ],
+    chronologyProblems: [],
     boundaryProblems: [
-      {
-        category: "Opening boundary",
-        severity: "high",
-        finding: "The 900 BC opening boundary is asserted but not defended. CP1 does not explain why 900 BC rather than 895 BC or 910 BC.",
-        evidence: ["No foundation event is attested for exactly 900 BC."],
-        requiredResolution: "Identify the specific historical moment that justifies 900 BC as the opening, or revise to the nearest attested date.",
-      },
+      { category: "Opening boundary", severity: "high", finding: "The 900 BC opening boundary is asserted but not defended.", evidence: ["No foundation event is attested for exactly 900 BC."], requiredResolution: "Identify the specific historical moment that justifies 900 BC as the opening." },
     ],
-    regionalWeightingProblems: [
-      {
-        category: "Regional bias",
-        severity: "medium",
-        finding: "The Core Region receives 70% of the attention despite the Eastern Region accounting for 40% of attested administrative activity.",
-        evidence: ["Eastern administrative tablets outnumber Core Region tablets 3:1 in published excavations."],
-        requiredResolution: "Rebalance the geographic architecture or justify the Core Region emphasis with a specific historical argument.",
-      },
-    ],
-    sourceSurvivalBias: [
-      {
-        category: "Elite bias",
-        severity: "high",
-        finding: "CP1 systematically privileges royal and elite sources. The agricultural economy, which sustained the entire political system, is reconstructed almost entirely from palace distribution records rather than field contexts.",
-        evidence: ["Only 3 of 45 attested archaeological sites are non-elite contexts."],
-        requiredResolution: "Add field archaeology and paleoecological evidence to balance the elite-heavy source base.",
-      },
-    ],
+    regionalWeightingProblems: [],
+    sourceSurvivalBias: [],
     eurocentrismProblems: [],
     antiEurocentricOvercorrection: [],
     missingPoliticalHistory: [],
-    missingMilitaryHistory: [
-      {
-        category: "Missing system",
-        severity: "medium",
-        finding: "CP1 mentions border conflicts but does not explain the military logistics system: how were armies supplied, how far could they operate, and what was the relationship between military campaigns and the agricultural calendar?",
-        evidence: ["No administrative tablets recording military supply are cited in CP1."],
-        requiredResolution: "Add the logistical dimension of military history to the military section.",
-      },
-    ],
+    missingMilitaryHistory: [],
     missingEconomicHistory: [],
     missingReligiousHistory: [],
     missingIntellectualHistory: [],
@@ -247,24 +268,16 @@ export function buildDefaultCp2(verdict: import("../schemas/cp2.js").CP2Verdict 
     verdict,
     verdictReason:
       verdict === "retain"
-        ? "The 900–800 BC structure is historically defensible and the boundaries are justified by administrative evidence. The CP1 weaknesses (boundary assertion, regional imbalance, source bias) are resolvable within the existing structure."
+        ? "The 900–800 BC structure is historically defensible. CP1 weaknesses are resolvable within the existing structure."
         : verdict === "split"
         ? "The 850 BC succession crisis marks a genuine historical discontinuity. Split into IVa (900–850 BC) and IVb (850–800 BC) is historically warranted."
         : "The current structure is appropriate for this volume.",
     requiredStructuralChanges:
       verdict === "retain"
-        ? [
-            "Defend the 900 BC opening boundary with a specific historical moment.",
-            "Rebalance the geographic architecture toward the Eastern Region.",
-            "Add field archaeology to correct the elite source-survival bias.",
-          ]
+        ? ["Defend the 900 BC opening boundary with a specific historical moment."]
         : verdict === "split"
-        ? [
-            "Create Volume IVa (900–850 BC) focused on consolidation.",
-            "Create Volume IVb (850–800 BC) focused on fragmentation.",
-            "Specify which CP1 materials belong to each split volume.",
-          ]
-        : ["Review the structural analysis and apply required resolutions."],
+        ? ["Create Volume IVa (900–850 BC).", "Create Volume IVb (850–800 BC)."]
+        : ["Review the structural analysis."],
   };
 }
 
@@ -273,16 +286,270 @@ export function buildCombineCp2(): CP2StressTest {
     ...buildDefaultCp2("retain"),
     combineCase: {
       viable: true,
-      argument: "The 900–800 BC material is too thin to support a standalone volume. Combining with the preceding 1000–900 BC volume would produce a richer account of the entire Iron Age transition.",
+      argument: "The 900–800 BC material is too thin to support a standalone volume.",
       evidence: ["Only 3 excavated sites with clear stratified contexts exist for the 900–800 BC period."],
-      consequences: ["The preceding volume (1000–900 BC) becomes a combined 1000–800 BC volume. Requires significant restructuring of the preceding volume."],
+      consequences: ["The preceding volume (1000–900 BC) becomes a combined 1000–800 BC volume."],
     },
     verdict: "combine",
-    verdictReason: "The evidence base is too thin for a standalone volume. Combining with the preceding volume is historically warranted.",
-    requiredStructuralChanges: [
-      "Merge with the preceding 1000–900 BC volume to create a combined 1000–800 BC treatment.",
-      "Restructure the preceding volume to accommodate the additional material.",
+    verdictReason: "The evidence base is too thin for a standalone volume.",
+    requiredStructuralChanges: ["Merge with the preceding 1000–900 BC volume."],
+  };
+}
+
+// ─── CP3 fixture builders ──────────────────────────────────────────────────────
+
+function makeChapter(number: number, partNumber: number, titleSuffix: string): import("../schemas/cp3.js").Chapter {
+  return {
+    number,
+    part: partNumber,
+    title: `Chapter ${number}: ${titleSuffix}`,
+    purpose: `This chapter explains the historical transformation of the mock polity during the ${titleSuffix.toLowerCase()} phase (c. ${870 + number * 10}–${880 + number * 10} BC), specifically how administrative reorganization resolved the succession pressure that opened the chapter. The reader will understand why this period produced a different kind of political authority from what preceded it.`,
+    chronology: `c. ${870 + number * 10}–${880 + number * 10} BC`,
+    regions: ["Core Region", "Eastern Region"],
+    majorPeople: ["Mock Ruler", "Temple Administrator"],
+    majorEvents: [`Administrative reform of ${875 + number} BC`],
+    politicalSystems: ["Palace redistribution system"],
+    militarySystems: ["Royal chariot corps"],
+    economicSystems: ["Temple grain redistribution"],
+    religiousIntellectualSystems: ["Royal cult"],
+    ordinaryLife: ["Agricultural workers in the Core Region"],
+    sourceEnvironment: `Administrative tablets and royal inscriptions from c. ${870 + number * 10} BC. Fragmentary; elite-centered.`,
+    historiographicalHazards: ["Teleological reading of administrative complexity"],
+    misconceptions: ["That administrative reform was ideologically driven rather than pragmatic"],
+    deepDives: ["Palace redistribution system"],
+    flourishes: ["The iron-tipped plow"],
+    visuals: ["Political map c. 900 BC"],
+    synchronizationPoints: ["c. 900 BC: Iron Age transitions across Eurasia"],
+    transitionFunction: `This chapter closes with the establishment of the ${titleSuffix.toLowerCase()} pattern, which the next chapter inherits as a baseline for the subsequent transformation.`,
+  };
+}
+
+export function buildDefaultCp3(): CP3StructuralFreeze {
+  const part1Chapters = [makeChapter(1, 1, "Foundation"), makeChapter(2, 1, "Consolidation")];
+  const part2Chapters = [makeChapter(3, 2, "Fragmentation"), makeChapter(4, 2, "Dissolution")];
+
+  return {
+    finalVolumeNumber: 4,
+    title: "The Mock Polity: Consolidation and Fragmentation",
+    subtitle: "How administrative reorganization sustained and then undermined territorial authority, c. 900–800 BC",
+    openingDate: "c. 900 BC",
+    closingDate: "c. 800 BC",
+    centralHistoricalProblem: "How did a polity established through administrative innovation in c. 900 BC sustain territorial authority for a century before fragmentation made it impossible to maintain?",
+    narrativeThesis: "The Mock Polity's century of coherence rested on a palace redistribution system that created the political loyalty it required — and the succession pressures that eventually destroyed it.",
+    openingBoundaryRationale: "The c. 900 BC boundary is justified by the royal succession inscriptions that mark the first attested administrative reorganization of the mock polity. No earlier date has equivalent documentary weight.",
+    closingBoundaryRationale: "The c. 800 BC boundary coincides with the fragmentation of the palace redistribution system into regional sub-systems, attested in administrative tablets from at least three regions independently.",
+    regionalBalance: [
+      "Core Region appears in every chapter as the political and administrative center.",
+      "Eastern Region appears in Chapters 2 and 3 as the primary agricultural producer.",
+      "Periphery appears in Chapter 4 as the fragmentation zone.",
     ],
+    parts: [
+      {
+        number: 1,
+        title: "Part I: Administrative Consolidation (c. 900–850 BC)",
+        purpose: "Traces the emergence of the palace redistribution system and its role in creating political loyalty across the expanding polity during the first half of the volume period.",
+        chapters: part1Chapters,
+      },
+      {
+        number: 2,
+        title: "Part II: Succession Crisis and Fragmentation (c. 850–800 BC)",
+        purpose: "Analyzes how succession pressure after c. 855 BC eroded the administrative foundation and produced the fragmented landscape that closes the volume.",
+        chapters: part2Chapters,
+      },
+    ],
+    chapters: [...part1Chapters, ...part2Chapters],
+    majorIndividuals: [
+      {
+        name: "Mock Ruler",
+        role: "King",
+        historicalImportance: "Attested founder of the administrative system that defines the volume's opening world.",
+        evidenceStatus: "Named in one contemporary inscription from c. 903 BC.",
+        chapters: ["1", "2"],
+      },
+    ],
+    majorEvents: [
+      "Administrative reorganization c. 900 BC",
+      "Succession crisis c. 855 BC",
+      "Fragmentation of the redistribution system c. 800 BC",
+    ],
+    majorSystems: [
+      "Palace redistribution system",
+      "Royal chariot corps",
+      "Temple grain management",
+    ],
+    deepDives: [
+      {
+        title: "How the palace redistribution system worked",
+        subject: "Palace economy",
+        historicalQuestion: "How did the palace allocate grain and labor across the polity?",
+        whyItMatters: "Explains the economic basis of political authority.",
+        evidenceNeeded: ["Complete publication of administrative tablets"],
+        sourceFamilies: ["Administrative tablets", "Seal impressions"],
+        quantitativeNeeds: ["Ration scale estimates"],
+        visualNeeds: ["Flow diagram of redistribution circuit"],
+        risks: ["Tablets may represent only peak administrative moments"],
+        relatedChapters: ["2"],
+      },
+    ],
+    averageJoeOpportunities: [
+      {
+        title: "Temple worker household",
+        socialType: "Temple-dependent laborer",
+        place: "Core Region",
+        period: "c. 900–850 BC",
+        historicalQuestions: ["How were rations allocated?"],
+        evidenceBase: ["Administrative tablets recording ration lists"],
+        reconstructionLimits: ["No direct voice of workers survives"],
+        relatedChapters: ["2"],
+      },
+    ],
+    misconceptionTargets: [
+      {
+        misconception: "The polity collapsed suddenly",
+        corrective: "Evidence shows gradual administrative fragmentation over fifty years.",
+        evidenceNeeded: ["Administrative documents from transition period"],
+        relatedChapters: ["4"],
+      },
+    ],
+    historiographicalTrials: [
+      {
+        claim: "The polity was expansionist by design",
+        competingInterpretations: [
+          "Expansion was opportunistic response to drought",
+          "Expansion was ideologically driven",
+        ],
+        evidenceNeeded: ["Contemporary administrative records from border regions"],
+        decisionStandard: "Contextual fit with economic and environmental evidence",
+        currentAssessment: "Open; expansionism plausible but motive unresolved",
+        relatedChapters: ["1", "3"],
+      },
+    ],
+    globalSynchronizationPoints: [
+      {
+        date: "c. 900 BC",
+        focalEvent: "Foundation of mock polity",
+        elsewhere: ["Mediterranean: early Iron Age settlement patterns", "China: Western Zhou peak"],
+        relationship: "parallel",
+        significance: "Iron Age transitions occurring across Eurasia without demonstrable connection.",
+      },
+    ],
+    visualRequirements: [
+      {
+        title: "Political map c. 900 BC",
+        type: "Map",
+        historicalQuestion: "What was the territorial extent of the polity at its peak?",
+        evidenceRequired: ["Boundary inscriptions", "Archaeological surveys"],
+        uncertaintyDisplay: "Dashed lines for uncertain frontiers",
+        relatedChapters: ["1"],
+      },
+    ],
+    transitionToNextVolume: "The next volume inherits a fragmented landscape where regional sub-systems have replaced the palace redistribution network. This is a categorically different historical problem: not how authority is sustained but how it is reconstructed under external pressure.",
+    cp2Resolutions: [
+      {
+        cp2FindingCategory: "Opening boundary",
+        cp2Finding: "The 900 BC opening boundary is asserted but not defended. CP1 does not explain why 900 BC rather than 895 BC or 910 BC.",
+        severity: "high",
+        decision: "partially_accepted",
+        reasoning: "The CP2 prosecution correctly identifies the weakness. The 900 BC boundary reflects the date of the first attested royal succession inscription (Tablet MMR-003), which marks the beginning of the administrative system that defines this volume. This is now stated in openingBoundaryRationale.",
+        structuralConsequence: "Opening boundary confirmed at c. 900 BC with explicit justification. No chapter restructuring required.",
+        affectedChapters: [1],
+        adjacentVolumeConsequence: "The preceding volume's closing world now ends at the same administrative moment. No overlap.",
+      },
+    ],
+    structuralEscalationResolution: null,
+  };
+}
+
+export function buildSplitCp3(createsImpossibleOverlap = false): CP3StructuralFreeze {
+  const base = buildDefaultCp3();
+  return {
+    ...base,
+    structuralEscalationResolution: {
+      cp2Verdict: "split",
+      decision: "accepted",
+      reasoning: "The 850 BC succession crisis creates a genuine historical discontinuity. Part I (consolidation) and Part II (fragmentation) are sufficiently distinct to warrant separate volumes. The evidence base supports both.",
+      splitBoundary: "c. 850 BC",
+      resultingVolumes: [
+        {
+          identity: "volume_04a",
+          proposedTitle: "The Mock Polity: Administrative Consolidation",
+          openingDate: "c. 900 BC",
+          closingDate: "c. 850 BC",
+          centralProblem: "How did administrative innovation create territorial authority?",
+          materials: ["Part I chapters (1-2)", "Palace redistribution material", "Foundation inscriptions"],
+        },
+        {
+          identity: "volume_04b",
+          proposedTitle: "The Mock Polity: Succession and Fragmentation",
+          openingDate: "c. 850 BC",
+          closingDate: "c. 800 BC",
+          centralProblem: "How did succession pressure erode the administrative foundation?",
+          materials: ["Part II chapters (3-4)", "Fragmentation period material", "Post-crisis inscriptions"],
+        },
+      ],
+      affectedVolumes: null,
+      combinedIdentity: null,
+      combinedDates: null,
+      combineHistoricalRationale: null,
+      adjacentVolumeConsequences: [
+        "The preceding volume (Vol. 3) retains its current closing boundary at c. 900 BC.",
+        "The following volume (Vol. 5) retains its current opening boundary at c. 800 BC.",
+      ],
+      masterVolumeRegisterImplications: [
+        "Volume 4 splits into Volume 4a and Volume 4b.",
+        "All subsequent volume numbers remain unchanged.",
+      ],
+      createsImpossibleOverlap,
+    },
+  };
+}
+
+export function buildCombineCp3(): CP3StructuralFreeze {
+  const base = buildDefaultCp3();
+  return {
+    ...base,
+    structuralEscalationResolution: {
+      cp2Verdict: "combine",
+      decision: "accepted",
+      reasoning: "The evidence base for the 900–800 BC period is insufficient for a standalone volume. Combining with the preceding 1000–900 BC volume produces a richer account of the entire Iron Age transition.",
+      splitBoundary: null,
+      resultingVolumes: null,
+      affectedVolumes: ["volume_03", "volume_04"],
+      combinedIdentity: "volume_03_04_combined",
+      combinedDates: "c. 1000–800 BC",
+      combineHistoricalRationale: "Both periods share the same administrative tradition and the later period is intelligible only against the earlier background. A combined volume avoids the artificial periodization imposed by insufficient evidence.",
+      adjacentVolumeConsequences: [
+        "Volume 3 is absorbed. Volume 2's closing boundary is unaffected.",
+        "The following volume (Vol. 5) retains its current opening boundary.",
+      ],
+      masterVolumeRegisterImplications: [
+        "Volumes 3 and 4 merge into a single combined volume (1000–800 BC).",
+        "Subsequent volume numbers shift down by one.",
+      ],
+      createsImpossibleOverlap: false,
+    },
+  };
+}
+
+export function buildRejectedSplitCp3(): CP3StructuralFreeze {
+  const base = buildDefaultCp3();
+  return {
+    ...base,
+    // Boundaries unchanged from the original — split rejected, retain structure
+    structuralEscalationResolution: {
+      cp2Verdict: "split",
+      decision: "rejected",
+      reasoning: "The 850 BC succession crisis, while historically significant, does not create a sufficient evidential gap to justify two separate volumes. Both periods share the same palace redistribution system and are best understood together. Splitting would produce a 50-year volume (IVb) with insufficient evidence to sustain a standalone narrative.",
+      splitBoundary: null,
+      resultingVolumes: null,
+      affectedVolumes: null,
+      combinedIdentity: null,
+      combinedDates: null,
+      combineHistoricalRationale: null,
+      adjacentVolumeConsequences: ["No change to adjacent volumes."],
+      masterVolumeRegisterImplications: ["Volume structure unchanged."],
+      createsImpossibleOverlap: false,
+    },
   };
 }
 
@@ -301,6 +568,12 @@ export type MockAgentRunnerOptions = {
   cp2AuditSequence?: CheckpointAudit[];
   /** CP2 returned by the reviser. */
   revisedCp2?: CP2StressTest;
+  /** CP3 structural freeze override. */
+  cp3?: CP3StructuralFreeze;
+  /** CP3 audit sequence (cycles through in order; last repeated when exhausted). */
+  cp3AuditSequence?: CheckpointAudit[];
+  /** CP3 returned by the reviser. */
+  revisedCp3?: CP3StructuralFreeze;
 };
 
 export class MockAgentRunner implements AgentRunner {
@@ -315,6 +588,11 @@ export class MockAgentRunner implements AgentRunner {
   private cp2AuditCallCount = 0;
   private revisedCp2Override?: CP2StressTest;
 
+  private cp3Override?: CP3StructuralFreeze;
+  private cp3AuditSequence: CheckpointAudit[];
+  private cp3AuditCallCount = 0;
+  private revisedCp3Override?: CP3StructuralFreeze;
+
   constructor(options?: MockAgentRunnerOptions) {
     this.cp0Override = options?.cp0;
     this.cp1Override = options?.cp1;
@@ -323,6 +601,9 @@ export class MockAgentRunner implements AgentRunner {
     this.cp2Override = options?.cp2;
     this.cp2AuditSequence = options?.cp2AuditSequence ?? [buildPassingCp2Audit()];
     this.revisedCp2Override = options?.revisedCp2;
+    this.cp3Override = options?.cp3;
+    this.cp3AuditSequence = options?.cp3AuditSequence ?? [buildPassingCp3Audit()];
+    this.revisedCp3Override = options?.revisedCp3;
   }
 
   // ── CP0 ──────────────────────────────────────────────────────────────────────
@@ -415,6 +696,53 @@ export class MockAgentRunner implements AgentRunner {
   }): Promise<CP2StressTest> {
     if (this.revisedCp2Override) return this.revisedCp2Override;
     return _options.currentCp2;
+  }
+
+  // ── CP3 ──────────────────────────────────────────────────────────────────────
+
+  async runCp3StructuralEditor(_options: {
+    rawCp0Text: string;
+    cp0Assessment: CP0Assessment;
+    approvedCp1: CP1Discovery;
+    approvedCp2: CP2StressTest;
+    cp2Audit: CheckpointAudit | null;
+    adjacentVolumeContext?: string;
+    structuralEscalation: StructuralEscalation | null;
+    revisionNumber: number;
+  }): Promise<CP3StructuralFreeze> {
+    if (this.cp3Override) return this.cp3Override;
+    return buildDefaultCp3();
+  }
+
+  async runCp3Auditor(_options: {
+    rawCp0Text: string;
+    cp0Assessment: CP0Assessment;
+    approvedCp1: CP1Discovery;
+    approvedCp2: CP2StressTest;
+    cp3: CP3StructuralFreeze;
+    rubricCriteria: QualityCriterion[];
+    profile: QualityProfileName;
+    adjacentVolumeContext?: string;
+    revisionNumber: number;
+  }): Promise<CheckpointAudit> {
+    const index = Math.min(this.cp3AuditCallCount, this.cp3AuditSequence.length - 1);
+    this.cp3AuditCallCount++;
+    return this.cp3AuditSequence[index];
+  }
+
+  async runCp3Reviser(_options: {
+    rawCp0Text: string;
+    cp0Assessment: CP0Assessment;
+    approvedCp1: CP1Discovery;
+    approvedCp2: CP2StressTest;
+    currentCp3: CP3StructuralFreeze;
+    failedCriteria: AuditCriterion[];
+    revisionInstructions: string[];
+    adjacentVolumeContext?: string;
+    revisionNumber: number;
+  }): Promise<CP3StructuralFreeze> {
+    if (this.revisedCp3Override) return this.revisedCp3Override;
+    return _options.currentCp3;
   }
 }
 

@@ -1,5 +1,6 @@
 import { CP1DiscoverySchema } from "../schemas/cp1.js";
 import { CP2StressTestSchema } from "../schemas/cp2.js";
+import { CP3StructuralFreezeSchema } from "../schemas/cp3.js";
 import type { CP1Discovery } from "../schemas/cp1.js";
 import type { CP2StressTest } from "../schemas/cp2.js";
 import type { CP3StructuralFreeze } from "../schemas/cp3.js";
@@ -70,6 +71,7 @@ function arrayLength(value: unknown, key: string): number | null {
 export function checkCompleteness(input: CompletenessInput): CompletenessResult {
   const objectiveFailures: ObjectiveFailure[] = [];
 
+  // ── CP1 ────────────────────────────────────────────────────────────────────
   if (!input.cp1) {
     addFailure(objectiveFailures, "missing_cp1", "CP1 discovery is missing.", ["cp1"]);
   } else if (isRecord(input.cp1)) {
@@ -100,6 +102,7 @@ export function checkCompleteness(input: CompletenessInput): CompletenessResult 
     }
   }
 
+  // ── CP2 ────────────────────────────────────────────────────────────────────
   if (input.cp2 !== undefined && input.cp2 !== null) {
     if (isRecord(input.cp2)) {
       for (const structuralCase of cp2Cases) {
@@ -115,20 +118,61 @@ export function checkCompleteness(input: CompletenessInput): CompletenessResult 
     }
   }
 
+  // ── CP3 ────────────────────────────────────────────────────────────────────
   if (input.cp3 !== undefined && input.cp3 !== null && isRecord(input.cp3)) {
+    // Zero parts
+    const partsLen = arrayLength(input.cp3, "parts");
+    if (partsLen === 0) {
+      addFailure(objectiveFailures, "zero_parts", "CP3 structural freeze has no parts.", ["cp3", "parts"]);
+    }
+
+    // Validate that every part has at least one chapter
+    const parts = input.cp3.parts;
+    if (Array.isArray(parts)) {
+      parts.forEach((part, partIndex) => {
+        if (isRecord(part) && Array.isArray(part.chapters) && part.chapters.length === 0) {
+          addFailure(
+            objectiveFailures,
+            "part_has_no_chapters",
+            `CP3 Part ${partIndex + 1} has no chapters.`,
+            ["cp3", "parts", String(partIndex), "chapters"]
+          );
+        }
+      });
+    }
+
+    // Zero chapters (top-level derived array)
     if (arrayLength(input.cp3, "chapters") === 0) {
       addFailure(objectiveFailures, "zero_chapters", "CP3 structural freeze has no chapters.", ["cp3", "chapters"]);
     }
+
+    // Chapter purpose non-empty
     const chapters = input.cp3.chapters;
     if (Array.isArray(chapters)) {
       chapters.forEach((chapter, index) => {
         if (!isRecord(chapter) || typeof chapter.purpose !== "string" || chapter.purpose.trim() === "") {
-          addFailure(objectiveFailures, "empty_chapter_purpose", `CP3 chapter ${index + 1} has an empty purpose.`, ["cp3", "chapters", String(index), "purpose"]);
+          addFailure(
+            objectiveFailures,
+            "empty_chapter_purpose",
+            `CP3 chapter ${index + 1} has an empty purpose.`,
+            ["cp3", "chapters", String(index), "purpose"]
+          );
         }
       });
     }
+
+    // Full schema validation
+    if (!CP3StructuralFreezeSchema.safeParse(input.cp3).success) {
+      addFailure(
+        objectiveFailures,
+        "invalid_cp3_schema",
+        "CP3 structural freeze does not satisfy its schema.",
+        ["cp3"]
+      );
+    }
   }
 
+  // ── CP4 ────────────────────────────────────────────────────────────────────
   if (input.cp4 !== undefined && input.cp4 !== null && isRecord(input.cp4)) {
     if (arrayLength(input.cp4, "dossiers") === 0) {
       addFailure(objectiveFailures, "zero_dossiers", "CP4 research mobilization has no dossiers.", ["cp4", "dossiers"]);

@@ -1,0 +1,443 @@
+TASK 7: Implement CP3 Structural Freeze, adjudication, and quality gate.
+
+Current system:
+- schemas complete
+- deterministic quality system complete
+- CP0 Reader complete
+- CP1 Discovery + independent audit/revision complete
+- CP2 Adversarial Stress Test + independent audit/revision complete
+- structural escalation recording complete
+- all 59 tests passing
+
+Do NOT implement CP4, DOCX, Notion, Zotero, web research, or batch processing yet.
+
+GOAL
+
+Implement:
+
+Approved CP1
++
+Approved CP2 prosecution
+→ CP3 Structural Editor
+→ deterministic completeness
+→ independent CP3 semantic audit
+→ targeted revision
+→ PASS or HUMAN_REVIEW_REQUIRED
+
+CP3 is adjudication.
+
+It must resolve CP2 rather than protect CP0 or CP1.
+
+1. CP3 STRUCTURAL EDITOR
+
+Create:
+
+src/agents/cp3-structural-editor.ts
+src/prompts/cp3-structural-editor.ts
+
+Input:
+- raw CP0
+- CP0Assessment
+- approved CP1Discovery
+- approved CP2StressTest
+- CP2 audit
+- governing directive
+- adjacent-volume context
+- structural escalation information
+- current revision number
+
+Output:
+CP3StructuralFreeze using the existing strict schema.
+
+CORE ROLE
+
+You are the adjudicating historian.
+
+CP1 proposed a historical architecture.
+CP2 prosecuted it.
+Your job is to decide.
+
+Do not automatically preserve CP1.
+Do not automatically obey CP2.
+
+Resolve every significant objection historically.
+
+2. REQUIRED CP2 RESOLUTION
+
+Every CP2 finding with severity:
+- critical
+- high
+
+must receive an explicit CP3 resolution.
+
+The existing cp2Resolutions field should contain structured resolutions.
+
+If its current schema is too weak, improve it.
+
+Each resolution should contain:
+
+- cp2FindingCategory
+- cp2Finding
+- severity
+- decision enum:
+  accepted
+  partially_accepted
+  rejected
+- reasoning
+- structuralConsequence
+- affectedChapters
+- adjacentVolumeConsequence
+
+No critical/high CP2 finding may disappear silently.
+
+3. STRUCTURAL DECISIONS
+
+CP3 must freeze:
+
+- final provisional volume number
+- title
+- subtitle
+- opening date
+- closing date
+- central historical problem
+- narrative thesis
+- opening boundary rationale
+- closing boundary rationale
+- major regional balance
+- final parts
+- final chapters
+- chapter purposes
+- major individuals
+- major events
+- major systems
+- deep dives
+- Average Joe opportunities
+- misconception targets
+- historiographical trials
+- global synchronization points
+- visual requirements
+- transition to next volume
+
+No predetermined chapter count.
+No requirement for symmetrical parts.
+
+Historical coherence controls architecture.
+
+4. CHAPTER QUALITY
+
+Every Chapter must explain what historical work it performs.
+
+A chapter title alone is never sufficient.
+
+Each chapter must contain:
+
+- purpose
+- chronology
+- regions
+- majorPeople
+- majorEvents
+- politicalSystems
+- militarySystems
+- economicSystems
+- religiousIntellectualSystems
+- ordinaryLife
+- sourceEnvironment
+- historiographicalHazards
+- misconceptions
+- deepDives
+- flourishes
+- visuals
+- synchronizationPoints
+- transitionFunction
+
+Empty arrays are acceptable only when genuinely inapplicable.
+
+However, the CP3 auditor should flag suspicious systematic emptiness.
+
+Example:
+
+If every chapter has:
+militarySystems: []
+ordinaryLife: []
+flourishes: []
+
+that is probably architecture loss.
+
+5. STRUCTURAL ESCALATIONS
+
+If CP2 proposed split/combine/major boundary change:
+
+CP3 must explicitly resolve it.
+
+If CP3 ACCEPTS A SPLIT:
+
+CP3 must provide:
+
+- original volume
+- exact split boundary
+- proposed resulting volume identities
+- proposed titles if possible
+- opening/closing dates
+- central problem for each resulting volume
+- material moving to each
+- adjacent-volume consequences
+- Master Volume Register implications
+
+If CP3 ACCEPTS A COMBINE:
+
+provide:
+- affected volumes
+- proposed combined identity
+- new dates
+- historical rationale
+- register consequences
+
+If CP3 rejects the split/combine:
+explain why.
+
+If the accepted structural change creates impossible overlap/gaps with supplied adjacent-volume context:
+human_review_required.
+
+Otherwise:
+record it for later Master Volume Register update.
+
+6. CP3 SEMANTIC AUDITOR
+
+Create:
+
+src/agents/cp3-auditor.ts
+src/prompts/cp3-auditor.ts
+
+Separate Agent.
+
+Input:
+- CP0
+- approved CP1
+- approved CP2
+- CP3
+- CP3 rubric
+- adjacent context
+
+Output:
+CheckpointAudit
+
+CP3 AUDIT RULES
+
+Score >=3 requires:
+
+- all critical/high CP2 findings explicitly resolved
+- boundaries historically explained
+- central problem clear
+- narrative thesis clear
+- regional balance explicit
+- every chapter performs identifiable historical work
+- chapter sequence has narrative logic
+- no symmetry for symmetry's sake
+- major people protected where historically consequential
+- major systems protected
+- deep dives preserved or explicitly rejected with reason
+- Average Joe opportunities preserved or explicitly rejected
+- misconceptions preserved
+- historiographical trials preserved
+- synchronization preserved
+- visuals preserved
+- transition to next volume clear
+
+AUDITOR MUST CROSS-CHECK CP1.
+
+Examples:
+
+If CP1 identified a major region that disappears from CP3:
+flag it.
+
+If CP1 identified a major system that disappears:
+flag it.
+
+If CP1 identified 8 deep dives and CP3 retains 2 without explanation:
+flag it.
+
+If CP2 identified source-survival bias and CP3 architecture worsens it:
+flag it.
+
+If chapters look like textbook enumeration rather than narrative architecture:
+flag it.
+
+If chapter purposes could fit another volume:
+score <=2.
+
+7. CP3 REVISION AGENT
+
+Create:
+
+src/agents/cp3-reviser.ts
+src/prompts/cp3-reviser.ts
+
+Input:
+- current CP3
+- failed audit criteria
+- exact revision instructions
+- CP0
+- approved CP1
+- approved CP2
+- adjacent context
+
+Output:
+complete CP3StructuralFreeze.
+
+Preserve strong decisions.
+
+Substantially resolve weak sections.
+
+If changing boundaries:
+update all dependent fields.
+
+If changing chapters:
+renumber chapters deterministically after revision.
+
+8. CHAPTER NUMBERING SERVICE
+
+Create:
+
+src/services/chapter-numbering.ts
+
+Do not rely on the LLM to maintain perfect numbering.
+
+Given ordered parts/chapters:
+- assign sequential chapter numbers
+- preserve part order
+- validate no duplicates
+- validate no gaps
+
+If CP3 schema currently duplicates chapters both under parts and a top-level chapters array:
+create a deterministic normalization function so they cannot silently diverge.
+
+Choose one canonical representation and derive the other.
+
+Document this decision.
+
+9. CP3 QUALITY LOOP
+
+Create:
+
+src/services/cp3-quality-loop.ts
+
+Flow:
+
+CP3 generation
+→ normalize chapter numbering
+→ deterministic completeness
+→ semantic audit
+→ audit engine
+→ PASS/REVISE
+→ targeted revision
+→ normalize
+→ re-audit
+→ PASS or HUMAN_REVIEW_REQUIRED
+
+CP3 max revisions = 3.
+
+Persist:
+
+cp3.json
+cp3-completeness.json
+cp3-audit.json
+
+Revisions:
+cp3-revision-01.json
+cp3-audit-01.json
+
+Accepted:
+cp3-approved.json
+
+Never overwrite revision history.
+
+10. DIRECTOR PIPELINE
+
+Create:
+
+src/director/run-through-cp3.ts
+
+Flow:
+
+CP0
+→ approved CP1
+→ approved CP2
+→ CP3 structural freeze
+→ CP3 quality loop
+
+CP3 cannot run without approved CP2.
+
+If CP3 passes:
+status = cp3_approved
+
+Add status carefully if needed.
+
+Do not run CP4 yet.
+
+11. MOCK TESTS
+
+No real API calls.
+
+Add tests:
+
+1. CP3 cannot run without approved CP2.
+2. Strong CP3 passes first audit.
+3. Missing resolution for a critical CP2 finding fails.
+4. Missing resolution for a high CP2 finding fails.
+5. Medium/low findings may remain unresolved if auditor accepts that choice.
+6. Major CP1 region disappearing from CP3 triggers revision.
+7. Major CP1 system disappearing triggers revision.
+8. Deep dives disappearing without explanation triggers revision.
+9. Every chapter must have historical purpose.
+10. Duplicate chapter numbers are normalized/fixed.
+11. Chapter numbering has no gaps.
+12. REVISE then PASS creates revision artifacts.
+13. CP3 revision count respects maximum 3.
+14. Maximum revisions triggers human_review_required.
+15. Accepted split creates structured downstream consequences.
+16. Accepted combine creates structured downstream consequences.
+17. Impossible adjacent-volume overlap triggers human review.
+18. Rejected split records reasoning but does not alter boundaries.
+19. cp3-approved.json only exists after PASS.
+20. Prior revision artifacts are never overwritten.
+21. Tests make zero real OpenAI API calls.
+
+12. README
+
+Update status:
+
+CP0: complete
+CP1: complete
+CP2: complete
+CP3 Structural Freeze: complete
+CP3 Audit/Revision: complete
+CP4: not implemented
+DOCX: not implemented
+Notion: not implemented
+Zotero: not implemented
+
+Add:
+
+"CP3 functions as adjudication. It receives both the approved discovery architecture and the independent CP2 prosecution and must explicitly resolve every high/critical objection before freezing the volume."
+
+13. VALIDATION
+
+Run:
+
+npm run typecheck
+npm test
+npm run build
+
+Do not make real API requests.
+
+Do not start Task 8.
+
+At the end report:
+
+- files created
+- CP2 resolution behavior
+- chapter normalization design
+- structural split/combine handling
+- audit/revision behavior
+- tests passed
+- confirmation of zero real API calls
