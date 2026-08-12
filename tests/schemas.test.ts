@@ -110,6 +110,7 @@ const validVolumeState = (status: VolumeState["status"] = "cp0_ingested"): Volum
     outputFiles: [],
     notionSyncStatus: null,
     zoteroSyncStatus: null,
+    structuralEscalation: null,
   };
 };
 

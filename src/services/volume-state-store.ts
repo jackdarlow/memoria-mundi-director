@@ -3,6 +3,7 @@ import path from "node:path";
 import { VolumeStateSchema, type VolumeState } from "../schemas/volume-state.js";
 import type { CP0Assessment } from "../schemas/cp0.js";
 import type { CP1Discovery } from "../schemas/cp1.js";
+import type { CP2StressTest } from "../schemas/cp2.js";
 import type { CheckpointAudit } from "../schemas/audit.js";
 import type { CompletenessResult } from "./completeness-checker.js";
 
@@ -38,14 +39,13 @@ function nowIso(): string {
 
 // ─── Public API ────────────────────────────────────────────────────────────────
 
-/** Returns true when a state.json file exists for this volume. */
 export function volumeStateExists(volumeId: string): boolean {
   return fs.existsSync(statePath(volumeId));
 }
 
 /**
  * Create the initial VolumeState with a real CP0 assessment.
- * Only called once we have valid CP0 data — never writes empty placeholders.
+ * Only called after CP0 agent returns valid data — never writes empty placeholders.
  */
 export function createVolumeState(volumeId: string, cp0: CP0Assessment): VolumeState {
   const ts = nowIso();
@@ -69,13 +69,13 @@ export function createVolumeState(volumeId: string, cp0: CP0Assessment): VolumeS
     outputFiles: [],
     notionSyncStatus: null,
     zoteroSyncStatus: null,
+    structuralEscalation: null,
   };
   const validated = VolumeStateSchema.parse(state);
   atomicWrite(statePath(volumeId), validated);
   return validated;
 }
 
-/** Load and validate an existing VolumeState. Throws if absent or invalid. */
 export function loadVolumeState(volumeId: string): VolumeState {
   const p = statePath(volumeId);
   if (!fs.existsSync(p)) {
@@ -85,13 +85,11 @@ export function loadVolumeState(volumeId: string): VolumeState {
   return VolumeStateSchema.parse(raw);
 }
 
-/** Persist a VolumeState (validates before writing). */
 export function saveVolumeState(state: VolumeState): void {
   const validated = VolumeStateSchema.parse(state);
   atomicWrite(statePath(state.volumeId), validated);
 }
 
-/** Merge partial updates into an existing VolumeState and persist. */
 export function updateVolumeState(
   volumeId: string,
   updates: Partial<Omit<VolumeState, "schemaVersion" | "volumeId" | "createdAt">>
@@ -102,7 +100,7 @@ export function updateVolumeState(
   return next;
 }
 
-// ─── Checkpoint snapshot helpers ───────────────────────────────────────────────
+// ─── CP1 snapshot helpers ──────────────────────────────────────────────────────
 
 export function saveCp0Snapshot(volumeId: string, cp0: CP0Assessment): void {
   atomicWrite(path.join(volumeDir(volumeId), "cp0.json"), cp0);
@@ -112,42 +110,56 @@ export function saveCp1Snapshot(volumeId: string, cp1: CP1Discovery): void {
   atomicWrite(path.join(volumeDir(volumeId), "cp1.json"), cp1);
 }
 
-export function saveCp1CompletenessSnapshot(
-  volumeId: string,
-  result: CompletenessResult
-): void {
+export function saveCp1CompletenessSnapshot(volumeId: string, result: CompletenessResult): void {
   atomicWrite(path.join(volumeDir(volumeId), "cp1-completeness.json"), result);
 }
 
-/** Save the final passing CP1 as cp1-approved.json. */
 export function saveCp1Approved(volumeId: string, cp1: CP1Discovery): void {
   atomicWrite(path.join(volumeDir(volumeId), "cp1-approved.json"), cp1);
 }
 
-/** Save a numbered revision: cp1-revision-01.json etc. Never overwrites. */
-export function saveCp1RevisionSnapshot(
-  volumeId: string,
-  revisionNumber: number,
-  cp1: CP1Discovery
-): void {
-  const name = `cp1-revision-${String(revisionNumber).padStart(2, "0")}.json`;
-  const filePath = path.join(volumeDir(volumeId), name);
-  if (fs.existsSync(filePath)) return; // never overwrite a prior revision
-  atomicWrite(filePath, cp1);
+/** Never overwrites a prior revision. */
+export function saveCp1RevisionSnapshot(volumeId: string, n: number, cp1: CP1Discovery): void {
+  const name = `cp1-revision-${String(n).padStart(2, "0")}.json`;
+  const fp = path.join(volumeDir(volumeId), name);
+  if (fs.existsSync(fp)) return;
+  atomicWrite(fp, cp1);
 }
 
-/** Save a numbered audit: cp1-audit-01.json etc. Never overwrites. */
-export function saveCp1AuditSnapshot(
-  volumeId: string,
-  revisionNumber: number,
-  audit: CheckpointAudit
-): void {
-  const name =
-    revisionNumber === 0
-      ? "cp1-audit.json"
-      : `cp1-audit-${String(revisionNumber).padStart(2, "0")}.json`;
-  const filePath = path.join(volumeDir(volumeId), name);
-  // Never overwrite a prior audit artifact
-  if (fs.existsSync(filePath) && name !== "cp1-audit.json") return;
-  atomicWrite(filePath, audit);
+/** n=0 → cp1-audit.json, n>0 → cp1-audit-NN.json. Never overwrites n>0. */
+export function saveCp1AuditSnapshot(volumeId: string, n: number, audit: CheckpointAudit): void {
+  const name = n === 0 ? "cp1-audit.json" : `cp1-audit-${String(n).padStart(2, "0")}.json`;
+  const fp = path.join(volumeDir(volumeId), name);
+  if (fs.existsSync(fp) && n !== 0) return;
+  atomicWrite(fp, audit);
+}
+
+// ─── CP2 snapshot helpers ──────────────────────────────────────────────────────
+
+export function saveCp2Snapshot(volumeId: string, cp2: CP2StressTest): void {
+  atomicWrite(path.join(volumeDir(volumeId), "cp2.json"), cp2);
+}
+
+export function saveCp2CompletenessSnapshot(volumeId: string, result: CompletenessResult): void {
+  atomicWrite(path.join(volumeDir(volumeId), "cp2-completeness.json"), result);
+}
+
+export function saveCp2Approved(volumeId: string, cp2: CP2StressTest): void {
+  atomicWrite(path.join(volumeDir(volumeId), "cp2-approved.json"), cp2);
+}
+
+/** Never overwrites a prior revision. */
+export function saveCp2RevisionSnapshot(volumeId: string, n: number, cp2: CP2StressTest): void {
+  const name = `cp2-revision-${String(n).padStart(2, "0")}.json`;
+  const fp = path.join(volumeDir(volumeId), name);
+  if (fs.existsSync(fp)) return;
+  atomicWrite(fp, cp2);
+}
+
+/** n=0 → cp2-audit.json, n>0 → cp2-audit-NN.json. Never overwrites n>0. */
+export function saveCp2AuditSnapshot(volumeId: string, n: number, audit: CheckpointAudit): void {
+  const name = n === 0 ? "cp2-audit.json" : `cp2-audit-${String(n).padStart(2, "0")}.json`;
+  const fp = path.join(volumeDir(volumeId), name);
+  if (fs.existsSync(fp) && n !== 0) return;
+  atomicWrite(fp, audit);
 }

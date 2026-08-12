@@ -15,6 +15,8 @@ export const VolumeStatusSchema = z.enum([
   "cp1_audit",
   "cp1_approved",
   "cp2_in_progress",
+  "cp2_audit",
+  "cp2_approved",
   "cp3_in_progress",
   "cp4_in_progress",
   "final_audit",
@@ -40,6 +42,22 @@ export const OutputFileSchema = z.object({
 });
 export type OutputFile = z.infer<typeof OutputFileSchema>;
 
+/**
+ * Records a structural escalation when CP2 returns a split or combine verdict
+ * that materially affects adjacent volumes. Does not block progression to cp2_approved
+ * unless contradictoryBoundaries is true.
+ */
+export const StructuralEscalationSchema = z.object({
+  required: z.boolean().describe("Whether structural escalation is required."),
+  verdict: z.enum(["split", "combine"]).describe("The structural verdict that triggered escalation."),
+  proposedChange: requiredString.describe("Proposed structural change."),
+  affectedVolumes: z.array(requiredString).describe("Adjacent volumes affected by the proposal."),
+  reason: requiredString.describe("Historical reason for the proposed change."),
+  proposedBoundaries: z.array(requiredString).describe("Proposed new boundary definitions."),
+  contradictoryBoundaries: z.boolean().describe("True if proposed boundaries are contradictory or impossible."),
+});
+export type StructuralEscalation = z.infer<typeof StructuralEscalationSchema>;
+
 export const VolumeStateSchema = z
   .object({
     schemaVersion: requiredString.describe("Version of the canonical volume-state schema."),
@@ -61,6 +79,9 @@ export const VolumeStateSchema = z
     outputFiles: z.array(OutputFileSchema).describe("Files generated during processing."),
     notionSyncStatus: requiredString.nullable().describe("Notion synchronization status, when integration exists."),
     zoteroSyncStatus: requiredString.nullable().describe("Zotero synchronization status, when integration exists."),
+    structuralEscalation: StructuralEscalationSchema.nullable().describe(
+      "Structural escalation record when CP2 verdict is split or combine. Null unless escalation occurred."
+    ),
   })
   .superRefine((state, context) => {
     if (state.status === "approved" && (!state.finalAudit || !state.finalAudit.passed)) {

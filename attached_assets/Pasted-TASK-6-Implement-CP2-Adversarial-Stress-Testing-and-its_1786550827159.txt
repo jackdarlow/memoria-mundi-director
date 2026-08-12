@@ -1,0 +1,339 @@
+TASK 6: Implement CP2 Adversarial Stress Testing and its quality gate.
+
+Current system:
+- schemas complete
+- deterministic quality system complete
+- CP0 Reader complete
+- CP1 Discovery complete
+- CP1 independent Semantic Auditor complete
+- CP1 automatic revision loop complete
+- filesystem persistence complete
+- all 43 tests passing
+
+Do NOT implement CP3, CP4, DOCX, Notion, Zotero, web research, or batch processing yet.
+
+GOAL
+
+Implement:
+
+Approved CP1
+→ CP2 Adversarial Historian
+→ deterministic completeness
+→ independent CP2 semantic audit
+→ targeted CP2 revision if needed
+→ PASS or HUMAN_REVIEW_REQUIRED
+
+CP2 is prosecution.
+
+It must NOT behave like an editor trying to preserve CP1.
+
+1. CP2 ADVERSARIAL HISTORIAN
+
+Create:
+
+src/agents/cp2-stress-tester.ts
+src/prompts/cp2-stress-test.ts
+
+Input:
+- raw CP0
+- CP0Assessment
+- approved CP1Discovery
+- governing directive
+- adjacent-volume context if available
+- current Master Volume Register context if available
+- current revision number
+
+Output:
+CP2StressTest using the existing schema.
+
+CORE INSTRUCTION
+
+Assume CP1 contains important mistakes.
+
+Your job is to find reasons CP1 should NOT be trusted.
+
+Do not reward CP1 merely for being detailed.
+
+Attack:
+- chronology
+- opening boundary
+- closing boundary
+- title
+- subtitle
+- regional weighting
+- source-survival bias
+- Eurocentrism
+- excessive anti-Eurocentric correction
+- missing states/peoples
+- missing political history
+- missing military history
+- missing economic history
+- missing agriculture
+- missing religion
+- missing intellectual history
+- missing cultural history
+- missing technology
+- missing ordinary life
+- missing geography/environment
+- weak global synchronization
+- duplicate functions
+- unnecessary chapters or prospective chapter clusters
+- subjects carrying too many functions
+- famous-subject bias
+- underweighted high-importance subjects
+- narrative dead zones
+- abrupt transitions
+- historiographical traps
+- misleading periodization
+
+It must explicitly test ALL FIVE outcomes:
+
+1 retain
+2 expand
+3 contract
+4 split
+5 combine
+
+Do not make retain the default.
+
+For split:
+- identify exact proposed boundary/boundaries
+- explain why resulting periods are different historical worlds
+- identify downstream effects on adjacent volumes
+
+For combine:
+- identify what adjacent material should move
+- explain why the existing boundary is artificial
+
+For expand/contract:
+- specify proposed dates or scope
+
+The verdict must be historically argued.
+
+2. CP2 SEMANTIC AUDITOR
+
+Create:
+
+src/agents/cp2-auditor.ts
+src/prompts/cp2-auditor.ts
+
+This must be a separate Agent.
+
+Input:
+- CP0
+- approved CP1
+- CP2
+- CP2 rubric
+- governing directive
+- adjacent context
+
+Output:
+CheckpointAudit
+
+CP2 audit rules:
+
+Score >=3 requires:
+- all five structural cases genuinely argued
+- not merely "viable false" with one sentence
+- chronology attacked
+- both boundaries attacked
+- regional weighting attacked
+- source bias attacked
+- famous-subject bias considered
+- missing systems considered
+- narrative dead zones considered
+- historiographical traps considered
+- explicit verdict
+- concrete required resolutions
+
+If CP2 reads like a summary of CP1:
+score genuinely_adversarial <=2.
+
+If retain is obviously protected:
+score genuinely_adversarial <=2.
+
+If split/combine are dismissed ceremonially:
+their criteria <=2.
+
+3. CP2 REVISION AGENT
+
+Create:
+
+src/agents/cp2-reviser.ts
+src/prompts/cp2-reviser.ts
+
+Input:
+- current CP2
+- failed audit criteria
+- revision instructions
+- CP0
+- approved CP1
+- adjacent context
+
+Output:
+complete CP2StressTest.
+
+Preserve strong findings.
+Substantially revise weak prosecution.
+
+4. CP2 QUALITY LOOP
+
+Create:
+
+src/services/cp2-quality-loop.ts
+
+Flow:
+
+CP2 generation
+→ deterministic completeness
+→ semantic audit
+→ audit engine
+→ PASS or REVISE
+→ targeted revision
+→ re-audit
+→ PASS or HUMAN_REVIEW_REQUIRED
+
+Use CP2 retry maximum from retry policy:
+2 revisions
+
+Persist:
+
+cp2.json
+cp2-completeness.json
+cp2-audit.json
+
+Revisions:
+cp2-revision-01.json
+cp2-audit-01.json
+etc.
+
+Accepted:
+cp2-approved.json
+
+Never overwrite prior artifacts.
+
+5. STRUCTURAL ESCALATION
+
+This is important.
+
+If CP2 verdict is:
+split
+or
+combine
+
+AND the proposed change materially affects adjacent volumes:
+
+do NOT automatically mark the volume ready for CP3 yet.
+
+Set a flag:
+
+structuralEscalationRequired = true
+
+Add this field in an appropriate schema/state model if necessary.
+
+Store:
+- proposed change
+- affected volumes
+- reason
+- proposed new boundaries
+
+For the CURRENT skeleton workflow:
+
+A split/combine does NOT automatically require human review if:
+- CP2 is high quality
+- the downstream consequences are clearly specified
+- later CP3 can resolve it
+
+But it must be prominently recorded for CP3 and the later Master Volume Register updater.
+
+If the proposal creates contradictory or impossible adjacent boundaries:
+human_review_required.
+
+6. DIRECTOR PIPELINE
+
+Create or update:
+
+src/director/run-through-cp2.ts
+
+Flow:
+
+CP0
+→ CP1 quality loop
+→ approved CP1
+→ CP2 stress test
+→ CP2 quality loop
+
+If CP1 is not approved:
+CP2 must not run.
+
+If CP2 passes:
+status = cp2_approved
+
+If CP2 fails retry maximum:
+status = human_review_required
+
+Add cp2_approved to VolumeStatus if necessary.
+
+Do not run CP3 yet.
+
+7. MOCK TESTS
+
+No real API calls.
+
+Add tests:
+
+1. CP2 cannot run without approved CP1.
+2. Strong adversarial CP2 passes first audit.
+3. Ceremonial retain/expand/contract/split/combine analysis triggers revision.
+4. CP2 that merely summarizes CP1 triggers revision.
+5. Weak split analysis triggers revision.
+6. REVISE then PASS creates artifacts correctly.
+7. CP2 retry maximum is 2.
+8. Exceeding retry maximum triggers human_review_required.
+9. Split verdict records structural escalation.
+10. Combine verdict records structural escalation.
+11. Retain verdict does not create unnecessary structural escalation.
+12. Contradictory adjacent boundaries trigger human review.
+13. cp2-approved.json is created only after PASS.
+14. Prior CP2 revisions are never overwritten.
+15. All five structural cases remain mandatory.
+16. Tests make zero real OpenAI API calls.
+
+8. README
+
+Update status:
+
+CP0 Reader: complete
+CP1 Discovery: complete
+CP1 Audit/Revision: complete
+CP2 Adversarial Stress Test: complete
+CP2 Audit/Revision: complete
+CP3: not implemented
+CP4: not implemented
+DOCX: not implemented
+Notion: not implemented
+Zotero: not implemented
+
+Explain:
+
+"CP2 is intentionally isolated from the CP1 historian and is instructed to prosecute the architecture rather than preserve it."
+
+9. VALIDATION
+
+Run:
+
+npm run typecheck
+npm test
+npm run build
+
+Do not make real OpenAI API requests.
+
+Do not start Task 7.
+
+At the end report:
+- files created
+- adversarial behavior
+- structural escalation behavior
+- revision behavior
+- tests passed
+- zero real API calls

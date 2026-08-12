@@ -36,6 +36,7 @@ const dummyVolumeState: VolumeState = {
   outputFiles: [],
   notionSyncStatus: null,
   zoteroSyncStatus: null,
+  structuralEscalation: null,
 };
 
 VolumeStateSchema.parse(dummyVolumeState);
