@@ -1,0 +1,517 @@
+We are now building Memoria Mundi Director v0.1.
+
+TASK 2: Build the canonical volume state and checkpoint schemas.
+
+The system must use Zod schemas as the authoritative structured-data contract. These schemas will later control AI structured output, quality auditing, Notion synchronization, Zotero research planning, DOCX generation, and batch processing.
+
+Do not implement AI agents yet.
+Do not implement Notion or Zotero yet.
+Do not add API keys.
+Do not remove the existing working initialization.
+
+Create the following files:
+
+src/schemas/common.ts
+src/schemas/cp0.ts
+src/schemas/cp1.ts
+src/schemas/cp2.ts
+src/schemas/cp3.ts
+src/schemas/cp4.ts
+src/schemas/audit.ts
+src/schemas/volume-state.ts
+src/schemas/index.ts
+
+GENERAL RULES
+
+1. Use Zod.
+2. Export both schemas and inferred TypeScript types.
+3. Give important fields meaningful descriptions with .describe().
+4. Prefer structured arrays of objects over giant undifferentiated strings.
+5. Do not make historically required fields optional merely for convenience.
+6. Add schemaVersion to the canonical VolumeState.
+7. Use ISO date-time strings for processing timestamps.
+8. Historical dates must remain strings because dates such as "c. 900 BC" cannot be represented safely as JavaScript Date objects.
+
+COMMON SCHEMAS
+
+Create reusable schemas for:
+
+HistoricalClaim:
+- claim
+- confidence enum:
+  - secure
+  - probable
+  - plausible_disputed
+  - speculative
+  - later_tradition
+- rationale
+- evidenceNeeded array
+- sourceRisks array
+
+HistoricalPerson:
+- name
+- role
+- historicalImportance
+- evidenceStatus
+- chapters array
+
+Region:
+- name
+- tier enum:
+  - core
+  - secondary
+  - synchronization
+- historicalFunction
+- sourceBias
+- directConnections array
+
+DeepDive:
+- title
+- subject
+- historicalQuestion
+- whyItMatters
+- evidenceNeeded array
+- sourceFamilies array
+- quantitativeNeeds array
+- visualNeeds array
+- risks array
+- relatedChapters array
+
+AverageJoeOpportunity:
+- title
+- socialType
+- place
+- period
+- historicalQuestions array
+- evidenceBase array
+- reconstructionLimits array
+- relatedChapters array
+
+Flourish:
+- title
+- category
+- description
+- historicalQuestion
+- evidenceNeeded array
+- defensibilityRisks array
+- relatedChapters array
+
+VisualRequirement:
+- title
+- type
+- historicalQuestion
+- evidenceRequired array
+- uncertaintyDisplay
+- relatedChapters array
+
+HistoriographicalTrial:
+- claim
+- competingInterpretations array
+- evidenceNeeded array
+- decisionStandard
+- currentAssessment
+- relatedChapters array
+
+Misconception:
+- misconception
+- corrective
+- evidenceNeeded array
+- relatedChapters array
+
+Mystery:
+- question
+- classification enum:
+  - unknowable
+  - unresolved_researchable
+  - poor_evidence
+  - contradictory_evidence
+  - pseudo_mystery
+- whyUnresolved
+- evidenceNeeded array
+
+CP0
+
+CP0Assessment must contain:
+- sourceFile
+- inheritedVolumeNumber
+- inheritedTitle
+- inheritedSubtitle
+- inheritedOpeningDate
+- inheritedClosingDate
+- strengths array
+- weaknesses array
+- boundaryProblems array
+- regionalProblems array
+- structuralProblems array
+- provisionalVerdict
+
+CP1
+
+This is critical.
+
+Create CP1Discovery with ALL TWENTY required sections A-T.
+
+Do not combine or omit any.
+
+A chronology
+B geographicArchitecture
+C statesPeoplesInstitutions
+D individuals
+E politicalDiplomaticHistory
+F militaryHistory
+G economyMaterialSystems
+H religionIdeas
+I literatureArtScienceTechnology
+J averageJoe
+K geographyEnvironment
+L primarySourceEnvironment
+M historiographicalProblems
+N misconceptions
+O mysteries
+P deepDives
+Q flourishesMarginalia
+R visualArchitecture
+S globalSynchronization
+T transition
+
+Each section must be a structured object, not just a string.
+
+Every section must include:
+- summary
+- findings array
+- unresolvedQuestions array
+
+Then add section-specific fields.
+
+Examples:
+
+chronology:
+- events array containing date, event, regions, significance, confidence
+- highDensityPeriods
+- thinPeriods
+- chronologyRisks
+
+geographicArchitecture:
+- regions using Region schema
+- overrepresentedRegions
+- underrepresentedRegions
+- directConnections
+- simultaneityOnly
+
+individuals:
+- people using HistoricalPerson
+
+averageJoe:
+- opportunities using AverageJoeOpportunity
+
+historiographicalProblems:
+- trials using HistoriographicalTrial
+
+misconceptions:
+- register using Misconception
+
+mysteries:
+- register using Mystery
+
+deepDives:
+- candidates using DeepDive
+
+flourishesMarginalia:
+- candidates using Flourish
+
+visualArchitecture:
+- requirements using VisualRequirement
+
+globalSynchronization:
+- synchronizationPoints containing:
+  - date
+  - focalEvent
+  - elsewhere array
+  - relationship enum:
+    direct
+    indirect
+    parallel
+    simultaneity
+  - significance
+
+transition:
+- openingWorld
+- transformations
+- closingWorld
+- whyNextVolumeIsDifferent
+
+Make reasonable structured fields for all remaining sections.
+
+CP2
+
+Create CP2StressTest containing:
+
+- retainCase
+- expandCase
+- contractCase
+- splitCase
+- combineCase
+
+Each should contain:
+- viable boolean
+- argument
+- evidence
+- consequences
+
+Also include:
+- chronologyProblems
+- boundaryProblems
+- regionalWeightingProblems
+- sourceSurvivalBias
+- eurocentrismProblems
+- antiEurocentricOvercorrection
+- missingPoliticalHistory
+- missingMilitaryHistory
+- missingEconomicHistory
+- missingReligiousHistory
+- missingIntellectualHistory
+- missingCulturalHistory
+- missingTechnology
+- missingAgriculture
+- missingOrdinaryLife
+- missingGeography
+- synchronizationProblems
+- duplicationProblems
+- narrativeDeadZones
+- fameBias
+- historiographicalTraps
+- periodizationProblems
+
+Every problem should use a reusable StressTestFinding:
+- category
+- severity enum low/medium/high/critical
+- finding
+- evidence
+- requiredResolution
+
+Then:
+- verdict enum retain/expand/contract/split/combine
+- verdictReason
+- requiredStructuralChanges
+
+CP3
+
+Create:
+
+Chapter:
+- number
+- part
+- title
+- purpose
+- chronology
+- regions
+- majorPeople
+- majorEvents
+- politicalSystems
+- militarySystems
+- economicSystems
+- religiousIntellectualSystems
+- ordinaryLife
+- sourceEnvironment
+- historiographicalHazards
+- misconceptions
+- deepDives
+- flourishes
+- visuals
+- synchronizationPoints
+- transitionFunction
+
+Part:
+- number
+- title
+- purpose
+- chapters
+
+CP3StructuralFreeze:
+- finalVolumeNumber
+- title
+- subtitle
+- openingDate
+- closingDate
+- centralHistoricalProblem
+- narrativeThesis
+- openingBoundaryRationale
+- closingBoundaryRationale
+- regionalBalance
+- parts
+- chapters
+- majorIndividuals
+- majorEvents
+- majorSystems
+- deepDives
+- averageJoeOpportunities
+- misconceptionTargets
+- historiographicalTrials
+- globalSynchronizationPoints
+- visualRequirements
+- transitionToNextVolume
+- cp2Resolutions
+
+CP4
+
+Create:
+
+ResearchDossier:
+- id
+- subject
+- priority enum I/II/III/IV
+- questionsToAnswer
+- evidenceNeeded
+- primarySourceFamilies
+- secondaryScholarshipNeeds
+- historiographicalProblem
+- quantitativeNeeds
+- visualNeeds
+- relatedChapters
+- architectureChangingPotential
+
+PrimarySourceTarget:
+- subject
+- authors
+- works
+- archives
+- documentaryCollections
+- inscriptionCorpora
+- archaeologicalDatasets
+- translatedEditions
+- digitalRepositories
+- manuscriptTraditions
+- notes
+
+QuantitativeVerificationItem:
+- claimOrNumber
+- category
+- anticipatedEvidenceType enum:
+  contemporary_documentary
+  contemporary_literary
+  archaeological_estimate
+  modern_reconstruction
+  disputed
+  unknown
+- verificationMethod
+- relatedChapters
+
+EvidenceRisk:
+- subject
+- riskType
+- severity
+- description
+- mitigation
+- relatedChapters
+
+CP4ResearchMobilization:
+- dossiers
+- primarySourceAcquisition
+- secondaryScholarshipMap
+- historiographicalTrials
+- quantitativeLedger
+- claimVerificationTargets
+- deepDivePackets
+- averageJoePackets
+- visualResearchProgram
+- chronologyProgram
+- evidenceRiskRegister
+- researchPriorities
+
+AUDIT
+
+Create AuditCriterion:
+- id
+- checkpoint
+- section
+- description
+- score integer 0 through 5
+- weight
+- critical boolean
+- passed boolean
+- problems
+- requiredRevision
+
+CheckpointAudit:
+- checkpoint
+- passed
+- score
+- criticalFailures
+- criteria
+- revisionInstructions
+
+FinalAudit:
+- passed
+- overallScore
+- cp0Audit
+- cp1Audit
+- cp2Audit
+- cp3Audit
+- cp4Audit
+- crossCheckpointProblems
+- finalRevisionInstructions
+
+VOLUME STATE
+
+Create VolumeStatus enum:
+- cp0_ingested
+- cp1_in_progress
+- cp1_audit
+- cp2_in_progress
+- cp3_in_progress
+- cp4_in_progress
+- final_audit
+- approved
+- human_review_required
+- failed
+
+VolumeState:
+- schemaVersion
+- volumeId
+- status
+- createdAt
+- updatedAt
+- cp0
+- cp1 nullable
+- cp1Audit nullable
+- cp2 nullable
+- cp2Audit nullable
+- cp3 nullable
+- cp3Audit nullable
+- cp4 nullable
+- cp4Audit nullable
+- finalAudit nullable
+- revisionCounts object for cp1/cp2/cp3/cp4
+- outputFiles array
+- notionSyncStatus nullable
+- zoteroSyncStatus nullable
+
+VALIDATION
+
+Create tests that prove:
+
+1. CP1 cannot validate if Q flourishesMarginalia is missing.
+2. CP1 cannot validate if any A-T section is missing.
+3. CP2 cannot validate without all five structural cases.
+4. CP3 Chapter requires purpose and sourceEnvironment.
+5. VolumeState accepts cp0 with later checkpoints null.
+6. An approved VolumeState requires finalAudit to exist and passed=true. Use a Zod refinement for this.
+7. human_review_required remains valid even if finalAudit failed.
+
+Update src/index.ts so it validates one small dummy VolumeState and then prints:
+
+"Memoria Mundi Director schemas initialized"
+
+Run:
+npm run typecheck
+npm test
+npm run build
+npm start
+
+Fix all errors before stopping.
+
+At the end, summarize:
+- files created
+- schemas created
+- tests passed
+- any design decisions you had to make
