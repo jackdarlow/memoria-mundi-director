@@ -1,0 +1,471 @@
+TASK 5: Build the independent CP1 Semantic Auditor and automatic revision loop.
+
+Current system:
+- schemas complete
+- deterministic quality system complete
+- CP0 Reader implemented
+- CP1 Discovery Historian implemented
+- filesystem VolumeState persistence implemented
+- CP1 deterministic completeness implemented
+- all 29 tests passing
+
+Do not implement CP2, CP3, CP4, Notion, Zotero, DOCX, or batch processing yet.
+
+GOAL
+
+Implement:
+
+CP1 Discovery
+→ deterministic completeness
+→ independent semantic audit
+→ targeted revision
+→ deterministic completeness again
+→ semantic re-audit
+→ PASS or HUMAN_REVIEW_REQUIRED
+
+This is the mechanism that must prevent shallow but technically complete outputs.
+
+1. CREATE THE CP1 SEMANTIC AUDITOR
+
+Create:
+
+src/agents/cp1-auditor.ts
+src/prompts/cp1-auditor.ts
+
+The CP1 Auditor must be a separate Agent from the CP1 Discovery Historian.
+
+Input:
+- original raw CP0
+- CP0Assessment
+- current CP1Discovery
+- governing directive
+- SKELETON quality profile
+- machine-readable CP1 rubric
+- adjacent-volume context if supplied
+- current revision number
+
+Output:
+CheckpointAudit using the existing audit schema.
+
+The auditor is NOT an editor.
+
+Its job is prosecution and quality judgment.
+
+It must evaluate every CP1 A-T section independently.
+
+Use the rubric scale:
+
+0 missing
+1 generic/templated
+2 shallow
+3 useful skeleton
+4 strong
+5 exceptional
+
+CURRENT PASS STANDARD:
+
+SKELETON:
+- overall >= 80%
+- every critical criterion >= 3
+- no objective completeness failures
+
+AUDITOR BEHAVIOR
+
+The auditor must explicitly ask:
+
+Could this section substantially belong to another historical volume with only the names changed?
+
+If yes, score <= 2.
+
+Examples of unacceptable generic output:
+
+"Study military organization, logistics, weapons and tactics."
+
+"Include ordinary people such as farmers and soldiers."
+
+"Include interesting artifacts, food and unusual laws."
+
+"Review the historiography."
+
+"Add maps of important regions."
+
+These are not useful skeleton-level discovery.
+
+A score of 3 requires meaningful volume-specific historical content.
+
+For each failed criterion return:
+- exact problem
+- why it matters historically
+- required revision
+- sections affected
+
+The auditor must not inflate scores to avoid revision.
+
+It should prefer one targeted revision over accepting weak material.
+
+2. SPECIAL CP1 AUDIT RULES
+
+A CHRONOLOGY
+
+Score >=3 requires:
+- actual period-specific events/horizons
+- chronology problems
+- high-density or thin periods
+- uncertainty where relevant
+
+B GEOGRAPHY
+
+Score >=3 requires:
+- actual regions
+- their historical function
+- connection versus simultaneity
+- source-survival issues where relevant
+
+C STATES/PEOPLES/INSTITUTIONS
+
+Score >=3 requires:
+- actual states/peoples/institutions
+- some explanation of how institutions function
+
+D INDIVIDUALS
+
+Score >=3 requires:
+- actual people
+- historical function
+- famous versus consequential distinction where relevant
+
+E POLITICAL/DIPLOMATIC
+
+Score >=3 requires actual political mechanisms:
+- legitimacy
+- succession
+- administration
+- law
+- taxation
+- diplomacy
+- alliances
+- imperial/local government
+as appropriate to the volume
+
+F MILITARY
+
+Score >=3 cannot be a list of battles.
+
+It should address actual systems where relevant:
+- objectives
+- manpower
+- command
+- weapons
+- tactics
+- operations
+- logistics
+- food
+- animals
+- roads
+- fleets
+- siege
+- intelligence
+- communications
+- finance
+- morale
+- disease
+- occupation
+- prisoners
+- adaptation
+
+G ECONOMY/MATERIAL
+
+Score >=3 requires actual material systems:
+- agriculture
+- labor
+- taxation
+- money/value
+- credit/debt where relevant
+- trade
+- workshops
+- commodities
+- transport
+- state finance
+as appropriate
+
+H RELIGION/IDEAS
+
+Score >=3 requires actual institutions, beliefs, rituals, intellectual movements, or political thought.
+
+I LITERATURE/ART/SCIENCE/TECHNOLOGY
+
+Score >=3 requires actual works, traditions, technologies, artistic environments, or information systems.
+
+J AVERAGE JOE
+
+Score >=3 requires actual evidentiary environments.
+
+"Farmer" alone is not enough.
+
+Example:
+"Deir el-Medina workman using ration records, ostraca and legal documents"
+
+is meaningful.
+
+K GEOGRAPHY/ENVIRONMENT
+
+Score >=3 requires geography explaining decisions and constraints.
+
+L PRIMARY SOURCES
+
+Score >=3 requires actual source families and source problems.
+
+It should identify where relevant:
+- contemporary texts
+- later texts
+- archaeology
+- inscriptions
+- quantitative evidence
+- scientific evidence
+- hostile sources
+- source deserts
+
+M HISTORIOGRAPHY
+
+Score >=3 requires actual disputes and why historians disagree.
+
+N MISCONCEPTIONS
+
+Score >=3 requires actual volume-specific misconceptions and corrective direction.
+
+O MYSTERIES
+
+Score >=3 requires genuine unresolved historical questions and classification.
+
+P DEEP DIVES
+
+Score >=3 requires actual candidates and why each teaches a larger system.
+
+Q FLOURISHES/MARGINALIA
+
+Score >=3 requires actual memorable candidates.
+
+Generic categories score <=1.
+
+Each useful candidate should answer a historical question.
+
+R VISUALS
+
+Score >=3 requires actual visual candidates and what historical question each answers.
+
+S GLOBAL SYNCHRONIZATION
+
+Score >=3 requires actual synchronization points and relationship labels:
+direct
+indirect
+parallel
+simultaneity
+
+T TRANSITION
+
+Score >=3 requires:
+- opening world
+- what changed
+- closing world
+- why next volume is a new problem
+
+3. TARGETED REVISION AGENT
+
+Create:
+
+src/agents/cp1-reviser.ts
+src/prompts/cp1-reviser.ts
+
+This can use the historian model configuration but must be a distinct Agent instance.
+
+Input:
+- raw CP0
+- CP0Assessment
+- current CP1
+- failed audit criteria
+- exact revision instructions
+- governing directive
+- adjacent context
+
+Output:
+a COMPLETE CP1Discovery object.
+
+Important:
+
+It must preserve strong sections unless revision requires cross-sectional changes.
+
+It must revise failed/weak sections substantially.
+
+It must not simply append phrases to satisfy the rubric.
+
+It must maintain internal consistency across A-T.
+
+If chronology or boundaries change, it must update affected regions, synchronization and transition.
+
+4. REVISION LOOP SERVICE
+
+Create:
+
+src/services/cp1-quality-loop.ts
+
+Workflow:
+
+A. Run deterministic completeness.
+
+If objective failure:
+- revision required
+- send objective failures to reviser
+
+B. Run semantic CP1 Auditor.
+
+C. Feed CheckpointAudit through deterministic audit engine.
+
+D. If PASS:
+- save cp1-audit.json
+- update VolumeState
+- return approved CP1
+
+E. If REVISE:
+- increment cp1 revision count
+- save:
+  cp1-revision-01.json
+  cp1-audit-01.json
+  etc.
+- invoke CP1 Reviser
+- rerun deterministic completeness
+- rerun semantic auditor
+
+F. Continue until:
+- PASS
+or
+- CP1 max revisions reached
+
+G. If maximum reached:
+- status = human_review_required
+- preserve latest CP1 and all audits
+- return clear escalation reason
+
+Never discard prior revisions.
+
+5. AUDITOR MODEL CONFIGURATION
+
+Update model config to support:
+
+MM_AUDITOR_MODEL
+
+Add to .env.example.
+
+Keep model selection centralized.
+
+Do not hardcode a model throughout the codebase.
+
+6. UPDATE DIRECTOR PIPELINE
+
+Update:
+
+src/director/run-cp0-cp1.ts
+
+New flow:
+
+CP0 Reader
+→ CP1 Discovery
+→ CP1 quality loop
+→ PASS or HUMAN REVIEW
+
+If PASS:
+status should advance beyond cp1_audit in a way that clearly indicates CP1 is approved and ready for CP2.
+
+If the existing VolumeStatus enum does not contain a good state such as cp1_approved, add it carefully and update tests.
+
+Do not advance to CP2 because CP2 is not implemented yet.
+
+7. AUDIT ARTIFACTS
+
+Store:
+
+volumes/<volumeId>/
+  cp0.json
+  cp1.json
+  cp1-completeness.json
+  cp1-audit.json
+
+For revisions:
+
+  cp1-revision-01.json
+  cp1-audit-01.json
+  cp1-revision-02.json
+  cp1-audit-02.json
+
+The final accepted CP1 should also be written to:
+
+cp1-approved.json
+
+8. MOCK TESTING
+
+No real API calls in tests.
+
+Create mock auditor outputs supporting:
+
+PASS
+REVISE
+REVISE then PASS
+repeated failure → HUMAN_REVIEW_REQUIRED
+
+Tests:
+
+1. Strong CP1 passes on first semantic audit.
+2. Technically complete but generic Flourishes receives low score and revision.
+3. Generic military section receives low score and revision.
+4. Revision loop preserves strong sections when mock reviser changes weak sections.
+5. REVISE then PASS creates revision artifacts.
+6. Revision count increments correctly.
+7. Maximum CP1 revisions triggers human_review_required.
+8. Failed audits are persisted.
+9. Approved CP1 creates cp1-approved.json.
+10. No prior revision artifact is overwritten.
+11. Objective completeness failure enters revision loop before semantic PASS can be accepted.
+12. CP1 cannot be approved if final semantic audit has a critical criterion below 3.
+13. Overall score below 80 cannot pass SKELETON.
+14. Tests make zero real OpenAI API calls.
+
+9. README
+
+Update current status:
+
+Schemas: complete
+Quality system: complete
+CP0 Reader: complete
+CP1 Discovery: complete
+CP1 Semantic Auditor: complete
+CP1 Revision Loop: complete
+CP2: not implemented
+CP3: not implemented
+CP4: not implemented
+DOCX: not implemented
+Notion: not implemented
+Zotero: not implemented
+
+Add a short explanation:
+
+"The Director uses independent generation and audit agents so the model that creates historical architecture is not solely responsible for judging its own work."
+
+10. VALIDATION
+
+Run:
+
+npm run typecheck
+npm test
+npm run build
+
+Do not make a real OpenAI API request.
+
+Do not start Task 6.
+
+At the end report:
+
+- files created
+- audit behavior
+- revision-loop behavior
+- persistence artifacts
+- tests passed
+- confirmation of zero real API calls

@@ -22,52 +22,72 @@ Set `OPENAI_API_KEY` in your environment or copy `.env.example` to `.env` before
 
 ## Architecture
 
+The Director uses independent generation and audit agents so the model that creates historical architecture is not solely responsible for judging its own work.
+
 ```
 CP0 text input
       │
       ▼
- CP0 Reader (AI)          ← reads the inherited proposal as a hypothesis
+ CP0 Reader (AI)                    ← reads the inherited proposal as a hypothesis
       │
       ▼
- CP0Assessment (Zod)      ← schema-validated structured output
+ CP0Assessment (Zod)                ← schema-validated structured output
       │
       ▼
- CP1 Discovery Historian (AI)   ← independently investigates all 20 A–T categories
+ CP1 Discovery Historian (AI)       ← independently investigates all 20 A–T categories
       │
       ▼
- CP1Discovery (Zod)       ← schema-validated structured output
+ CP1Discovery (Zod)                 ← schema-validated structured output
       │
       ▼
- Deterministic Completeness Checker   ← catches objective failures without LLM judgment
-      │
-      ├── FAIL → state: cp1_in_progress (completeness failures logged)
-      │
-      └── PASS → state: cp1_audit (semantic audit pending)
+ ┌──────────────── CP1 Quality Loop ────────────────────────────────────────┐
+ │                                                                           │
+ │  A. Deterministic completeness check                                      │
+ │       FAIL → CP1 Targeted Reviser (AI) → loop again                      │
+ │                                                                           │
+ │  B. CP1 Semantic Auditor (AI)    ← independent prosecution; never edits  │
+ │       scores every section 0–5 using the rubric                           │
+ │                                                                           │
+ │  C. Deterministic audit engine   ← calculates weighted score, critical    │
+ │       failures, outcome: PASS / REVISE / HUMAN_REVIEW_REQUIRED           │
+ │                                                                           │
+ │  PASS → cp1-approved.json, status = cp1_approved                         │
+ │  REVISE → cp1-revision-NN.json, cp1-audit-NN.json → loop again           │
+ │  Max revisions → status = human_review_required                          │
+ └───────────────────────────────────────────────────────────────────────────┘
 ```
 
 **Deterministic Director.** The Director orchestrates the pipeline with explicit state
 transitions, schema validation at every boundary, and deterministic quality gates. AI agents
-are specialist historians, not orchestrators.
+are specialist historians or auditors, not orchestrators.
 
-**AI Specialists.** Each checkpoint stage uses a dedicated `Agent` with a structured `outputType`
-(a Zod schema). The model cannot produce output that fails schema validation; if it does the
-pipeline treats it as a hard failure.
+**AI Specialists.** Three agents for CP1:
+- *CP1 Discovery Historian* — creates the discovery architecture
+- *CP1 Semantic Auditor* — prosecutes and scores it independently against the rubric
+- *CP1 Targeted Reviser* — revises only the failed/weak sections; preserves strong ones
+
+Each uses a structured `outputType` (Zod schema). If the model produces output that fails
+schema validation, the pipeline treats it as a hard failure.
 
 **Canonical JSON State.** Every volume is persisted to `volumes/<volumeId>/state.json` using
-atomic writes (write-then-rename). Checkpoint snapshots (`cp0.json`, `cp1.json`,
-`cp1-completeness.json`) are stored alongside the state. Approved volumes cannot be silently
-overwritten.
+atomic writes (write-then-rename). Snapshot artifacts alongside:
+- `cp0.json` — ingested CP0 assessment
+- `cp1.json` — current CP1 discovery (updated each revision)
+- `cp1-completeness.json` — latest completeness result
+- `cp1-audit.json` — initial semantic audit
+- `cp1-revision-NN.json` / `cp1-audit-NN.json` — per-revision artifacts (never overwritten)
+- `cp1-approved.json` — final passing CP1
 
-**Quality Gates.** Two kinds of gate operate before any semantic AI audit:
-- *Schema gates*: Zod parse at every agent boundary.
-- *Deterministic completeness gates*: objective checks (zero flourishes, missing CP1 sections,
-  insufficient CP4 packets, etc.) that do not require LLM judgment.
+**Quality Gates.** Three layers before approval:
+1. *Schema gates*: Zod parse at every agent boundary.
+2. *Deterministic completeness*: objective checks (missing sections, zero flourishes,
+   insufficient packets) without LLM judgment.
+3. *Semantic audit*: weighted rubric scoring (SKELETON profile: ≥ 80% overall, all
+   critical criteria ≥ 3) enforced by the deterministic audit engine, not the auditor.
 
-**Semantic audit** (Task 5) will apply the weighted rubric from `project/quality-rubric.json`
-using the `SKELETON` or `DEEP_DEVELOPMENT` quality profile.
-
-**Mock mode.** `MockAgentRunner` injects pre-built fixtures so the full CP0→CP1 flow can be
-tested and CI-verified without any OpenAI API calls.
+**Mock mode.** `MockAgentRunner` injects fixtures for CP0, CP1, audit sequences, and
+revised CP1 so the full pipeline — including audit/revision loops — can be verified in
+CI without any OpenAI API calls.
 
 ## Current Status
 
@@ -75,14 +95,14 @@ tested and CI-verified without any OpenAI API calls.
 |---|---|
 | Schemas (CP0–CP4, Audit, VolumeState) | ✅ complete |
 | Quality system (rubric, audit engine, completeness checker) | ✅ complete |
-| CP0 Reader | ✅ implemented |
-| CP1 Discovery Historian | ✅ implemented |
-| Volume-state persistence | ✅ implemented |
-| CP0→CP1 pipeline + CLI | ✅ implemented |
-| CP1 semantic audit | 🔲 not yet implemented |
-| CP2 Structural Stress Test | 🔲 not yet implemented |
-| CP3 Structural Freeze | 🔲 not yet implemented |
-| CP4 Research Mobilization | 🔲 not yet implemented |
-| Notion integration | 🔲 not yet implemented |
-| Zotero integration | 🔲 not yet implemented |
-| DOCX generation | 🔲 not yet implemented |
+| CP0 Reader | ✅ complete |
+| CP1 Discovery Historian | ✅ complete |
+| CP1 Semantic Auditor | ✅ complete |
+| CP1 Revision Loop | ✅ complete |
+| Volume-state persistence | ✅ complete |
+| CP2 Structural Stress Test | 🔲 not implemented |
+| CP3 Structural Freeze | 🔲 not implemented |
+| CP4 Research Mobilization | 🔲 not implemented |
+| DOCX generation | 🔲 not implemented |
+| Notion integration | 🔲 not implemented |
+| Zotero integration | 🔲 not implemented |

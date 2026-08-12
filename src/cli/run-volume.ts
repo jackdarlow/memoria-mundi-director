@@ -42,14 +42,16 @@ async function main(): Promise<void> {
     console.log(`CP1: failed`);
   }
 
-  if (result.completeness) {
-    const label = result.completeness.isComplete ? "PASS" : "FAIL";
-    console.log(`CP1 completeness: ${label}`);
-    if (!result.completeness.isComplete) {
-      result.completeness.objectiveFailures.forEach((f) =>
-        console.log(`  • ${f.message}`)
-      );
+  if (result.cp1Audit) {
+    const label = result.cp1Audit.passed ? "PASS" : "FAIL";
+    console.log(`CP1 audit: ${label}`);
+    if (!result.cp1Audit.passed && result.cp1Audit.revisionInstructions.length > 0) {
+      result.cp1Audit.revisionInstructions.forEach((i) => console.log(`  • ${i}`));
     }
+  }
+
+  if (result.escalationReason) {
+    console.log(`Escalation: ${result.escalationReason}`);
   }
 
   console.log(`State: ${result.statePath}`);

@@ -3,6 +3,7 @@ import path from "node:path";
 import { VolumeStateSchema, type VolumeState } from "../schemas/volume-state.js";
 import type { CP0Assessment } from "../schemas/cp0.js";
 import type { CP1Discovery } from "../schemas/cp1.js";
+import type { CheckpointAudit } from "../schemas/audit.js";
 import type { CompletenessResult } from "./completeness-checker.js";
 
 const VOLUMES_DIR = "volumes";
@@ -20,7 +21,7 @@ export function statePath(volumeId: string): string {
 
 // ─── Atomic write ──────────────────────────────────────────────────────────────
 
-function atomicWrite(filePath: string, data: unknown): void {
+export function atomicWrite(filePath: string, data: unknown): void {
   const dir = path.dirname(filePath);
   fs.mkdirSync(dir, { recursive: true });
   const tmp = `${filePath}.tmp`;
@@ -44,8 +45,7 @@ export function volumeStateExists(volumeId: string): boolean {
 
 /**
  * Create the initial VolumeState with a real CP0 assessment.
- * The directory is created automatically; state.json is written only once
- * we have valid CP0 data (avoiding placeholder-with-empty-strings problems).
+ * Only called once we have valid CP0 data — never writes empty placeholders.
  */
 export function createVolumeState(volumeId: string, cp0: CP0Assessment): VolumeState {
   const ts = nowIso();
@@ -70,7 +70,6 @@ export function createVolumeState(volumeId: string, cp0: CP0Assessment): VolumeS
     notionSyncStatus: null,
     zoteroSyncStatus: null,
   };
-  // Validate before persisting
   const validated = VolumeStateSchema.parse(state);
   atomicWrite(statePath(volumeId), validated);
   return validated;
@@ -118,4 +117,37 @@ export function saveCp1CompletenessSnapshot(
   result: CompletenessResult
 ): void {
   atomicWrite(path.join(volumeDir(volumeId), "cp1-completeness.json"), result);
+}
+
+/** Save the final passing CP1 as cp1-approved.json. */
+export function saveCp1Approved(volumeId: string, cp1: CP1Discovery): void {
+  atomicWrite(path.join(volumeDir(volumeId), "cp1-approved.json"), cp1);
+}
+
+/** Save a numbered revision: cp1-revision-01.json etc. Never overwrites. */
+export function saveCp1RevisionSnapshot(
+  volumeId: string,
+  revisionNumber: number,
+  cp1: CP1Discovery
+): void {
+  const name = `cp1-revision-${String(revisionNumber).padStart(2, "0")}.json`;
+  const filePath = path.join(volumeDir(volumeId), name);
+  if (fs.existsSync(filePath)) return; // never overwrite a prior revision
+  atomicWrite(filePath, cp1);
+}
+
+/** Save a numbered audit: cp1-audit-01.json etc. Never overwrites. */
+export function saveCp1AuditSnapshot(
+  volumeId: string,
+  revisionNumber: number,
+  audit: CheckpointAudit
+): void {
+  const name =
+    revisionNumber === 0
+      ? "cp1-audit.json"
+      : `cp1-audit-${String(revisionNumber).padStart(2, "0")}.json`;
+  const filePath = path.join(volumeDir(volumeId), name);
+  // Never overwrite a prior audit artifact
+  if (fs.existsSync(filePath) && name !== "cp1-audit.json") return;
+  atomicWrite(filePath, audit);
 }

@@ -1,6 +1,90 @@
 import type { AgentRunner } from "./agent-runner.js";
 import type { CP0Assessment } from "../schemas/cp0.js";
 import type { CP1Discovery } from "../schemas/cp1.js";
+import type { CheckpointAudit, AuditCriterion } from "../schemas/audit.js";
+import type { QualityCriterion, QualityProfileName } from "../config/quality-rubric.js";
+import { qualityRubric } from "../config/quality-rubric.js";
+
+// ─── Mock audit helpers ────────────────────────────────────────────────────────
+
+/** Build a passing CheckpointAudit from rubric criteria (all scored 4). */
+export function buildPassingCp1Audit(
+  rubricCriteria?: QualityCriterion[]
+): CheckpointAudit {
+  const criteria = (rubricCriteria ?? qualityRubric.criteria.cp1).map(
+    (rc): AuditCriterion => ({
+      id: rc.id,
+      checkpoint: "cp1",
+      section: rc.section,
+      description: rc.description,
+      score: 4,
+      weight: rc.weight,
+      critical: rc.critical,
+      passed: true,
+      problems: [],
+      requiredRevision: "No revision required.",
+    })
+  );
+  return {
+    checkpoint: "cp1",
+    passed: true,
+    score: 4,
+    criticalFailures: [],
+    criteria,
+    revisionInstructions: [],
+  };
+}
+
+/** Build a failing CheckpointAudit with the specified criterion IDs scored 2. */
+export function buildFailingCp1Audit(
+  failingCriterionIds: string[],
+  rubricCriteria?: QualityCriterion[]
+): CheckpointAudit {
+  const failSet = new Set(failingCriterionIds);
+  const criteria = (rubricCriteria ?? qualityRubric.criteria.cp1).map(
+    (rc): AuditCriterion => {
+      const failing = failSet.has(rc.id);
+      return {
+        id: rc.id,
+        checkpoint: "cp1",
+        section: rc.section,
+        description: rc.description,
+        score: failing ? 2 : 4,
+        weight: rc.weight,
+        critical: rc.critical,
+        passed: !failing,
+        problems: failing ? [`Section is generic and could belong to another volume.`] : [],
+        requiredRevision: failing
+          ? `Revise ${rc.id} with volume-specific content.`
+          : "No revision required.",
+      };
+    }
+  );
+  const criticalFailures = criteria
+    .filter((c) => c.critical && !c.passed)
+    .map((c) => c.id);
+  return {
+    checkpoint: "cp1",
+    passed: false,
+    score: 2,
+    criticalFailures,
+    criteria,
+    revisionInstructions: failingCriterionIds.map(
+      (id) => `Revise ${id}: replace generic content with volume-specific historical substance.`
+    ),
+  };
+}
+
+// ─── MockAgentRunner ──────────────────────────────────────────────────────────
+
+export type MockAgentRunnerOptions = {
+  cp0?: CP0Assessment;
+  cp1?: CP1Discovery;
+  /** Sequence of audits returned in order; last is repeated when exhausted. */
+  auditSequence?: CheckpointAudit[];
+  /** CP1 returned by the reviser on each revision (optional override). */
+  revisedCp1?: CP1Discovery;
+};
 
 /**
  * Mock AgentRunner for tests. Injects pre-built fixtures without calling the OpenAI API.
@@ -8,10 +92,15 @@ import type { CP1Discovery } from "../schemas/cp1.js";
 export class MockAgentRunner implements AgentRunner {
   private cp0Override?: CP0Assessment;
   private cp1Override?: CP1Discovery;
+  private auditSequence: CheckpointAudit[];
+  private auditCallCount = 0;
+  private revisedCp1Override?: CP1Discovery;
 
-  constructor(options?: { cp0?: CP0Assessment; cp1?: CP1Discovery }) {
+  constructor(options?: MockAgentRunnerOptions) {
     this.cp0Override = options?.cp0;
     this.cp1Override = options?.cp1;
+    this.auditSequence = options?.auditSequence ?? [buildPassingCp1Audit()];
+    this.revisedCp1Override = options?.revisedCp1;
   }
 
   async runCp0Reader(options: {
@@ -31,7 +120,37 @@ export class MockAgentRunner implements AgentRunner {
     if (this.cp1Override) return this.cp1Override;
     return buildDefaultCp1();
   }
+
+  async runCp1Auditor(_options: {
+    rawCp0Text: string;
+    cp0Assessment: CP0Assessment;
+    cp1: CP1Discovery;
+    rubricCriteria: QualityCriterion[];
+    profile: QualityProfileName;
+    adjacentVolumeContext?: string;
+    revisionNumber: number;
+  }): Promise<CheckpointAudit> {
+    const index = Math.min(this.auditCallCount, this.auditSequence.length - 1);
+    this.auditCallCount++;
+    return this.auditSequence[index];
+  }
+
+  async runCp1Reviser(_options: {
+    rawCp0Text: string;
+    cp0Assessment: CP0Assessment;
+    currentCp1: CP1Discovery;
+    failedCriteria: AuditCriterion[];
+    revisionInstructions: string[];
+    adjacentVolumeContext?: string;
+    revisionNumber: number;
+  }): Promise<CP1Discovery> {
+    if (this.revisedCp1Override) return this.revisedCp1Override;
+    // Default: return the current cp1 unchanged (simulates a reviser that fixed sections)
+    return _options.currentCp1;
+  }
 }
+
+// ─── Fixture builders ─────────────────────────────────────────────────────────
 
 export function buildDefaultCp0(
   sourceFile: string,
@@ -264,7 +383,10 @@ export function buildDefaultCp1(): CP1Discovery {
         {
           date: "c. 900 BC",
           focalEvent: "Foundation of mock polity",
-          elsewhere: ["Mediterranean: early Iron Age settlement patterns", "China: Western Zhou peak"],
+          elsewhere: [
+            "Mediterranean: early Iron Age settlement patterns",
+            "China: Western Zhou peak",
+          ],
           relationship: "parallel",
           significance:
             "Iron Age transitions occurring across Eurasia without demonstrable connection",
