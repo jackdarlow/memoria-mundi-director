@@ -1,0 +1,14 @@
+{
+  "owningCheckpoint": "cp1",
+  "downstreamCheckpoints": [
+    "cp2",
+    "cp3",
+    "cp4"
+  ],
+  "revisionInstructions": [
+    "Revise volume_specific_dossiers with volume-specific content.",
+    "[CP4: volume_specific_dossiers] Revise volume_specific_dossiers with volume-specific depth and specificity.",
+    "[Cross-checkpoint] Cross-checkpoint problem detected in criterion: volume_specific_dossiers."
+  ],
+  "reason": "cp4:volume_specific_dossiers→cp4; cross-checkpoint problems detected"
+}

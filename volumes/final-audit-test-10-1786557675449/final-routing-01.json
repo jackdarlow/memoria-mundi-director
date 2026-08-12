@@ -1,0 +1,13 @@
+{
+  "owningCheckpoint": "cp1",
+  "downstreamCheckpoints": [
+    "cp2",
+    "cp3",
+    "cp4"
+  ],
+  "revisionInstructions": [
+    "Revise chronology: depth and specificity insufficient for this volume.",
+    "[CP1: chronology] Revise chronology with volume-specific depth and specificity."
+  ],
+  "reason": "cp1:chronology→cp1"
+}

@@ -1,0 +1,11 @@
+{
+  "owningCheckpoint": "cp3",
+  "downstreamCheckpoints": [
+    "cp4"
+  ],
+  "revisionInstructions": [
+    "Revise resolves_all_critical_cp2_findings: depth and specificity insufficient for this volume.",
+    "[CP3: resolves_all_critical_cp2_findings] Revise resolves_all_critical_cp2_findings with volume-specific depth and specificity."
+  ],
+  "reason": "cp3:resolves_all_critical_cp2_findings→cp3"
+}

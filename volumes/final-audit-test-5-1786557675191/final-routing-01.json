@@ -1,0 +1,12 @@
+{
+  "owningCheckpoint": "cp2",
+  "downstreamCheckpoints": [
+    "cp3",
+    "cp4"
+  ],
+  "revisionInstructions": [
+    "Revise genuinely_adversarial: depth and specificity insufficient for this volume.",
+    "[CP2: genuinely_adversarial] Revise genuinely_adversarial with volume-specific depth and specificity."
+  ],
+  "reason": "cp2:genuinely_adversarial→cp2"
+}

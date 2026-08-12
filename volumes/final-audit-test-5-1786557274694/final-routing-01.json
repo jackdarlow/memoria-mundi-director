@@ -1,0 +1,14 @@
+{
+  "owningCheckpoint": "cp1",
+  "downstreamCheckpoints": [
+    "cp2",
+    "cp3",
+    "cp4"
+  ],
+  "revisionInstructions": [
+    "Revise genuinely_adversarial with volume-specific content.",
+    "[CP2: genuinely_adversarial] Revise genuinely_adversarial with volume-specific depth and specificity.",
+    "[Cross-checkpoint] Cross-checkpoint problem detected in criterion: genuinely_adversarial."
+  ],
+  "reason": "cp2:genuinely_adversarial→cp2; cross-checkpoint problems detected"
+}

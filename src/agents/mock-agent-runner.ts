@@ -4,10 +4,11 @@ import type { CP1Discovery } from "../schemas/cp1.js";
 import type { CP2StressTest } from "../schemas/cp2.js";
 import type { CP3StructuralFreeze } from "../schemas/cp3.js";
 import type { CP4ResearchMobilization } from "../schemas/cp4.js";
-import type { CheckpointAudit, AuditCriterion } from "../schemas/audit.js";
+import type { CheckpointAudit, AuditCriterion, FinalAudit } from "../schemas/audit.js";
 import type { StructuralEscalation } from "../schemas/volume-state.js";
 import type { QualityCriterion, QualityProfileName } from "../config/quality-rubric.js";
 import { qualityRubric } from "../config/quality-rubric.js";
+import type { CrossCheckpointIntegrityResult } from "../services/cross-checkpoint-integrity.js";
 
 // ─── CP1 mock audit helpers ────────────────────────────────────────────────────
 
@@ -581,6 +582,10 @@ export type MockAgentRunnerOptions = {
   cp4AuditSequence?: CheckpointAudit[];
   /** CP4 returned by the reviser. */
   revisedCp4?: CP4ResearchMobilization;
+  /** Final audit override (returned for every call regardless of sequence). */
+  finalAudit?: FinalAudit;
+  /** Final audit sequence (cycles through; last repeated when exhausted). */
+  finalAuditSequence?: FinalAudit[];
 };
 
 export class MockAgentRunner implements AgentRunner {
@@ -605,6 +610,10 @@ export class MockAgentRunner implements AgentRunner {
   private cp4AuditCallCount = 0;
   private revisedCp4Override?: CP4ResearchMobilization;
 
+  private finalAuditOverride?: FinalAudit;
+  private finalAuditSeqArr: FinalAudit[];
+  private finalAuditCallCount = 0;
+
   constructor(options?: MockAgentRunnerOptions) {
     this.cp0Override = options?.cp0;
     this.cp1Override = options?.cp1;
@@ -619,6 +628,8 @@ export class MockAgentRunner implements AgentRunner {
     this.cp4Override = options?.cp4;
     this.cp4AuditSequence = options?.cp4AuditSequence ?? [buildPassingCp4Audit()];
     this.revisedCp4Override = options?.revisedCp4;
+    this.finalAuditOverride = options?.finalAudit;
+    this.finalAuditSeqArr = options?.finalAuditSequence ?? [buildPassingFinalAudit()];
   }
 
   // ── CP0 ──────────────────────────────────────────────────────────────────────
@@ -806,6 +817,32 @@ export class MockAgentRunner implements AgentRunner {
   }): Promise<CP4ResearchMobilization> {
     if (this.revisedCp4Override) return this.revisedCp4Override;
     return _options.currentCp4;
+  }
+
+  // ── Final Audit ───────────────────────────────────────────────────────────────
+
+  async runFinalAuditor(_options: {
+    rawCp0Text: string;
+    cp0: CP0Assessment;
+    approvedCp1: CP1Discovery;
+    cp1Audit: CheckpointAudit | null;
+    approvedCp2: CP2StressTest;
+    cp2Audit: CheckpointAudit | null;
+    approvedCp3: CP3StructuralFreeze;
+    cp3Audit: CheckpointAudit | null;
+    approvedCp4: CP4ResearchMobilization;
+    cp4Audit: CheckpointAudit | null;
+    integrityResult: CrossCheckpointIntegrityResult;
+    structuralEscalation: StructuralEscalation | null;
+    adjacentVolumeContext?: string;
+    governingDirective?: string;
+    profile: QualityProfileName;
+    revisionNumber: number;
+  }): Promise<FinalAudit> {
+    if (this.finalAuditOverride) return this.finalAuditOverride;
+    const index = Math.min(this.finalAuditCallCount, this.finalAuditSeqArr.length - 1);
+    this.finalAuditCallCount++;
+    return this.finalAuditSeqArr[index];
   }
 }
 
@@ -1262,5 +1299,145 @@ export function buildFailingCp4Audit(
     revisionInstructions: failingCriterionIds.map(
       (id) => `Revise ${id}: replace generic content with volume-specific names, corpora, and verification methods.`
     ),
+  };
+}
+
+// ─── Final Audit fixture builders ─────────────────────────────────────────────
+
+/** Cross-checkpoint criteria evaluated in the final cp0Audit sub-audit (non-mobilization). */
+const FINAL_AUDIT_CP0_CRITERIA = qualityRubric.criteria.cross_checkpoint.filter(
+  (c) => c.section !== "mobilization"
+);
+
+/** CP4 criteria evaluated in the final cp4Audit sub-audit (cp4 rubric + cross_checkpoint mobilization). */
+const FINAL_AUDIT_CP4_CRITERIA = [
+  ...qualityRubric.criteria.cp4,
+  ...qualityRubric.criteria.cross_checkpoint.filter((c) => c.section === "mobilization"),
+];
+
+type SubAuditCheckpoint = "cp0" | "cp1" | "cp2" | "cp3" | "cp4";
+
+function buildPassingSubAudit(
+  checkpoint: SubAuditCheckpoint,
+  criteria: QualityCriterion[]
+): CheckpointAudit {
+  return {
+    checkpoint,
+    passed: true,
+    score: 4,
+    criticalFailures: [],
+    criteria: criteria.map(
+      (rc): AuditCriterion => ({
+        id: rc.id,
+        checkpoint,
+        section: rc.section,
+        description: rc.description,
+        score: 4,
+        weight: rc.weight,
+        critical: rc.critical,
+        passed: true,
+        problems: [],
+        requiredRevision: "No revision required.",
+      })
+    ),
+    revisionInstructions: [],
+  };
+}
+
+function buildFailingSubAudit(
+  checkpoint: SubAuditCheckpoint,
+  criteria: QualityCriterion[],
+  failSet: Set<string>
+): CheckpointAudit {
+  const auditCriteria = criteria.map(
+    (rc): AuditCriterion => {
+      const failing = failSet.has(rc.id);
+      return {
+        id: rc.id,
+        checkpoint,
+        section: rc.section,
+        description: rc.description,
+        score: failing ? 1 : 4,
+        weight: rc.weight,
+        critical: rc.critical,
+        passed: !failing,
+        problems: failing
+          ? [`Final audit: ${rc.id} is generic or insufficient for this volume.`]
+          : [],
+        requiredRevision: failing
+          ? `Revise ${rc.id} with volume-specific depth and specificity.`
+          : "No revision required.",
+      };
+    }
+  );
+  const criticalFailures = auditCriteria
+    .filter((c) => c.critical && !c.passed)
+    .map((c) => c.id);
+  const hasAnyFailing = auditCriteria.some((c) => !c.passed);
+  return {
+    checkpoint,
+    passed: !hasAnyFailing,
+    score: criticalFailures.length > 0 ? 1 : hasAnyFailing ? 2 : 4,
+    criticalFailures,
+    criteria: auditCriteria,
+    revisionInstructions: auditCriteria
+      .filter((c) => !c.passed)
+      .map((c) => `Revise ${c.id}: depth and specificity insufficient for this volume.`),
+  };
+}
+
+/**
+ * Builds a fully-passing FinalAudit where every criterion scores 4.
+ * The deterministic engine will evaluate this as PASS for any profile.
+ */
+export function buildPassingFinalAudit(): FinalAudit {
+  return {
+    passed: true,
+    overallScore: 4,
+    cp0Audit: buildPassingSubAudit("cp0", FINAL_AUDIT_CP0_CRITERIA),
+    cp1Audit: buildPassingSubAudit("cp1", qualityRubric.criteria.cp1),
+    cp2Audit: buildPassingSubAudit("cp2", qualityRubric.criteria.cp2),
+    cp3Audit: buildPassingSubAudit("cp3", qualityRubric.criteria.cp3),
+    cp4Audit: buildPassingSubAudit("cp4", FINAL_AUDIT_CP4_CRITERIA),
+    crossCheckpointProblems: [],
+    finalRevisionInstructions: [],
+  };
+}
+
+/**
+ * Builds a FinalAudit where the specified criterion IDs score 1 (failing).
+ * IDs are matched against their owning sub-audit's criterion set.
+ * Useful for routing tests: supply a criterion ID from a known checkpoint section.
+ */
+export function buildFailingFinalAudit(failingCriterionIds: string[]): FinalAudit {
+  const failSet = new Set(failingCriterionIds);
+
+  const cp0Audit = buildFailingSubAudit("cp0", FINAL_AUDIT_CP0_CRITERIA, failSet);
+  const cp1Audit = buildFailingSubAudit("cp1", qualityRubric.criteria.cp1, failSet);
+  const cp2Audit = buildFailingSubAudit("cp2", qualityRubric.criteria.cp2, failSet);
+  const cp3Audit = buildFailingSubAudit("cp3", qualityRubric.criteria.cp3, failSet);
+  const cp4Audit = buildFailingSubAudit("cp4", FINAL_AUDIT_CP4_CRITERIA, failSet);
+
+  const allPass = [cp0Audit, cp1Audit, cp2Audit, cp3Audit, cp4Audit].every((a) => a.passed);
+
+  // crossCheckpointProblems only populated for cp0Audit failures (genuine cross-checkpoint issues)
+  const crossCheckpointProblems = cp0Audit.criteria
+    .filter((c) => !c.passed)
+    .map((c) => `Cross-checkpoint criterion failed: ${c.id}.`);
+
+  return {
+    passed: allPass,
+    overallScore: allPass ? 4 : 1,
+    cp0Audit,
+    cp1Audit,
+    cp2Audit,
+    cp3Audit,
+    cp4Audit,
+    crossCheckpointProblems,
+    finalRevisionInstructions: allPass
+      ? []
+      : [cp1Audit, cp2Audit, cp3Audit, cp4Audit]
+          .flatMap((a) => a.revisionInstructions)
+          .slice(0, 5),
   };
 }

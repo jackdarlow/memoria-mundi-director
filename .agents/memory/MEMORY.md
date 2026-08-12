@@ -1,0 +1,2 @@
+- [Audit engine revisionCount in final loop](final-audit-engine-revision-count.md) — pass revisionCount:0 to runAudit inside the final-audit-loop; the loop manages its own revision budget.
+- [Mock builder crossCheckpointProblems](mock-builder-cross-checkpoint.md) — buildFailingFinalAudit only adds crossCheckpointProblems for cp0Audit failures; non-cross-checkpoint criteria must not pollute that field or routing always escalates to cp1.

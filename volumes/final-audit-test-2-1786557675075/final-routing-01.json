@@ -1,0 +1,9 @@
+{
+  "owningCheckpoint": "cp4",
+  "downstreamCheckpoints": [],
+  "revisionInstructions": [
+    "Revise volume_specific_dossiers: depth and specificity insufficient for this volume.",
+    "[CP4: volume_specific_dossiers] Revise volume_specific_dossiers with volume-specific depth and specificity."
+  ],
+  "reason": "cp4:volume_specific_dossiers→cp4"
+}

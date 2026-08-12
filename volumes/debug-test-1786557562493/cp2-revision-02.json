@@ -1,0 +1,91 @@
+{
+  "retainCase": {
+    "viable": true,
+    "argument": "The 900–800 BC boundary marks a genuine administrative and political discontinuity attested in the inscriptional record. No internal evidence compels a different periodization.",
+    "evidence": [
+      "Royal succession inscriptions from 903 BC and 797 BC mark clear administrative moments.",
+      "No archaeological stratigraphy crosses these boundaries."
+    ],
+    "consequences": [
+      "Adjacent volumes retain their current scopes."
+    ]
+  },
+  "expandCase": {
+    "viable": true,
+    "argument": "Extending to 920 BC would capture the transitional generation that made the 900 BC polity possible, including the military campaigns attested in fragmentary annals.",
+    "evidence": [
+      "Fragmentary annals reference a campaign in 915 BC that restructured the successor polity."
+    ],
+    "consequences": [
+      "The preceding volume (c. 1000–920 BC) would contract. Risk: evidence is sparse for 920–900 BC."
+    ]
+  },
+  "contractCase": {
+    "viable": false,
+    "argument": "Contracting to 870–800 BC would orphan the foundational generation and produce a volume without an opening world.",
+    "evidence": [
+      "The 900–870 BC evidence is essential context for understanding the mature polity."
+    ],
+    "consequences": [
+      "The preceding volume would have no logical closing world."
+    ]
+  },
+  "splitCase": {
+    "viable": true,
+    "argument": "A split at 850 BC is defensible: the pre-850 period is one of consolidation while post-850 is one of fragmentation under succession pressure.",
+    "evidence": [
+      "The 855 BC succession crisis marks a clear break in administrative continuity.",
+      "Post-850 inscriptions reference a different political vocabulary."
+    ],
+    "consequences": [
+      "Creates Volume IVa (900–850 BC) and Volume IVb (850–800 BC). Adjacent volumes unaffected."
+    ]
+  },
+  "combineCase": {
+    "viable": false,
+    "argument": "Combining with the preceding volume (1000–900 BC) is not viable: the two periods represent fundamentally different state forms.",
+    "evidence": [
+      "Bronze Age vs. Iron Age state organization are categorically distinct."
+    ],
+    "consequences": [
+      "Would produce an incoherent volume spanning two different historical worlds."
+    ]
+  },
+  "chronologyProblems": [],
+  "boundaryProblems": [
+    {
+      "category": "Opening boundary",
+      "severity": "high",
+      "finding": "The 900 BC opening boundary is asserted but not defended.",
+      "evidence": [
+        "No foundation event is attested for exactly 900 BC."
+      ],
+      "requiredResolution": "Identify the specific historical moment that justifies 900 BC as the opening."
+    }
+  ],
+  "regionalWeightingProblems": [],
+  "sourceSurvivalBias": [],
+  "eurocentrismProblems": [],
+  "antiEurocentricOvercorrection": [],
+  "missingPoliticalHistory": [],
+  "missingMilitaryHistory": [],
+  "missingEconomicHistory": [],
+  "missingReligiousHistory": [],
+  "missingIntellectualHistory": [],
+  "missingCulturalHistory": [],
+  "missingTechnology": [],
+  "missingAgriculture": [],
+  "missingOrdinaryLife": [],
+  "missingGeography": [],
+  "synchronizationProblems": [],
+  "duplicationProblems": [],
+  "narrativeDeadZones": [],
+  "fameBias": [],
+  "historiographicalTraps": [],
+  "periodizationProblems": [],
+  "verdict": "retain",
+  "verdictReason": "The 900–800 BC structure is historically defensible. CP1 weaknesses are resolvable within the existing structure.",
+  "requiredStructuralChanges": [
+    "Defend the 900 BC opening boundary with a specific historical moment."
+  ]
+}

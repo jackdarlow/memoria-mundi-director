@@ -6,8 +6,10 @@ import type { CP1Discovery } from "../schemas/cp1.js";
 import type { CP2StressTest } from "../schemas/cp2.js";
 import type { CP3StructuralFreeze } from "../schemas/cp3.js";
 import type { CP4ResearchMobilization } from "../schemas/cp4.js";
-import type { CheckpointAudit } from "../schemas/audit.js";
+import type { CheckpointAudit, FinalAudit } from "../schemas/audit.js";
 import type { CompletenessResult } from "./completeness-checker.js";
+import type { CrossCheckpointIntegrityResult } from "./cross-checkpoint-integrity.js";
+import type { FinalRevisionRoute } from "./final-revision-router.js";
 
 const VOLUMES_DIR = "volumes";
 export const SCHEMA_VERSION = "0.1";
@@ -224,4 +226,43 @@ export function saveCp4AuditSnapshot(volumeId: string, n: number, audit: Checkpo
   const fp = path.join(volumeDir(volumeId), name);
   if (fs.existsSync(fp) && n !== 0) return;
   atomicWrite(fp, audit);
+}
+
+// ─── Final Audit snapshot helpers ─────────────────────────────────────────────
+
+/** n=0 → final-integrity.json, n>0 → final-integrity-NN.json. */
+export function saveIntegritySnapshot(
+  volumeId: string,
+  n: number,
+  result: CrossCheckpointIntegrityResult
+): void {
+  const name =
+    n === 0 ? "final-integrity.json" : `final-integrity-${String(n).padStart(2, "0")}.json`;
+  atomicWrite(path.join(volumeDir(volumeId), name), result);
+}
+
+/** n=0 → final-audit.json, n>0 → final-audit-NN.json. Never overwrites n>0. */
+export function saveFinalAuditSnapshot(volumeId: string, n: number, audit: FinalAudit): void {
+  const name =
+    n === 0 ? "final-audit.json" : `final-audit-${String(n).padStart(2, "0")}.json`;
+  const fp = path.join(volumeDir(volumeId), name);
+  if (fs.existsSync(fp) && n !== 0) return;
+  atomicWrite(fp, audit);
+}
+
+/** final-routing-NN.json (always numbered; never overwritten). */
+export function saveFinalRoutingSnapshot(
+  volumeId: string,
+  n: number,
+  route: FinalRevisionRoute
+): void {
+  const name = `final-routing-${String(n).padStart(2, "0")}.json`;
+  const fp = path.join(volumeDir(volumeId), name);
+  if (fs.existsSync(fp)) return;
+  atomicWrite(fp, route);
+}
+
+/** final-approved.json — written only on PASS. */
+export function saveFinalApproved(volumeId: string, audit: FinalAudit): void {
+  atomicWrite(path.join(volumeDir(volumeId), "final-approved.json"), audit);
 }

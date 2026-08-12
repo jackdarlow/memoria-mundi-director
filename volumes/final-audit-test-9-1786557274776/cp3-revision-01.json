@@ -1,0 +1,600 @@
+{
+  "finalVolumeNumber": 4,
+  "title": "The Mock Polity: Consolidation and Fragmentation",
+  "subtitle": "How administrative reorganization sustained and then undermined territorial authority, c. 900–800 BC",
+  "openingDate": "c. 900 BC",
+  "closingDate": "c. 800 BC",
+  "centralHistoricalProblem": "How did a polity established through administrative innovation in c. 900 BC sustain territorial authority for a century before fragmentation made it impossible to maintain?",
+  "narrativeThesis": "The Mock Polity's century of coherence rested on a palace redistribution system that created the political loyalty it required — and the succession pressures that eventually destroyed it.",
+  "openingBoundaryRationale": "The c. 900 BC boundary is justified by the royal succession inscriptions that mark the first attested administrative reorganization of the mock polity. No earlier date has equivalent documentary weight.",
+  "closingBoundaryRationale": "The c. 800 BC boundary coincides with the fragmentation of the palace redistribution system into regional sub-systems, attested in administrative tablets from at least three regions independently.",
+  "regionalBalance": [
+    "Core Region appears in every chapter as the political and administrative center.",
+    "Eastern Region appears in Chapters 2 and 3 as the primary agricultural producer.",
+    "Periphery appears in Chapter 4 as the fragmentation zone."
+  ],
+  "parts": [
+    {
+      "number": 1,
+      "title": "Part I: Administrative Consolidation (c. 900–850 BC)",
+      "purpose": "Traces the emergence of the palace redistribution system and its role in creating political loyalty across the expanding polity during the first half of the volume period.",
+      "chapters": [
+        {
+          "number": 1,
+          "part": 1,
+          "title": "Chapter 1: Foundation",
+          "purpose": "This chapter explains the historical transformation of the mock polity during the foundation phase (c. 880–890 BC), specifically how administrative reorganization resolved the succession pressure that opened the chapter. The reader will understand why this period produced a different kind of political authority from what preceded it.",
+          "chronology": "c. 880–890 BC",
+          "regions": [
+            "Core Region",
+            "Eastern Region"
+          ],
+          "majorPeople": [
+            "Mock Ruler",
+            "Temple Administrator"
+          ],
+          "majorEvents": [
+            "Administrative reform of 876 BC"
+          ],
+          "politicalSystems": [
+            "Palace redistribution system"
+          ],
+          "militarySystems": [
+            "Royal chariot corps"
+          ],
+          "economicSystems": [
+            "Temple grain redistribution"
+          ],
+          "religiousIntellectualSystems": [
+            "Royal cult"
+          ],
+          "ordinaryLife": [
+            "Agricultural workers in the Core Region"
+          ],
+          "sourceEnvironment": "Administrative tablets and royal inscriptions from c. 880 BC. Fragmentary; elite-centered.",
+          "historiographicalHazards": [
+            "Teleological reading of administrative complexity"
+          ],
+          "misconceptions": [
+            "That administrative reform was ideologically driven rather than pragmatic"
+          ],
+          "deepDives": [
+            "Palace redistribution system"
+          ],
+          "flourishes": [
+            "The iron-tipped plow"
+          ],
+          "visuals": [
+            "Political map c. 900 BC"
+          ],
+          "synchronizationPoints": [
+            "c. 900 BC: Iron Age transitions across Eurasia"
+          ],
+          "transitionFunction": "This chapter closes with the establishment of the foundation pattern, which the next chapter inherits as a baseline for the subsequent transformation."
+        },
+        {
+          "number": 2,
+          "part": 1,
+          "title": "Chapter 2: Consolidation",
+          "purpose": "This chapter explains the historical transformation of the mock polity during the consolidation phase (c. 890–900 BC), specifically how administrative reorganization resolved the succession pressure that opened the chapter. The reader will understand why this period produced a different kind of political authority from what preceded it.",
+          "chronology": "c. 890–900 BC",
+          "regions": [
+            "Core Region",
+            "Eastern Region"
+          ],
+          "majorPeople": [
+            "Mock Ruler",
+            "Temple Administrator"
+          ],
+          "majorEvents": [
+            "Administrative reform of 877 BC"
+          ],
+          "politicalSystems": [
+            "Palace redistribution system"
+          ],
+          "militarySystems": [
+            "Royal chariot corps"
+          ],
+          "economicSystems": [
+            "Temple grain redistribution"
+          ],
+          "religiousIntellectualSystems": [
+            "Royal cult"
+          ],
+          "ordinaryLife": [
+            "Agricultural workers in the Core Region"
+          ],
+          "sourceEnvironment": "Administrative tablets and royal inscriptions from c. 890 BC. Fragmentary; elite-centered.",
+          "historiographicalHazards": [
+            "Teleological reading of administrative complexity"
+          ],
+          "misconceptions": [
+            "That administrative reform was ideologically driven rather than pragmatic"
+          ],
+          "deepDives": [
+            "Palace redistribution system"
+          ],
+          "flourishes": [
+            "The iron-tipped plow"
+          ],
+          "visuals": [
+            "Political map c. 900 BC"
+          ],
+          "synchronizationPoints": [
+            "c. 900 BC: Iron Age transitions across Eurasia"
+          ],
+          "transitionFunction": "This chapter closes with the establishment of the consolidation pattern, which the next chapter inherits as a baseline for the subsequent transformation."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Part II: Succession Crisis and Fragmentation (c. 850–800 BC)",
+      "purpose": "Analyzes how succession pressure after c. 855 BC eroded the administrative foundation and produced the fragmented landscape that closes the volume.",
+      "chapters": [
+        {
+          "number": 3,
+          "part": 2,
+          "title": "Chapter 3: Fragmentation",
+          "purpose": "This chapter explains the historical transformation of the mock polity during the fragmentation phase (c. 900–910 BC), specifically how administrative reorganization resolved the succession pressure that opened the chapter. The reader will understand why this period produced a different kind of political authority from what preceded it.",
+          "chronology": "c. 900–910 BC",
+          "regions": [
+            "Core Region",
+            "Eastern Region"
+          ],
+          "majorPeople": [
+            "Mock Ruler",
+            "Temple Administrator"
+          ],
+          "majorEvents": [
+            "Administrative reform of 878 BC"
+          ],
+          "politicalSystems": [
+            "Palace redistribution system"
+          ],
+          "militarySystems": [
+            "Royal chariot corps"
+          ],
+          "economicSystems": [
+            "Temple grain redistribution"
+          ],
+          "religiousIntellectualSystems": [
+            "Royal cult"
+          ],
+          "ordinaryLife": [
+            "Agricultural workers in the Core Region"
+          ],
+          "sourceEnvironment": "Administrative tablets and royal inscriptions from c. 900 BC. Fragmentary; elite-centered.",
+          "historiographicalHazards": [
+            "Teleological reading of administrative complexity"
+          ],
+          "misconceptions": [
+            "That administrative reform was ideologically driven rather than pragmatic"
+          ],
+          "deepDives": [
+            "Palace redistribution system"
+          ],
+          "flourishes": [
+            "The iron-tipped plow"
+          ],
+          "visuals": [
+            "Political map c. 900 BC"
+          ],
+          "synchronizationPoints": [
+            "c. 900 BC: Iron Age transitions across Eurasia"
+          ],
+          "transitionFunction": "This chapter closes with the establishment of the fragmentation pattern, which the next chapter inherits as a baseline for the subsequent transformation."
+        },
+        {
+          "number": 4,
+          "part": 2,
+          "title": "Chapter 4: Dissolution",
+          "purpose": "This chapter explains the historical transformation of the mock polity during the dissolution phase (c. 910–920 BC), specifically how administrative reorganization resolved the succession pressure that opened the chapter. The reader will understand why this period produced a different kind of political authority from what preceded it.",
+          "chronology": "c. 910–920 BC",
+          "regions": [
+            "Core Region",
+            "Eastern Region"
+          ],
+          "majorPeople": [
+            "Mock Ruler",
+            "Temple Administrator"
+          ],
+          "majorEvents": [
+            "Administrative reform of 879 BC"
+          ],
+          "politicalSystems": [
+            "Palace redistribution system"
+          ],
+          "militarySystems": [
+            "Royal chariot corps"
+          ],
+          "economicSystems": [
+            "Temple grain redistribution"
+          ],
+          "religiousIntellectualSystems": [
+            "Royal cult"
+          ],
+          "ordinaryLife": [
+            "Agricultural workers in the Core Region"
+          ],
+          "sourceEnvironment": "Administrative tablets and royal inscriptions from c. 910 BC. Fragmentary; elite-centered.",
+          "historiographicalHazards": [
+            "Teleological reading of administrative complexity"
+          ],
+          "misconceptions": [
+            "That administrative reform was ideologically driven rather than pragmatic"
+          ],
+          "deepDives": [
+            "Palace redistribution system"
+          ],
+          "flourishes": [
+            "The iron-tipped plow"
+          ],
+          "visuals": [
+            "Political map c. 900 BC"
+          ],
+          "synchronizationPoints": [
+            "c. 900 BC: Iron Age transitions across Eurasia"
+          ],
+          "transitionFunction": "This chapter closes with the establishment of the dissolution pattern, which the next chapter inherits as a baseline for the subsequent transformation."
+        }
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "part": 1,
+      "title": "Chapter 1: Foundation",
+      "purpose": "This chapter explains the historical transformation of the mock polity during the foundation phase (c. 880–890 BC), specifically how administrative reorganization resolved the succession pressure that opened the chapter. The reader will understand why this period produced a different kind of political authority from what preceded it.",
+      "chronology": "c. 880–890 BC",
+      "regions": [
+        "Core Region",
+        "Eastern Region"
+      ],
+      "majorPeople": [
+        "Mock Ruler",
+        "Temple Administrator"
+      ],
+      "majorEvents": [
+        "Administrative reform of 876 BC"
+      ],
+      "politicalSystems": [
+        "Palace redistribution system"
+      ],
+      "militarySystems": [
+        "Royal chariot corps"
+      ],
+      "economicSystems": [
+        "Temple grain redistribution"
+      ],
+      "religiousIntellectualSystems": [
+        "Royal cult"
+      ],
+      "ordinaryLife": [
+        "Agricultural workers in the Core Region"
+      ],
+      "sourceEnvironment": "Administrative tablets and royal inscriptions from c. 880 BC. Fragmentary; elite-centered.",
+      "historiographicalHazards": [
+        "Teleological reading of administrative complexity"
+      ],
+      "misconceptions": [
+        "That administrative reform was ideologically driven rather than pragmatic"
+      ],
+      "deepDives": [
+        "Palace redistribution system"
+      ],
+      "flourishes": [
+        "The iron-tipped plow"
+      ],
+      "visuals": [
+        "Political map c. 900 BC"
+      ],
+      "synchronizationPoints": [
+        "c. 900 BC: Iron Age transitions across Eurasia"
+      ],
+      "transitionFunction": "This chapter closes with the establishment of the foundation pattern, which the next chapter inherits as a baseline for the subsequent transformation."
+    },
+    {
+      "number": 2,
+      "part": 1,
+      "title": "Chapter 2: Consolidation",
+      "purpose": "This chapter explains the historical transformation of the mock polity during the consolidation phase (c. 890–900 BC), specifically how administrative reorganization resolved the succession pressure that opened the chapter. The reader will understand why this period produced a different kind of political authority from what preceded it.",
+      "chronology": "c. 890–900 BC",
+      "regions": [
+        "Core Region",
+        "Eastern Region"
+      ],
+      "majorPeople": [
+        "Mock Ruler",
+        "Temple Administrator"
+      ],
+      "majorEvents": [
+        "Administrative reform of 877 BC"
+      ],
+      "politicalSystems": [
+        "Palace redistribution system"
+      ],
+      "militarySystems": [
+        "Royal chariot corps"
+      ],
+      "economicSystems": [
+        "Temple grain redistribution"
+      ],
+      "religiousIntellectualSystems": [
+        "Royal cult"
+      ],
+      "ordinaryLife": [
+        "Agricultural workers in the Core Region"
+      ],
+      "sourceEnvironment": "Administrative tablets and royal inscriptions from c. 890 BC. Fragmentary; elite-centered.",
+      "historiographicalHazards": [
+        "Teleological reading of administrative complexity"
+      ],
+      "misconceptions": [
+        "That administrative reform was ideologically driven rather than pragmatic"
+      ],
+      "deepDives": [
+        "Palace redistribution system"
+      ],
+      "flourishes": [
+        "The iron-tipped plow"
+      ],
+      "visuals": [
+        "Political map c. 900 BC"
+      ],
+      "synchronizationPoints": [
+        "c. 900 BC: Iron Age transitions across Eurasia"
+      ],
+      "transitionFunction": "This chapter closes with the establishment of the consolidation pattern, which the next chapter inherits as a baseline for the subsequent transformation."
+    },
+    {
+      "number": 3,
+      "part": 2,
+      "title": "Chapter 3: Fragmentation",
+      "purpose": "This chapter explains the historical transformation of the mock polity during the fragmentation phase (c. 900–910 BC), specifically how administrative reorganization resolved the succession pressure that opened the chapter. The reader will understand why this period produced a different kind of political authority from what preceded it.",
+      "chronology": "c. 900–910 BC",
+      "regions": [
+        "Core Region",
+        "Eastern Region"
+      ],
+      "majorPeople": [
+        "Mock Ruler",
+        "Temple Administrator"
+      ],
+      "majorEvents": [
+        "Administrative reform of 878 BC"
+      ],
+      "politicalSystems": [
+        "Palace redistribution system"
+      ],
+      "militarySystems": [
+        "Royal chariot corps"
+      ],
+      "economicSystems": [
+        "Temple grain redistribution"
+      ],
+      "religiousIntellectualSystems": [
+        "Royal cult"
+      ],
+      "ordinaryLife": [
+        "Agricultural workers in the Core Region"
+      ],
+      "sourceEnvironment": "Administrative tablets and royal inscriptions from c. 900 BC. Fragmentary; elite-centered.",
+      "historiographicalHazards": [
+        "Teleological reading of administrative complexity"
+      ],
+      "misconceptions": [
+        "That administrative reform was ideologically driven rather than pragmatic"
+      ],
+      "deepDives": [
+        "Palace redistribution system"
+      ],
+      "flourishes": [
+        "The iron-tipped plow"
+      ],
+      "visuals": [
+        "Political map c. 900 BC"
+      ],
+      "synchronizationPoints": [
+        "c. 900 BC: Iron Age transitions across Eurasia"
+      ],
+      "transitionFunction": "This chapter closes with the establishment of the fragmentation pattern, which the next chapter inherits as a baseline for the subsequent transformation."
+    },
+    {
+      "number": 4,
+      "part": 2,
+      "title": "Chapter 4: Dissolution",
+      "purpose": "This chapter explains the historical transformation of the mock polity during the dissolution phase (c. 910–920 BC), specifically how administrative reorganization resolved the succession pressure that opened the chapter. The reader will understand why this period produced a different kind of political authority from what preceded it.",
+      "chronology": "c. 910–920 BC",
+      "regions": [
+        "Core Region",
+        "Eastern Region"
+      ],
+      "majorPeople": [
+        "Mock Ruler",
+        "Temple Administrator"
+      ],
+      "majorEvents": [
+        "Administrative reform of 879 BC"
+      ],
+      "politicalSystems": [
+        "Palace redistribution system"
+      ],
+      "militarySystems": [
+        "Royal chariot corps"
+      ],
+      "economicSystems": [
+        "Temple grain redistribution"
+      ],
+      "religiousIntellectualSystems": [
+        "Royal cult"
+      ],
+      "ordinaryLife": [
+        "Agricultural workers in the Core Region"
+      ],
+      "sourceEnvironment": "Administrative tablets and royal inscriptions from c. 910 BC. Fragmentary; elite-centered.",
+      "historiographicalHazards": [
+        "Teleological reading of administrative complexity"
+      ],
+      "misconceptions": [
+        "That administrative reform was ideologically driven rather than pragmatic"
+      ],
+      "deepDives": [
+        "Palace redistribution system"
+      ],
+      "flourishes": [
+        "The iron-tipped plow"
+      ],
+      "visuals": [
+        "Political map c. 900 BC"
+      ],
+      "synchronizationPoints": [
+        "c. 900 BC: Iron Age transitions across Eurasia"
+      ],
+      "transitionFunction": "This chapter closes with the establishment of the dissolution pattern, which the next chapter inherits as a baseline for the subsequent transformation."
+    }
+  ],
+  "majorIndividuals": [
+    {
+      "name": "Mock Ruler",
+      "role": "King",
+      "historicalImportance": "Attested founder of the administrative system that defines the volume's opening world.",
+      "evidenceStatus": "Named in one contemporary inscription from c. 903 BC.",
+      "chapters": [
+        "1",
+        "2"
+      ]
+    }
+  ],
+  "majorEvents": [
+    "Administrative reorganization c. 900 BC",
+    "Succession crisis c. 855 BC",
+    "Fragmentation of the redistribution system c. 800 BC"
+  ],
+  "majorSystems": [
+    "Palace redistribution system",
+    "Royal chariot corps",
+    "Temple grain management"
+  ],
+  "deepDives": [
+    {
+      "title": "How the palace redistribution system worked",
+      "subject": "Palace economy",
+      "historicalQuestion": "How did the palace allocate grain and labor across the polity?",
+      "whyItMatters": "Explains the economic basis of political authority.",
+      "evidenceNeeded": [
+        "Complete publication of administrative tablets"
+      ],
+      "sourceFamilies": [
+        "Administrative tablets",
+        "Seal impressions"
+      ],
+      "quantitativeNeeds": [
+        "Ration scale estimates"
+      ],
+      "visualNeeds": [
+        "Flow diagram of redistribution circuit"
+      ],
+      "risks": [
+        "Tablets may represent only peak administrative moments"
+      ],
+      "relatedChapters": [
+        "2"
+      ]
+    }
+  ],
+  "averageJoeOpportunities": [
+    {
+      "title": "Temple worker household",
+      "socialType": "Temple-dependent laborer",
+      "place": "Core Region",
+      "period": "c. 900–850 BC",
+      "historicalQuestions": [
+        "How were rations allocated?"
+      ],
+      "evidenceBase": [
+        "Administrative tablets recording ration lists"
+      ],
+      "reconstructionLimits": [
+        "No direct voice of workers survives"
+      ],
+      "relatedChapters": [
+        "2"
+      ]
+    }
+  ],
+  "misconceptionTargets": [
+    {
+      "misconception": "The polity collapsed suddenly",
+      "corrective": "Evidence shows gradual administrative fragmentation over fifty years.",
+      "evidenceNeeded": [
+        "Administrative documents from transition period"
+      ],
+      "relatedChapters": [
+        "4"
+      ]
+    }
+  ],
+  "historiographicalTrials": [
+    {
+      "claim": "The polity was expansionist by design",
+      "competingInterpretations": [
+        "Expansion was opportunistic response to drought",
+        "Expansion was ideologically driven"
+      ],
+      "evidenceNeeded": [
+        "Contemporary administrative records from border regions"
+      ],
+      "decisionStandard": "Contextual fit with economic and environmental evidence",
+      "currentAssessment": "Open; expansionism plausible but motive unresolved",
+      "relatedChapters": [
+        "1",
+        "3"
+      ]
+    }
+  ],
+  "globalSynchronizationPoints": [
+    {
+      "date": "c. 900 BC",
+      "focalEvent": "Foundation of mock polity",
+      "elsewhere": [
+        "Mediterranean: early Iron Age settlement patterns",
+        "China: Western Zhou peak"
+      ],
+      "relationship": "parallel",
+      "significance": "Iron Age transitions occurring across Eurasia without demonstrable connection."
+    }
+  ],
+  "visualRequirements": [
+    {
+      "title": "Political map c. 900 BC",
+      "type": "Map",
+      "historicalQuestion": "What was the territorial extent of the polity at its peak?",
+      "evidenceRequired": [
+        "Boundary inscriptions",
+        "Archaeological surveys"
+      ],
+      "uncertaintyDisplay": "Dashed lines for uncertain frontiers",
+      "relatedChapters": [
+        "1"
+      ]
+    }
+  ],
+  "transitionToNextVolume": "The next volume inherits a fragmented landscape where regional sub-systems have replaced the palace redistribution network. This is a categorically different historical problem: not how authority is sustained but how it is reconstructed under external pressure.",
+  "cp2Resolutions": [
+    {
+      "cp2FindingCategory": "Opening boundary",
+      "cp2Finding": "The 900 BC opening boundary is asserted but not defended. CP1 does not explain why 900 BC rather than 895 BC or 910 BC.",
+      "severity": "high",
+      "decision": "partially_accepted",
+      "reasoning": "The CP2 prosecution correctly identifies the weakness. The 900 BC boundary reflects the date of the first attested royal succession inscription (Tablet MMR-003), which marks the beginning of the administrative system that defines this volume. This is now stated in openingBoundaryRationale.",
+      "structuralConsequence": "Opening boundary confirmed at c. 900 BC with explicit justification. No chapter restructuring required.",
+      "affectedChapters": [
+        1
+      ],
+      "adjacentVolumeConsequence": "The preceding volume's closing world now ends at the same administrative moment. No overlap."
+    }
+  ],
+  "structuralEscalationResolution": null
+}

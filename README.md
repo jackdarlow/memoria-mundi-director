@@ -1,140 +1,138 @@
-# memoria-mundi-director
-History
+# Memoria Mundi Director v0.1
+
+TypeScript/Node.js AI orchestration system for producing historical book volumes.
+Runs a multi-stage pipeline (CP0 → CP1 → CP2 → CP3 → CP4 → Final Audit → `approved`)
+using `@openai/agents`, Zod v4 schemas, a deterministic quality/audit engine,
+and filesystem JSON state persistence.
+
+---
+
+## Current Status
+
+**v0.1 — Full pipeline complete. 121/121 tests passing.**
+
+All checkpoints implemented:
+
+| Checkpoint | Description | Status |
+|---|---|---|
+| CP0 | Raw manuscript reader / volume scoping | ✅ Complete |
+| CP1 | Historical discovery (sources, regions, systems, chronology) | ✅ Complete |
+| CP2 | Structural stress-test / adversarial boundary review | ✅ Complete |
+| CP3 | Structural freeze / chapter architecture | ✅ Complete |
+| CP4 | Research mobilization (dossiers, deep-dives, visuals, chronology) | ✅ Complete |
+| Final Audit | Cross-checkpoint integrity + semantic audit + engine evaluation | ✅ Complete |
+
+### Full pipeline
+
+```
+CP0 → CP1 quality loop → CP2 quality loop → CP3 quality loop → CP4 quality loop
+    → Cross-checkpoint integrity check
+    → Final Semantic Auditor
+    → Deterministic engine evaluation
+    → PASS (status = approved) / REVISE (route → rerun) / HUMAN_REVIEW_REQUIRED
+```
+
+---
+
+## Architecture
+
+### Schemas (`src/schemas/`)
+- `cp0.ts` — `CP0Assessment`
+- `cp1.ts` — `CP1Discovery`
+- `cp2.ts` — `CP2StressTest`
+- `cp3.ts` — `CP3StructuralFreeze`, `StructuralEscalationResolution`
+- `cp4.ts` — `CP4ResearchMobilization`
+- `audit.ts` — `CheckpointAudit`, `AuditCriterion`, `FinalAudit`
+- `volume-state.ts` — `VolumeState`, `VolumeStatus`
+
+### Agents (`src/agents/`)
+- `cp0-reader.ts`, `cp1-discoverer.ts`, `cp1-reviser.ts`
+- `cp2-stress-tester.ts`, `cp2-reviser.ts`
+- `cp3-structural-editor.ts`, `cp3-auditor.ts`, `cp3-reviser.ts`
+- `cp4-mobilizer.ts`, `cp4-auditor.ts`, `cp4-reviser.ts`
+- `cp1-auditor.ts`, `cp2-auditor.ts`
+- `final-auditor.ts`
+- `agent-runner.ts` — `AgentRunner` interface
+- `real-agent-runner.ts` — live OpenAI calls
+- `mock-agent-runner.ts` — deterministic fixture-based runner (zero API calls)
+
+### Services (`src/services/`)
+- `audit-engine.ts` — deterministic quality evaluation (weighted score, critical minimums)
+- `completeness-checker.ts` — deep-dive and ordinary-life packet completeness
+- `cross-checkpoint-integrity.ts` — 15 deterministic structural integrity checks
+- `final-revision-router.ts` — maps audit failures to owning checkpoint + downstream
+- `cp1-quality-loop.ts`, `cp2-quality-loop.ts`, `cp3-quality-loop.ts`, `cp4-quality-loop.ts`
+- `final-audit-loop.ts` — full final audit orchestration loop
+- `volume-state-store.ts` — atomic JSON filesystem persistence
+
+### Config (`src/config/`)
+- `quality-rubric.ts` — rubric definitions + criterion sets for all checkpoints
+- `retry-policy.ts` — `DEFAULT_RETRY_POLICY` (per-checkpoint + finalAudit max revisions)
+- `models.ts` — `historianModel` / `auditorModel`
+
+### Director (`src/director/`)
+- `run-cp0.ts` — CP0 only
+- `run-cp1-quality-loop.ts` — CP0 → CP1
+- `run-cp2-quality-loop.ts` — CP0 → CP2
+- `run-cp3-quality-loop.ts` — CP0 → CP3
+- `run-through-cp4.ts` — CP0 → CP4
+- `run-through-final-audit.ts` — CP0 → approved (full pipeline)
+
+### Prompts (`src/prompts/`)
+- `cp1-discoverer.ts`, `cp1-reviser.ts`, `cp2-stress-tester.ts`, `cp2-reviser.ts`
+- `cp3-structural-editor.ts`, `cp3-auditor.ts`, `cp3-reviser.ts`
+- `cp4-mobilizer.ts`, `cp4-auditor.ts`, `cp4-reviser.ts`
+- `cp1-auditor.ts`, `cp2-auditor.ts`
+- `final-auditor.ts`
+
+---
+
+## Quality Profiles
+
+| Profile | Overall Threshold | Critical Minimum | Use Case |
+|---|---|---|---|
+| `SKELETON` | 80% | 3 | Development / CI |
+| `DEEP_DEVELOPMENT` | 92% | 4 | Pre-publication |
+
+---
+
+## Persistence (`volumes/<id>/`)
+
+Each volume is persisted as a directory of atomic JSON snapshots:
+
+| File | Contents |
+|---|---|
+| `state.json` | `VolumeState` (current status + latest checkpoint data) |
+| `cp1.json`, `cp1-revision-NN.json` | CP1 discovery + revisions |
+| `cp1-audit.json`, `cp1-audit-NN.json` | CP1 audit snapshots |
+| `cp2.json`, `cp2-revision-NN.json` | CP2 stress test + revisions |
+| `cp3.json`, `cp3-revision-NN.json` | CP3 structural freeze + revisions |
+| `cp4.json`, `cp4-revision-NN.json` | CP4 mobilization + revisions |
+| `final-integrity.json`, `final-integrity-NN.json` | Cross-checkpoint integrity results |
+| `final-audit.json`, `final-audit-NN.json` | Final semantic audit snapshots |
+| `final-routing-NN.json` | Revision routing decisions |
+| `final-approved.json` | Final approved audit (on PASS) |
+
+---
 
 ## Development
 
 ```bash
-npm install
-npm run dev        # run src/index.ts with tsx
-npm run build      # compile TypeScript to dist/
-npm start          # run compiled output
-npm test           # run all tests (no API key required)
-npm run typecheck  # type-check without emitting
+npm run typecheck    # tsc --noEmit
+npm test             # node --import tsx --test tests/**/*.test.ts
+npm run build        # tsc --build
 ```
 
-Run the CP0→CP1 pipeline on a real volume file:
+### Test Coverage (121 tests)
 
-```bash
-npm run volume -- --volume volume_04 --file ./input/volume_04_cp0.txt
-```
+| Test file | Tests | Focus |
+|---|---|---|
+| `cp0.test.ts` | 5 | CP0 reader, state init |
+| `cp1-quality-loop.test.ts` | 15 | CP1 discovery, audit, revision |
+| `cp2-quality-loop.test.ts` | 17 | CP2 stress test, routing |
+| `cp3-quality-loop.test.ts` | 21 | CP3 structural freeze, escalation |
+| `cp4-quality-loop.test.ts` | 25 | CP4 mobilization, completeness |
+| `final-audit-loop.test.ts` | 19 | Final audit, integrity, routing |
+| `audit-engine.test.ts` | 19 | Deterministic engine |
 
-Set `OPENAI_API_KEY` in your environment or copy `.env.example` to `.env` before running the live pipeline.
-
-## Architecture
-
-CP3 functions as adjudication. It receives both the approved discovery architecture and the independent CP2 prosecution and must explicitly resolve every high/critical objection before freezing the volume.
-
-CP2 is intentionally isolated from the CP1 historian and is instructed to prosecute the architecture rather than preserve it.
-
-The Director uses independent generation and audit agents so the model that creates historical architecture is not solely responsible for judging its own work.
-
-```
-CP0 text input
-      │
-      ▼
- CP0 Reader (AI)                    ← reads the inherited proposal as a hypothesis
-      │
-      ▼
- CP0Assessment (Zod)                ← schema-validated structured output
-      │
-      ▼
- CP1 Discovery Historian (AI)       ← independently investigates all 20 A–T categories
-      │
-      ▼
- CP1Discovery (Zod)
-      │
-      ▼
- ┌──── CP1 Quality Loop ────────────────────────────────────────────────────┐
- │  Deterministic completeness → CP1 Semantic Auditor → Audit Engine        │
- │  PASS → cp1_approved                                                      │
- │  REVISE → CP1 Targeted Reviser → loop (max 3 revisions)                  │
- │  Max exceeded → human_review_required                                     │
- └──────────────────────────────────────────────────────────────────────────┘
-      │ cp1_approved
-      ▼
- CP2 Adversarial Historian (AI)     ← attacks all 28 structural dimensions;
-      │                                prosecutes, does not preserve
-      ▼
- CP2StressTest (Zod)
-      │
-      ▼
- ┌──── CP2 Quality Loop ────────────────────────────────────────────────────┐
- │  Deterministic completeness → CP2 Semantic Auditor → Audit Engine        │
- │  PASS → check verdict                                                     │
- │    retain/expand/contract → cp2_approved                                 │
- │    split/combine → record StructuralEscalation → cp2_approved            │
- │    split/combine + contradictory boundaries → human_review_required      │
- │  REVISE → CP2 Targeted Reviser → loop (max 2 revisions)                  │
- │  Max exceeded → human_review_required                                     │
- └──────────────────────────────────────────────────────────────────────────┘
-      │ cp2_approved
-      ▼
- CP3 Structural Editor (AI)         ← adjudicates CP1 vs CP2;
-      │                                must resolve every high/critical finding
-      ▼
- CP3StructuralFreeze (Zod)          ← normalized by chapter-numbering service
-      │
-      ▼
- ┌──── CP3 Quality Loop ────────────────────────────────────────────────────┐
- │  Structural escalation guard → chapter normalization → completeness       │
- │  → CP3 Semantic Auditor (cross-checks CP1 + CP2) → Audit Engine           │
- │  PASS → check structural escalation resolution                            │
- │    accepted split/combine + impossible overlap → human_review_required   │
- │    otherwise → cp3_approved                                               │
- │  REVISE → CP3 Targeted Reviser → normalize → loop (max 3 revisions)      │
- │  Max exceeded → human_review_required                                     │
- └──────────────────────────────────────────────────────────────────────────┘
-      │ cp3_approved
-      ▼
- CP4 (not yet implemented)
-```
-
-**Deterministic Director.** The Director orchestrates the pipeline with explicit state transitions, schema validation at every boundary, and deterministic quality gates before any semantic agent runs.
-
-**Adjudication architecture.** CP3 has access to CP1, CP2, and the CP2 audit. Every CP2 finding with severity critical or high must appear in `cp2Resolutions` with a decision (accepted / partially_accepted / rejected), historical reasoning, structural consequence, affected chapters, and adjacent-volume consequence. The CP3 auditor cross-checks CP3 against CP1 to detect disappearing regions, systems, and deep dives.
-
-**Chapter normalization.** `parts` is the canonical source. The `normalizeChapterNumbering()` service flattens parts in order and assigns sequential chapter numbers (1, 2, 3, … across all parts). The top-level `chapters` array is derived and never edited directly. Normalization runs after every CP3 generation and revision.
-
-**Structural escalation resolution.** When CP2 returned a split or combine verdict, CP3 must provide a `structuralEscalationResolution`. If the decision is accepted and `createsImpossibleOverlap` is true, the quality loop escalates to `human_review_required` even on an otherwise passing audit.
-
-**Canonical JSON State.** Every volume persisted to `volumes/<volumeId>/state.json` using atomic writes. Artifacts per checkpoint:
-
-| File | Written when |
-|---|---|
-| `cp0.json` | CP0 ingested |
-| `cp1.json` | CP1 generated |
-| `cp1-completeness.json` | Each completeness check |
-| `cp1-audit.json` | Initial CP1 audit |
-| `cp1-revision-NN.json` / `cp1-audit-NN.json` | Each CP1 revision (never overwritten) |
-| `cp1-approved.json` | CP1 PASS |
-| `cp2.json` | CP2 generated |
-| `cp2-completeness.json` | Each completeness check |
-| `cp2-audit.json` | Initial CP2 audit |
-| `cp2-revision-NN.json` / `cp2-audit-NN.json` | Each CP2 revision (never overwritten) |
-| `cp2-approved.json` | CP2 PASS |
-| `cp3.json` | CP3 generated (updated each normalization) |
-| `cp3-completeness.json` | Each completeness check |
-| `cp3-audit.json` | Initial CP3 audit |
-| `cp3-revision-NN.json` / `cp3-audit-NN.json` | Each CP3 revision (never overwritten) |
-| `cp3-approved.json` | CP3 PASS |
-
-## Current Status
-
-| Component | Status |
-|---|---|
-| Schemas (CP0–CP4, Audit, VolumeState) | ✅ complete |
-| Quality system (rubric, audit engine, completeness checker) | ✅ complete |
-| CP0 Reader | ✅ complete |
-| CP1 Discovery | ✅ complete |
-| CP1 Semantic Auditor | ✅ complete |
-| CP1 Revision Loop | ✅ complete |
-| CP2 Adversarial Stress Test | ✅ complete |
-| CP2 Semantic Auditor | ✅ complete |
-| CP2 Revision Loop | ✅ complete |
-| CP3 Structural Freeze | ✅ complete |
-| CP3 Semantic Auditor | ✅ complete |
-| CP3 Revision Loop | ✅ complete |
-| CP4 Research Mobilization | 🔲 not implemented |
-| DOCX generation | 🔲 not implemented |
-| Notion integration | 🔲 not implemented |
-| Zotero integration | 🔲 not implemented |
+All tests run with `MockAgentRunner` — **zero real API calls**.

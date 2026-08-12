@@ -1,0 +1,14 @@
+{
+  "owningCheckpoint": "cp1",
+  "downstreamCheckpoints": [
+    "cp2",
+    "cp3",
+    "cp4"
+  ],
+  "revisionInstructions": [
+    "Revise chronology with volume-specific content.",
+    "[CP1: chronology] Revise chronology with volume-specific depth and specificity.",
+    "[Cross-checkpoint] Cross-checkpoint problem detected in criterion: chronology."
+  ],
+  "reason": "cp1:chronology→cp1; cross-checkpoint problems detected"
+}

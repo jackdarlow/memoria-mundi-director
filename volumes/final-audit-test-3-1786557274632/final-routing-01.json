@@ -1,0 +1,14 @@
+{
+  "owningCheckpoint": "cp1",
+  "downstreamCheckpoints": [
+    "cp2",
+    "cp3",
+    "cp4"
+  ],
+  "revisionInstructions": [
+    "Revise resolves_all_critical_cp2_findings with volume-specific content.",
+    "[CP3: resolves_all_critical_cp2_findings] Revise resolves_all_critical_cp2_findings with volume-specific depth and specificity.",
+    "[Cross-checkpoint] Cross-checkpoint problem detected in criterion: resolves_all_critical_cp2_findings."
+  ],
+  "reason": "cp3:resolves_all_critical_cp2_findings→cp3; cross-checkpoint problems detected"
+}

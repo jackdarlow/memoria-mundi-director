@@ -1,0 +1,388 @@
+TASK 9: Build the Final Cross-Checkpoint Auditor and final revision/escalation loop.
+
+IMPORTANT:
+The repository now appears to contain complete CP0, CP1, CP2, CP3, and CP4 quality loops with 102/102 tests passing.
+
+Before changing code:
+1. Inspect the repository.
+2. Confirm CP3 and CP4 are actually implemented, not merely test fixtures or partial scaffolds.
+3. Confirm their quality loops are wired into the pipeline.
+4. Preserve all passing behavior.
+
+If CP4 is incomplete, stop and report exactly what is missing rather than pretending Task 9 can proceed.
+
+Do NOT implement:
+- DOCX generation
+- Notion
+- Zotero
+- batch processing
+- web research
+- user dashboard
+
+GOAL
+
+The Final Auditor must evaluate the ENTIRE approved volume as one historical architecture.
+
+It must detect problems that checkpoint-specific auditors can miss.
+
+Pipeline:
+
+approved CP0
+→ approved CP1
+→ approved CP2
+→ approved CP3
+→ approved CP4
+→ deterministic cross-checkpoint integrity
+→ independent Final Semantic Auditor
+→ PASS
+or targeted checkpoint revision
+or HUMAN_REVIEW_REQUIRED
+
+1. DETERMINISTIC CROSS-CHECKPOINT INTEGRITY
+
+Create:
+
+src/services/cross-checkpoint-integrity.ts
+
+Check objectively:
+
+- CP1 major regions represented in CP3 unless explicitly rejected/resolved
+- CP1 major systems represented in CP3 unless explicitly rejected/resolved
+- all CP2 critical findings resolved in CP3
+- all CP2 high findings resolved in CP3
+- CP3 deep dives have CP4 research packets
+- CP3 Average Joe opportunities have CP4 packets
+- CP3 historiographical trials appear in CP4 research trials
+- CP3 visuals appear in CP4 visual research program
+- disputed chronologies identified in CP1/CP3 have CP4 verification work
+- CP3 chapters have supporting CP4 dossiers where appropriate
+- opening/closing dates are internally consistent across CP0 assessment, CP1 transition, CP2 verdict, CP3 freeze, and CP4 chronology program
+- adjacent-volume consequences are preserved
+- accepted split/combine decisions propagate correctly
+- no approved checkpoint artifact is missing
+- chapter numbering remains valid
+- no stale superseded checkpoint is treated as canonical
+
+Return:
+
+CrossCheckpointIntegrityResult:
+- passed
+- failures
+- warnings
+- semanticAuditRequired
+
+2. FINAL SEMANTIC AUDITOR
+
+Create:
+
+src/agents/final-auditor.ts
+src/prompts/final-auditor.ts
+
+This must be a separate Agent.
+
+Input:
+- original CP0
+- CP0Assessment
+- approved CP1
+- approved CP1 audit
+- approved CP2
+- approved CP2 audit
+- approved CP3
+- approved CP3 audit
+- approved CP4
+- approved CP4 audit
+- governing directive
+- quality profile
+- adjacent-volume context
+- structural escalations
+- deterministic cross-checkpoint integrity report
+
+Output:
+FinalAudit using the existing schema.
+
+CORE ROLE
+
+You are the final historical quality-control authority.
+
+Do not ask whether each checkpoint passed individually.
+
+Ask whether the combined document actually functions as a coherent research blueprint for this volume.
+
+FINAL RECONSTRUCTION TEST
+
+Explicitly answer:
+
+"If CP0 disappeared tomorrow, would CP1-CP4 contain enough intellectual and structural detail to reconstruct the intended book and begin serious historical research?"
+
+If no:
+FAIL.
+
+3. FINAL AUDIT QUESTIONS
+
+The Final Auditor must test:
+
+HISTORICAL COHERENCE
+- Do the opening and closing boundaries describe real changes in historical problems?
+- Does the title describe the actual book?
+- Does the central problem match the architecture?
+- Does the narrative thesis match the evidence strategy?
+- Does the chapter sequence produce a historical argument rather than an encyclopedia?
+
+PROPORTIONALITY
+- Are famous subjects overweighted?
+- Are source-rich regions overweighted merely because evidence survives?
+- Has anti-Eurocentric correction produced artificial parity?
+- Are genuinely important regions missing?
+- Does global synchronization help orientation rather than interrupt narrative?
+
+SYSTEM COMPLETENESS
+- politics
+- diplomacy
+- military
+- economy
+- agriculture
+- labor
+- religion
+- ideas
+- literature/art
+- technology
+- geography/environment
+- ordinary life
+- information/writing
+must be present where historically relevant.
+
+SOURCE DISCIPLINE
+- Are secure/probable/disputed/speculative/later-tradition distinctions maintained?
+- Are hostile sources identified?
+- Are later sources mistaken for contemporary evidence?
+- Are source deserts acknowledged?
+- Are quantitative claims scheduled for verification?
+- Are modern scientific evidence streams used appropriately?
+
+NARRATIVE POTENTIAL
+- Can the eventual book explain why decisions made sense at the time?
+- Are contingency and alternatives visible?
+- Are institutions explained mechanically?
+- Can ordinary existence be reconstructed without invention?
+- Are deep dives system-revealing?
+- Are flourishes memorable AND historically useful?
+
+RESEARCH MOBILIZATION
+- Could a historian begin research directly from CP4?
+- Are primary-source families concrete?
+- Are historiographical trials executable?
+- Are claim-verification targets specific?
+- Are quantitative ledgers specific?
+- Are visuals researchable?
+- Are evidence risks explicit?
+- Are Priority I structural questions actually capable of changing the architecture?
+
+GENERICNESS TEST
+
+Ask repeatedly:
+
+"Could this section be copied into another Memoria Mundi volume by changing proper nouns?"
+
+If yes:
+score <=2 for the relevant criterion.
+
+4. FINAL QUALITY PROFILES
+
+Use existing profiles:
+
+SKELETON:
+overall >=80
+critical minimum 3
+
+DEEP_DEVELOPMENT:
+overall >=92
+critical minimum 4
+
+Current automated batch mode defaults to SKELETON.
+
+The profile must be stored in the volume state and audit artifacts.
+
+5. CROSS-CHECKPOINT REVISION ROUTER
+
+Create:
+
+src/services/final-revision-router.ts
+
+The Final Auditor should NOT rewrite everything itself.
+
+For each failure determine the owning checkpoint:
+
+CP1:
+discovery missing/shallow
+regional/system omission
+weak source environment
+weak flourishes
+weak synchronization
+
+CP2:
+insufficient adversarial testing
+boundary alternatives not genuinely tested
+source/fame bias not prosecuted
+
+CP3:
+bad adjudication
+chapter architecture
+boundary freeze
+missing resolution
+narrative sequence
+
+CP4:
+generic research dossiers
+missing packets
+weak verification
+weak chronology program
+weak visual program
+
+Return targeted revision instructions to the appropriate existing reviser.
+
+After revision:
+- rerun that checkpoint's quality loop
+- rerun all downstream dependent checkpoints if the change materially affects them
+- rerun final audit
+
+Examples:
+
+If CP1 chronology changes materially:
+rerun CP1 approval
+then CP2
+then CP3
+then CP4
+then final audit.
+
+If only a CP4 visual packet is weak:
+revise CP4
+then final audit.
+
+If CP3 changes chapter structure:
+rerun CP3
+then regenerate/revise CP4
+then final audit.
+
+Implement dependency-aware routing.
+
+6. FINAL REVISION LIMIT
+
+Use final audit max revisions = 2.
+
+This is separate from checkpoint-specific retry limits.
+
+If final audit still fails after two routed revision cycles:
+
+status = human_review_required
+
+Preserve:
+- every final audit
+- every routing decision
+- every regenerated checkpoint
+
+Never hide why escalation occurred.
+
+7. FINAL ARTIFACTS
+
+Persist:
+
+final-integrity.json
+final-audit.json
+
+Revision cycles:
+final-audit-01.json
+final-routing-01.json
+final-audit-02.json
+final-routing-02.json
+
+On PASS:
+
+final-approved.json
+
+Update VolumeState:
+status = approved
+
+An approved state must continue to require:
+finalAudit exists
+finalAudit.passed = true
+
+8. DIRECTOR
+
+Create:
+
+src/director/run-through-final-audit.ts
+
+This becomes the first complete canonical single-volume pipeline:
+
+CP0
+→ CP1
+→ CP2
+→ CP3
+→ CP4
+→ Final Audit
+→ APPROVED or HUMAN REVIEW
+
+Do not add DOCX yet.
+
+9. MOCK END-TO-END TESTING
+
+Still no real OpenAI API calls.
+
+Add tests:
+
+1. Fully coherent CP0→CP4 passes final audit.
+2. Missing CP3 deep-dive packet in CP4 fails integrity.
+3. Unresolved critical CP2 finding fails integrity.
+4. Major CP1 region disappearing from CP3 fails.
+5. Weak CP4 routes revision only to CP4.
+6. Material CP3 revision causes CP4 rerun.
+7. Material CP1 revision causes CP2→CP4 rerun.
+8. Weak CP2 routes to CP2 and then downstream checkpoints as necessary.
+9. Final audit below 80 fails SKELETON.
+10. Critical criterion below 3 fails SKELETON even with overall >80.
+11. Generic section can be scored <=2 and rejected.
+12. Final PASS creates final-approved.json.
+13. Final PASS sets VolumeState status=approved.
+14. Failed final audit never marks volume approved.
+15. Two failed final revision cycles trigger human_review_required.
+16. All final audit and routing history is preserved.
+17. Structural split consequences remain intact through final audit.
+18. Contradictory adjacent-volume consequences trigger human review.
+19. Tests make zero real API calls.
+
+10. README
+
+Update Current Status.
+
+Explain the complete quality architecture:
+
+Generator
+→ independent checkpoint auditor
+→ reviser
+→ next checkpoint
+→ final independent cross-checkpoint auditor
+
+Explain dependency-aware revision routing.
+
+11. VALIDATION
+
+Run:
+
+npm run typecheck
+npm test
+npm run build
+
+Do not make real OpenAI API calls.
+
+Do not start DOCX work.
+
+At the end report:
+
+- confirmation CP4 was already fully implemented before Task 9
+- files created
+- cross-checkpoint checks
+- final auditor behavior
+- revision routing behavior
+- end-to-end mock behavior
+- tests passed
+- confirmation of zero real API calls

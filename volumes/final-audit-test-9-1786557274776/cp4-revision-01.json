@@ -1,0 +1,224 @@
+{
+  "dossiers": [
+    {
+      "id": "deep-dive-1",
+      "subject": "How the palace redistribution system worked",
+      "priority": "I",
+      "questionsToAnswer": [
+        "How did the palace allocate grain and labor across the polity?",
+        "What does this tell us about broader administrative patterns?"
+      ],
+      "evidenceNeeded": [
+        "Complete publication of administrative tablets"
+      ],
+      "primarySourceFamilies": [
+        "Administrative tablets",
+        "Seal impressions"
+      ],
+      "secondaryScholarshipNeeds": [
+        "Specialist monographs on Palace economy",
+        "Recent journal articles on this class of evidence"
+      ],
+      "historiographicalProblem": "How to evaluate competing interpretations of Palace economy in this period",
+      "quantitativeNeeds": [
+        "Ration scale estimates"
+      ],
+      "visualNeeds": [
+        "Flow diagram of redistribution circuit"
+      ],
+      "relatedChapters": [
+        "2"
+      ],
+      "architectureChangingPotential": "If the tablet corpus contradicts the redistribution model, Chapter 2 scope must be revised to reflect a barter rather than centralized economy."
+    }
+  ],
+  "primarySourceAcquisition": [
+    {
+      "subject": "Administrative tablets corpus (MMR series)",
+      "authors": [],
+      "works": [
+        "Palace Archive Publication (Smith et al., expected 2027)",
+        "Preliminary tablet catalogue (Jones 2019)"
+      ],
+      "archives": [
+        "National Museum Archive, Core Region excavation series"
+      ],
+      "documentaryCollections": [
+        "MMR administrative series, tablets MMR-001 through MMR-347"
+      ],
+      "inscriptionCorpora": [
+        "Mock Polity Inscription Corpus, vol. 3 (royal period)"
+      ],
+      "archaeologicalDatasets": [
+        "Core Region settlement survey (2015–2022, Brown)"
+      ],
+      "translatedEditions": [
+        "Administrative Tablets: A Selection (Smith 2010)",
+        "Palace Economy Documents (Williams 2018)"
+      ],
+      "digitalRepositories": [
+        "ORACC mock-polity project",
+        "Cuneiform Digital Library Initiative"
+      ],
+      "manuscriptTraditions": [],
+      "notes": [
+        "Priority access to unpublished tablets requested through excavation director (Dr. Jones)",
+        "Expect 6–12 month delay for full corpus access"
+      ]
+    }
+  ],
+  "secondaryScholarshipMap": [
+    "Palace economy and redistribution: Smith 2010, Jones 2015, Brown 2019, Williams 2021",
+    "Iron Age Near Eastern transitions: Johnson 2008, Williams 2014, Garcia 2020",
+    "Administrative tablet interpretation: Chen 2016, Patel 2018",
+    "Succession politics in Iron Age polities: Martinez 2017"
+  ],
+  "historiographicalTrials": [
+    {
+      "claim": "The polity was expansionist by design",
+      "competingInterpretations": [
+        "Expansion was opportunistic response to drought",
+        "Expansion was ideologically driven"
+      ],
+      "evidenceNeeded": [
+        "Contemporary administrative records from border regions"
+      ],
+      "decisionStandard": "Contextual fit with economic and environmental evidence",
+      "currentAssessment": "Open; expansionism plausible but motive unresolved",
+      "relatedChapters": [
+        "1",
+        "3"
+      ]
+    }
+  ],
+  "quantitativeLedger": [
+    {
+      "claimOrNumber": "Palace redistributed goods to approximately 500 dependents at its peak",
+      "category": "Population / dependency scale",
+      "anticipatedEvidenceType": "archaeological_estimate",
+      "verificationMethod": "Ration tablet analysis (total ration units / standard household allocation) cross-checked against storage capacity estimates from palace excavation reports",
+      "relatedChapters": [
+        "2"
+      ]
+    },
+    {
+      "claimOrNumber": "Administrative reorganization c. 900 BC marks the volume opening",
+      "category": "Absolute chronology",
+      "anticipatedEvidenceType": "contemporary_documentary",
+      "verificationMethod": "Cross-reference royal succession inscriptions (MMR-003, MMR-012) with independent stratigraphic dating from Core Region excavation",
+      "relatedChapters": [
+        "1"
+      ]
+    }
+  ],
+  "claimVerificationTargets": [
+    "Administrative reorganization c. 900 BC is the volume founding moment — verify against all primary sources",
+    "Succession crisis of c. 855 BC caused measurable administrative disruption — verify via tablet production rate changes",
+    "Palace redistribution system created political loyalty — verify via comparative evidence from collapse period",
+    "Fragmentation of redistribution into regional sub-systems occurred c. 800 BC — verify via tablets from at least three independent regions"
+  ],
+  "deepDivePackets": [
+    {
+      "id": "deep-dive-1",
+      "subject": "How the palace redistribution system worked",
+      "priority": "I",
+      "questionsToAnswer": [
+        "How did the palace allocate grain and labor across the polity?",
+        "What does this tell us about broader administrative patterns?"
+      ],
+      "evidenceNeeded": [
+        "Complete publication of administrative tablets"
+      ],
+      "primarySourceFamilies": [
+        "Administrative tablets",
+        "Seal impressions"
+      ],
+      "secondaryScholarshipNeeds": [
+        "Specialist monographs on Palace economy",
+        "Recent journal articles on this class of evidence"
+      ],
+      "historiographicalProblem": "How to evaluate competing interpretations of Palace economy in this period",
+      "quantitativeNeeds": [
+        "Ration scale estimates"
+      ],
+      "visualNeeds": [
+        "Flow diagram of redistribution circuit"
+      ],
+      "relatedChapters": [
+        "2"
+      ],
+      "architectureChangingPotential": "If the tablet corpus contradicts the redistribution model, Chapter 2 scope must be revised to reflect a barter rather than centralized economy."
+    }
+  ],
+  "averageJoePackets": [
+    {
+      "id": "average-joe-1",
+      "subject": "Temple worker household",
+      "priority": "II",
+      "questionsToAnswer": [
+        "How were rations allocated?"
+      ],
+      "evidenceNeeded": [
+        "Administrative tablets recording ration lists"
+      ],
+      "primarySourceFamilies": [
+        "Administrative tablets recording ration lists"
+      ],
+      "secondaryScholarshipNeeds": [
+        "Social history scholarship on Temple-dependent laborer in the Iron Age Near East",
+        "Comparative household archaeology studies"
+      ],
+      "historiographicalProblem": "Representativeness of administrative ration records for reconstructing ordinary household life",
+      "quantitativeNeeds": [
+        "Ration scale estimates for the period c. 900-850 BC"
+      ],
+      "visualNeeds": [
+        "Domestic space reconstruction if architectural evidence permits"
+      ],
+      "relatedChapters": [
+        "2"
+      ],
+      "architectureChangingPotential": "Unlikely to change architecture; could refine chapter emphasis toward economic rather than political narrative."
+    }
+  ],
+  "visualResearchProgram": [
+    "Political map c. 900 BC: What was the territorial extent of the polity at its peak? — Evidence: Boundary inscriptions, Archaeological surveys. Uncertainty display: Dashed lines for uncertain frontiers"
+  ],
+  "chronologyProgram": [
+    "Verify c. 900 BC founding date: cross-reference MMR-003 inscription date with stratigraphic sequence in Core Region",
+    "Establish chronological relationship between succession crisis (c. 855 BC) and measurable administrative disruption (tablet production gaps)",
+    "Confirm c. 800 BC fragmentation date via independent regional sub-system attestations"
+  ],
+  "evidenceRiskRegister": [
+    {
+      "subject": "Palace administrative tablets (MMR series)",
+      "riskType": "Publication lag / restricted access",
+      "severity": "high",
+      "description": "Key tablet corpus (MMR-200 through MMR-347) is unpublished. Research on Chapter 2 economic arguments depends on excavation team cooperation and publication timeline.",
+      "mitigation": "Use published selection (MMR-001 to MMR-199) for initial arguments; request unpublished access through excavation director. Flag dependency in chapter drafts.",
+      "relatedChapters": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "subject": "Border region administrative records",
+      "riskType": "Survival bias",
+      "severity": "medium",
+      "description": "Peripheral region records survive only in fragmentary form, biasing CP1 expansionism historiographical trial toward core-region perspective.",
+      "mitigation": "Use negative evidence explicitly; cite absence of peripheral records as evidence of administrative asymmetry rather than absence of activity.",
+      "relatedChapters": [
+        "1",
+        "3"
+      ]
+    }
+  ],
+  "researchPriorities": [
+    "I: Secure access to unpublished administrative tablet corpus (MMR-200 to MMR-347) — prerequisite for Chapter 2 economic argument",
+    "I: Verify c. 900 BC absolute chronology against stratigraphic sequence — prerequisite for volume opening date",
+    "II: Complete Core Region settlement survey integration — required for geographic architecture claims",
+    "II: Resolve historiographical trial on expansionism through border region evidence",
+    "III: Visual research programme — political map and redistribution flow diagram",
+    "IV: Chronology programme for internal dates within volume period"
+  ]
+}

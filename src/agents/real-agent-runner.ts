@@ -17,9 +17,11 @@ import type { CP1Discovery } from "../schemas/cp1.js";
 import type { CP2StressTest } from "../schemas/cp2.js";
 import type { CP3StructuralFreeze } from "../schemas/cp3.js";
 import type { CP4ResearchMobilization } from "../schemas/cp4.js";
-import type { CheckpointAudit, AuditCriterion } from "../schemas/audit.js";
+import type { CheckpointAudit, AuditCriterion, FinalAudit } from "../schemas/audit.js";
 import type { QualityCriterion, QualityProfileName } from "../config/quality-rubric.js";
 import type { StructuralEscalation } from "../schemas/volume-state.js";
+import type { CrossCheckpointIntegrityResult } from "../services/cross-checkpoint-integrity.js";
+import { runFinalAuditor } from "./final-auditor.js";
 
 /**
  * Production AgentRunner: calls the real OpenAI Agents SDK.
@@ -184,5 +186,26 @@ export class RealAgentRunner implements AgentRunner {
     revisionNumber: number;
   }): Promise<CP4ResearchMobilization> {
     return runCp4Reviser(options);
+  }
+
+  async runFinalAuditor(options: {
+    rawCp0Text: string;
+    cp0: CP0Assessment;
+    approvedCp1: CP1Discovery;
+    cp1Audit: CheckpointAudit | null;
+    approvedCp2: CP2StressTest;
+    cp2Audit: CheckpointAudit | null;
+    approvedCp3: CP3StructuralFreeze;
+    cp3Audit: CheckpointAudit | null;
+    approvedCp4: CP4ResearchMobilization;
+    cp4Audit: CheckpointAudit | null;
+    integrityResult: CrossCheckpointIntegrityResult;
+    structuralEscalation: StructuralEscalation | null;
+    adjacentVolumeContext?: string;
+    governingDirective?: string;
+    profile: QualityProfileName;
+    revisionNumber: number;
+  }): Promise<FinalAudit> {
+    return runFinalAuditor(options);
   }
 }

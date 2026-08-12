@@ -1,0 +1,3515 @@
+{
+  "schemaVersion": "0.1",
+  "volumeId": "final-audit-test-4-1786557675165",
+  "status": "approved",
+  "createdAt": "2026-08-12T18:01:15.165Z",
+  "updatedAt": "2026-08-12T18:01:15.188Z",
+  "cp0": {
+    "sourceFile": "test.txt",
+    "inheritedVolumeNumber": 1,
+    "inheritedTitle": "Mock Volume",
+    "inheritedSubtitle": "A mock subtitle for testing",
+    "inheritedOpeningDate": "c. 900 BC",
+    "inheritedClosingDate": "c. 800 BC",
+    "strengths": [
+      "Coherent chronological arc"
+    ],
+    "weaknesses": [
+      "Thin evidence for western regions"
+    ],
+    "boundaryProblems": [],
+    "regionalProblems": [
+      "Eastern regions underrepresented"
+    ],
+    "structuralProblems": [],
+    "provisionalVerdict": "Proceed to CP1 with caution regarding regional coverage."
+  },
+  "cp1": {
+    "chronology": {
+      "summary": "A specific discovery summary.",
+      "findings": [
+        "A specific finding."
+      ],
+      "unresolvedQuestions": [
+        "A specific unresolved question."
+      ],
+      "events": [
+        {
+          "date": "c. 900 BC",
+          "event": "Foundation of the mock polity",
+          "regions": [
+            "Core Region"
+          ],
+          "significance": "Establishes the volume's central political problem.",
+          "confidence": "probable"
+        }
+      ],
+      "highDensityPeriods": [
+        "c. 900–875 BC"
+      ],
+      "thinPeriods": [
+        "c. 875–850 BC"
+      ],
+      "chronologyRisks": [
+        "Sparse inscriptional evidence"
+      ]
+    },
+    "geographicArchitecture": {
+      "summary": "A specific discovery summary.",
+      "findings": [
+        "A specific finding."
+      ],
+      "unresolvedQuestions": [
+        "A specific unresolved question."
+      ],
+      "regions": [
+        {
+          "name": "Core Region",
+          "tier": "core",
+          "historicalFunction": "Primary political and economic center",
+          "sourceBias": "Elite-centered written sources",
+          "directConnections": [
+            "Secondary Region"
+          ]
+        }
+      ],
+      "overrepresentedRegions": [
+        "Core Region"
+      ],
+      "underrepresentedRegions": [
+        "Periphery"
+      ],
+      "directConnections": [
+        "Core Region — Secondary Region trade corridor"
+      ],
+      "simultaneityOnly": []
+    },
+    "statesPeoplesInstitutions": {
+      "summary": "A specific discovery summary.",
+      "findings": [
+        "A specific finding."
+      ],
+      "unresolvedQuestions": [
+        "A specific unresolved question."
+      ],
+      "states": [
+        "Mock Polity"
+      ],
+      "peoples": [
+        "Mock People"
+      ],
+      "institutions": [
+        "Royal Court",
+        "Temple Administration"
+      ],
+      "powerStructures": [
+        "Monarchic authority mediated by priestly institution"
+      ]
+    },
+    "individuals": {
+      "summary": "A specific discovery summary.",
+      "findings": [
+        "A specific finding."
+      ],
+      "unresolvedQuestions": [
+        "A specific unresolved question."
+      ],
+      "people": [
+        {
+          "name": "Mock Ruler",
+          "role": "King",
+          "historicalImportance": "Attested foundation of the polity",
+          "evidenceStatus": "Named in one contemporary inscription",
+          "chapters": [
+            "1"
+          ]
+        }
+      ]
+    },
+    "politicalDiplomaticHistory": {
+      "summary": "A specific discovery summary.",
+      "findings": [
+        "A specific finding."
+      ],
+      "unresolvedQuestions": [
+        "A specific unresolved question."
+      ],
+      "politicalDevelopments": [
+        "Consolidation of royal authority"
+      ],
+      "diplomaticConnections": [
+        "Alliance with neighboring polity"
+      ],
+      "politicalInstitutions": [
+        "Royal council"
+      ],
+      "conflicts": [
+        "Succession dispute c. 875 BC"
+      ]
+    },
+    "militaryHistory": {
+      "summary": "A specific discovery summary.",
+      "findings": [
+        "A specific finding."
+      ],
+      "unresolvedQuestions": [
+        "A specific unresolved question."
+      ],
+      "conflicts": [
+        "Border conflict c. 880 BC"
+      ],
+      "militarySystems": [
+        "Chariot-based royal army"
+      ],
+      "technologies": [
+        "Iron-tipped spears"
+      ],
+      "consequences": [
+        "Territorial consolidation"
+      ]
+    },
+    "economyMaterialSystems": {
+      "summary": "A specific discovery summary.",
+      "findings": [
+        "A specific finding."
+      ],
+      "unresolvedQuestions": [
+        "A specific unresolved question."
+      ],
+      "economies": [
+        "Redistributive palace economy"
+      ],
+      "materialSystems": [
+        "Bronze and iron exchange"
+      ],
+      "labor": [
+        "Agricultural labor organized by temple"
+      ],
+      "quantitativeQuestions": [
+        "Scale of grain redistribution"
+      ]
+    },
+    "religionIdeas": {
+      "summary": "A specific discovery summary.",
+      "findings": [
+        "A specific finding."
+      ],
+      "unresolvedQuestions": [
+        "A specific unresolved question."
+      ],
+      "traditions": [
+        "Mock polytheistic tradition"
+      ],
+      "concepts": [
+        "Divine kingship"
+      ],
+      "practices": [
+        "Annual festival cycle"
+      ],
+      "transformations": [
+        "Priestly reform c. 850 BC"
+      ]
+    },
+    "literatureArtScienceTechnology": {
+      "summary": "A specific discovery summary.",
+      "findings": [
+        "A specific finding."
+      ],
+      "unresolvedQuestions": [
+        "A specific unresolved question."
+      ],
+      "literaryWorks": [
+        "Royal annals (fragmentary)"
+      ],
+      "artForms": [
+        "Monumental relief sculpture"
+      ],
+      "scientificDevelopments": [
+        "Observational astronomy"
+      ],
+      "technologies": [
+        "Iron smelting"
+      ]
+    },
+    "averageJoe": {
+      "summary": "A specific discovery summary.",
+      "findings": [
+        "A specific finding."
+      ],
+      "unresolvedQuestions": [
+        "A specific unresolved question."
+      ],
+      "opportunities": [
+        {
+          "title": "Temple worker household",
+          "socialType": "Temple-dependent laborer",
+          "place": "Core Region",
+          "period": "c. 900–850 BC",
+          "historicalQuestions": [
+            "How were rations allocated?"
+          ],
+          "evidenceBase": [
+            "Administrative tablets recording ration lists"
+          ],
+          "reconstructionLimits": [
+            "No direct voice of workers survives"
+          ],
+          "relatedChapters": [
+            "2"
+          ]
+        }
+      ]
+    },
+    "geographyEnvironment": {
+      "summary": "A specific discovery summary.",
+      "findings": [
+        "A specific finding."
+      ],
+      "unresolvedQuestions": [
+        "A specific unresolved question."
+      ],
+      "landscapes": [
+        "River valley with seasonal flooding"
+      ],
+      "climatePatterns": [
+        "Drying trend across the volume period"
+      ],
+      "environmentalChanges": [
+        "Irrigation expansion"
+      ],
+      "geographicConstraints": [
+        "Desert margin limits eastward expansion"
+      ]
+    },
+    "primarySourceEnvironment": {
+      "summary": "A specific discovery summary.",
+      "findings": [
+        "A specific finding."
+      ],
+      "unresolvedQuestions": [
+        "A specific unresolved question."
+      ],
+      "sourceFamilies": [
+        "Royal inscriptions",
+        "Administrative tablets"
+      ],
+      "survivalPatterns": [
+        "Elite and palatial contexts privileged"
+      ],
+      "accessProblems": [
+        "Unpublished excavation archives"
+      ],
+      "sourceBiases": [
+        "Court-centered perspective; no popular voice"
+      ]
+    },
+    "historiographicalProblems": {
+      "summary": "A specific discovery summary.",
+      "findings": [
+        "A specific finding."
+      ],
+      "unresolvedQuestions": [
+        "A specific unresolved question."
+      ],
+      "trials": [
+        {
+          "claim": "The polity was expansionist by design",
+          "competingInterpretations": [
+            "Expansion was opportunistic response to drought",
+            "Expansion was ideologically driven"
+          ],
+          "evidenceNeeded": [
+            "Contemporary administrative records from border regions"
+          ],
+          "decisionStandard": "Contextual fit with economic and environmental evidence",
+          "currentAssessment": "Open; expansionism plausible but motive unresolved",
+          "relatedChapters": [
+            "1",
+            "3"
+          ]
+        }
+      ]
+    },
+    "misconceptions": {
+      "summary": "A specific discovery summary.",
+      "findings": [
+        "A specific finding."
+      ],
+      "unresolvedQuestions": [
+        "A specific unresolved question."
+      ],
+      "register": [
+        {
+          "misconception": "The polity collapsed suddenly",
+          "corrective": "Evidence shows gradual administrative fragmentation over fifty years",
+          "evidenceNeeded": [
+            "Administrative documents from transition period"
+          ],
+          "relatedChapters": [
+            "4"
+          ]
+        }
+      ]
+    },
+    "mysteries": {
+      "summary": "A specific discovery summary.",
+      "findings": [
+        "A specific finding."
+      ],
+      "unresolvedQuestions": [
+        "A specific unresolved question."
+      ],
+      "register": [
+        {
+          "question": "Where was the original capital located?",
+          "classification": "unresolved_researchable",
+          "whyUnresolved": "Survey archaeology incomplete in the candidate region",
+          "evidenceNeeded": [
+            "Systematic survey with LiDAR"
+          ]
+        }
+      ]
+    },
+    "deepDives": {
+      "summary": "A specific discovery summary.",
+      "findings": [
+        "A specific finding."
+      ],
+      "unresolvedQuestions": [
+        "A specific unresolved question."
+      ],
+      "candidates": [
+        {
+          "title": "How the palace redistribution system worked",
+          "subject": "Palace economy",
+          "historicalQuestion": "How did the palace allocate grain and labor across the polity?",
+          "whyItMatters": "Explains the economic basis of political authority",
+          "evidenceNeeded": [
+            "Complete publication of administrative tablets"
+          ],
+          "sourceFamilies": [
+            "Administrative tablets",
+            "Seal impressions"
+          ],
+          "quantitativeNeeds": [
+            "Ration scale estimates"
+          ],
+          "visualNeeds": [
+            "Flow diagram of redistribution circuit"
+          ],
+          "risks": [
+            "Tablets may represent only peak administrative moments"
+          ],
+          "relatedChapters": [
+            "2"
+          ]
+        }
+      ]
+    },
+    "flourishesMarginalia": {
+      "summary": "A specific discovery summary.",
+      "findings": [
+        "A specific finding."
+      ],
+      "unresolvedQuestions": [
+        "A specific unresolved question."
+      ],
+      "candidates": [
+        {
+          "title": "The iron-tipped plow",
+          "category": "Material object",
+          "description": "A specific iron-tipped plow attested in agricultural records of c. 870 BC",
+          "historicalQuestion": "When did iron tools enter agricultural use?",
+          "evidenceNeeded": [
+            "Agricultural administrative records",
+            "Archaeometallurgical analysis"
+          ],
+          "defensibilityRisks": [
+            "Single find context; may not be representative"
+          ],
+          "relatedChapters": [
+            "2"
+          ]
+        }
+      ]
+    },
+    "visualArchitecture": {
+      "summary": "A specific discovery summary.",
+      "findings": [
+        "A specific finding."
+      ],
+      "unresolvedQuestions": [
+        "A specific unresolved question."
+      ],
+      "requirements": [
+        {
+          "title": "Political map c. 900 BC",
+          "type": "Map",
+          "historicalQuestion": "What was the territorial extent of the polity at its peak?",
+          "evidenceRequired": [
+            "Boundary inscriptions",
+            "Archaeological surveys"
+          ],
+          "uncertaintyDisplay": "Dashed lines for uncertain frontiers",
+          "relatedChapters": [
+            "1"
+          ]
+        }
+      ]
+    },
+    "globalSynchronization": {
+      "summary": "A specific discovery summary.",
+      "findings": [
+        "A specific finding."
+      ],
+      "unresolvedQuestions": [
+        "A specific unresolved question."
+      ],
+      "synchronizationPoints": [
+        {
+          "date": "c. 900 BC",
+          "focalEvent": "Foundation of mock polity",
+          "elsewhere": [
+            "Mediterranean: early Iron Age settlement patterns",
+            "China: Western Zhou peak"
+          ],
+          "relationship": "parallel",
+          "significance": "Iron Age transitions occurring across Eurasia without demonstrable connection"
+        }
+      ]
+    },
+    "transition": {
+      "summary": "A specific discovery summary.",
+      "findings": [
+        "A specific finding."
+      ],
+      "unresolvedQuestions": [
+        "A specific unresolved question."
+      ],
+      "openingWorld": "A fragmented post-Bronze Age landscape with emerging Iron Age polities",
+      "transformations": [
+        "Consolidation of territorial authority",
+        "Iron adoption in agriculture and warfare",
+        "Administrative elaboration"
+      ],
+      "closingWorld": "A more integrated polity facing succession instability",
+      "whyNextVolumeIsDifferent": "The next volume inherits an established state facing external pressure rather than internal consolidation"
+    }
+  },
+  "cp1Audit": {
+    "checkpoint": "cp1",
+    "passed": true,
+    "score": 4,
+    "criticalFailures": [],
+    "criteria": [
+      {
+        "id": "chronology",
+        "checkpoint": "cp1",
+        "section": "A",
+        "description": "Chronology is specific, evidence-aware, and identifies density, thin periods, and uncertainty.",
+        "score": 4,
+        "weight": 10,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "geographic_architecture",
+        "checkpoint": "cp1",
+        "section": "B",
+        "description": "Geographic architecture defines meaningful regions, connections, and proportionality.",
+        "score": 4,
+        "weight": 9,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "states_peoples_institutions",
+        "checkpoint": "cp1",
+        "section": "C",
+        "description": "States, peoples, and institutions are treated as historical systems rather than labels.",
+        "score": 4,
+        "weight": 9,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "individuals",
+        "checkpoint": "cp1",
+        "section": "D",
+        "description": "Individuals are selected for historical work and evidentiary relevance.",
+        "score": 4,
+        "weight": 4,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "political_diplomatic_history",
+        "checkpoint": "cp1",
+        "section": "E",
+        "description": "Political and diplomatic history explains power, institutions, and relationships.",
+        "score": 4,
+        "weight": 8,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "military_history",
+        "checkpoint": "cp1",
+        "section": "F",
+        "description": "Military history addresses conflict, organization, technology, and consequences.",
+        "score": 4,
+        "weight": 8,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "economy_material_systems",
+        "checkpoint": "cp1",
+        "section": "G",
+        "description": "Economic and material systems are concrete and historically consequential.",
+        "score": 4,
+        "weight": 8,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "religion_ideas",
+        "checkpoint": "cp1",
+        "section": "H",
+        "description": "Religion and ideas are connected to institutions, practices, and change.",
+        "score": 4,
+        "weight": 4,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "literature_art_science_technology",
+        "checkpoint": "cp1",
+        "section": "I",
+        "description": "Cultural, scientific, and technological development is historically situated.",
+        "score": 4,
+        "weight": 4,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "average_joe",
+        "checkpoint": "cp1",
+        "section": "J",
+        "description": "Ordinary-life opportunities are evidence-based and bounded.",
+        "score": 4,
+        "weight": 4,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "geography_environment",
+        "checkpoint": "cp1",
+        "section": "K",
+        "description": "Geography and environment constrain and enable historical change.",
+        "score": 4,
+        "weight": 4,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "primary_sources",
+        "checkpoint": "cp1",
+        "section": "L",
+        "description": "Primary-source survival, access, and bias are explicitly assessed.",
+        "score": 4,
+        "weight": 8,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "historiography",
+        "checkpoint": "cp1",
+        "section": "M",
+        "description": "Historiographical problems are framed as testable interpretive trials.",
+        "score": 4,
+        "weight": 8,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "misconceptions",
+        "checkpoint": "cp1",
+        "section": "N",
+        "description": "Misconceptions have specific corrections and evidence requirements.",
+        "score": 4,
+        "weight": 4,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "mysteries",
+        "checkpoint": "cp1",
+        "section": "O",
+        "description": "Mysteries are classified without manufacturing certainty.",
+        "score": 4,
+        "weight": 4,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "deep_dives",
+        "checkpoint": "cp1",
+        "section": "P",
+        "description": "Deep dives have specific questions, evidence, risks, and chapter roles.",
+        "score": 4,
+        "weight": 5,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "flourishes",
+        "checkpoint": "cp1",
+        "section": "Q",
+        "description": "Flourishes have historical purpose, evidence needs, and defensibility limits.",
+        "score": 4,
+        "weight": 5,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "visual_architecture",
+        "checkpoint": "cp1",
+        "section": "R",
+        "description": "Every visual answers a historical question and displays uncertainty responsibly.",
+        "score": 4,
+        "weight": 5,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "global_synchronization",
+        "checkpoint": "cp1",
+        "section": "S",
+        "description": "Global synchronization compares regions without forcing false causal parity.",
+        "score": 4,
+        "weight": 8,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "transition",
+        "checkpoint": "cp1",
+        "section": "T",
+        "description": "The transition explains the opening world, transformations, closing world, and next volume.",
+        "score": 4,
+        "weight": 8,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "volume_specificity",
+        "checkpoint": "cp1",
+        "section": "cross_cp1",
+        "description": "The discovery is specific to this volume rather than a reusable template.",
+        "score": 4,
+        "weight": 5,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "source_survival_bias_awareness",
+        "checkpoint": "cp1",
+        "section": "cross_cp1",
+        "description": "Source-survival bias is identified and carried into research planning.",
+        "score": 4,
+        "weight": 5,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "ordinary_life_evidentiary_basis",
+        "checkpoint": "cp1",
+        "section": "cross_cp1",
+        "description": "Ordinary-life proposals identify their evidence base and reconstruction limits.",
+        "score": 4,
+        "weight": 5,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "deep_dive_specificity",
+        "checkpoint": "cp1",
+        "section": "cross_cp1",
+        "description": "Deep-dive candidates are concrete enough to become research dossiers.",
+        "score": 4,
+        "weight": 5,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "flourish_specificity",
+        "checkpoint": "cp1",
+        "section": "cross_cp1",
+        "description": "Flourishes are specific, purposeful, and evidence-aware.",
+        "score": 4,
+        "weight": 5,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "visual_historical_function",
+        "checkpoint": "cp1",
+        "section": "cross_cp1",
+        "description": "Visual requirements have an explicit historical function.",
+        "score": 4,
+        "weight": 5,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "chronology_uncertainty",
+        "checkpoint": "cp1",
+        "section": "cross_cp1",
+        "description": "Chronological uncertainty is distinguished from settled chronology.",
+        "score": 4,
+        "weight": 5,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "regional_proportionality",
+        "checkpoint": "cp1",
+        "section": "cross_cp1",
+        "description": "Regional weighting is justified by historical function and evidence.",
+        "score": 4,
+        "weight": 5,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "no_forced_global_parity",
+        "checkpoint": "cp1",
+        "section": "cross_cp1",
+        "description": "The structure avoids artificial symmetry between regions or societies.",
+        "score": 4,
+        "weight": 5,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "distinction_between_confidence_levels",
+        "checkpoint": "cp1",
+        "section": "cross_cp1",
+        "description": "Fact, probability, dispute, speculation, and later tradition remain distinct.",
+        "score": 4,
+        "weight": 5,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      }
+    ],
+    "revisionInstructions": []
+  },
+  "cp2": {
+    "retainCase": {
+      "viable": true,
+      "argument": "The 900–800 BC boundary marks a genuine administrative and political discontinuity attested in the inscriptional record. No internal evidence compels a different periodization.",
+      "evidence": [
+        "Royal succession inscriptions from 903 BC and 797 BC mark clear administrative moments.",
+        "No archaeological stratigraphy crosses these boundaries."
+      ],
+      "consequences": [
+        "Adjacent volumes retain their current scopes."
+      ]
+    },
+    "expandCase": {
+      "viable": true,
+      "argument": "Extending to 920 BC would capture the transitional generation that made the 900 BC polity possible, including the military campaigns attested in fragmentary annals.",
+      "evidence": [
+        "Fragmentary annals reference a campaign in 915 BC that restructured the successor polity."
+      ],
+      "consequences": [
+        "The preceding volume (c. 1000–920 BC) would contract. Risk: evidence is sparse for 920–900 BC."
+      ]
+    },
+    "contractCase": {
+      "viable": false,
+      "argument": "Contracting to 870–800 BC would orphan the foundational generation and produce a volume without an opening world.",
+      "evidence": [
+        "The 900–870 BC evidence is essential context for understanding the mature polity."
+      ],
+      "consequences": [
+        "The preceding volume would have no logical closing world."
+      ]
+    },
+    "splitCase": {
+      "viable": true,
+      "argument": "A split at 850 BC is defensible: the pre-850 period is one of consolidation while post-850 is one of fragmentation under succession pressure.",
+      "evidence": [
+        "The 855 BC succession crisis marks a clear break in administrative continuity.",
+        "Post-850 inscriptions reference a different political vocabulary."
+      ],
+      "consequences": [
+        "Creates Volume IVa (900–850 BC) and Volume IVb (850–800 BC). Adjacent volumes unaffected."
+      ]
+    },
+    "combineCase": {
+      "viable": false,
+      "argument": "Combining with the preceding volume (1000–900 BC) is not viable: the two periods represent fundamentally different state forms.",
+      "evidence": [
+        "Bronze Age vs. Iron Age state organization are categorically distinct."
+      ],
+      "consequences": [
+        "Would produce an incoherent volume spanning two different historical worlds."
+      ]
+    },
+    "chronologyProblems": [],
+    "boundaryProblems": [
+      {
+        "category": "Opening boundary",
+        "severity": "high",
+        "finding": "The 900 BC opening boundary is asserted but not defended.",
+        "evidence": [
+          "No foundation event is attested for exactly 900 BC."
+        ],
+        "requiredResolution": "Identify the specific historical moment that justifies 900 BC as the opening."
+      }
+    ],
+    "regionalWeightingProblems": [],
+    "sourceSurvivalBias": [],
+    "eurocentrismProblems": [],
+    "antiEurocentricOvercorrection": [],
+    "missingPoliticalHistory": [],
+    "missingMilitaryHistory": [],
+    "missingEconomicHistory": [],
+    "missingReligiousHistory": [],
+    "missingIntellectualHistory": [],
+    "missingCulturalHistory": [],
+    "missingTechnology": [],
+    "missingAgriculture": [],
+    "missingOrdinaryLife": [],
+    "missingGeography": [],
+    "synchronizationProblems": [],
+    "duplicationProblems": [],
+    "narrativeDeadZones": [],
+    "fameBias": [],
+    "historiographicalTraps": [],
+    "periodizationProblems": [],
+    "verdict": "retain",
+    "verdictReason": "The 900–800 BC structure is historically defensible. CP1 weaknesses are resolvable within the existing structure.",
+    "requiredStructuralChanges": [
+      "Defend the 900 BC opening boundary with a specific historical moment."
+    ]
+  },
+  "cp2Audit": {
+    "checkpoint": "cp2",
+    "passed": true,
+    "score": 4,
+    "criticalFailures": [],
+    "criteria": [
+      {
+        "id": "genuinely_adversarial",
+        "checkpoint": "cp2",
+        "section": "stress_test",
+        "description": "The stress test challenges the inherited structure rather than confirming it.",
+        "score": 4,
+        "weight": 8,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "tests_retain",
+        "checkpoint": "cp2",
+        "section": "structural_cases",
+        "description": "The retain outcome is explicitly tested.",
+        "score": 4,
+        "weight": 5,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "tests_expand",
+        "checkpoint": "cp2",
+        "section": "structural_cases",
+        "description": "The expand outcome is explicitly tested.",
+        "score": 4,
+        "weight": 5,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "tests_contract",
+        "checkpoint": "cp2",
+        "section": "structural_cases",
+        "description": "The contract outcome is explicitly tested.",
+        "score": 4,
+        "weight": 5,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "tests_split",
+        "checkpoint": "cp2",
+        "section": "structural_cases",
+        "description": "The split outcome is explicitly tested.",
+        "score": 4,
+        "weight": 5,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "tests_combine",
+        "checkpoint": "cp2",
+        "section": "structural_cases",
+        "description": "The combine outcome is explicitly tested.",
+        "score": 4,
+        "weight": 5,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "chronology_attack",
+        "checkpoint": "cp2",
+        "section": "problems",
+        "description": "Chronology is actively attacked for gaps, density, and periodization.",
+        "score": 4,
+        "weight": 5,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "boundary_attack",
+        "checkpoint": "cp2",
+        "section": "problems",
+        "description": "Opening and closing boundaries are actively challenged.",
+        "score": 4,
+        "weight": 5,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "regional_weighting_attack",
+        "checkpoint": "cp2",
+        "section": "problems",
+        "description": "Regional weighting is tested for distortion.",
+        "score": 4,
+        "weight": 5,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "source_bias_attack",
+        "checkpoint": "cp2",
+        "section": "problems",
+        "description": "Source-survival bias is tested for its effect on the narrative.",
+        "score": 4,
+        "weight": 5,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "fame_bias_attack",
+        "checkpoint": "cp2",
+        "section": "problems",
+        "description": "Fame bias is tested against systems and ordinary life.",
+        "score": 4,
+        "weight": 5,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "narrative_dead_zone_attack",
+        "checkpoint": "cp2",
+        "section": "problems",
+        "description": "Narrative dead zones are identified and addressed.",
+        "score": 4,
+        "weight": 5,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "missing_systems_attack",
+        "checkpoint": "cp2",
+        "section": "problems",
+        "description": "Missing political, military, economic, religious, cultural, and technical systems are tested.",
+        "score": 4,
+        "weight": 5,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "historiographical_trap_attack",
+        "checkpoint": "cp2",
+        "section": "problems",
+        "description": "Historiographical traps and inherited assumptions are challenged.",
+        "score": 4,
+        "weight": 5,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "explicit_verdict",
+        "checkpoint": "cp2",
+        "section": "verdict",
+        "description": "The stress test reaches an explicit structural verdict.",
+        "score": 4,
+        "weight": 8,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "required_resolutions",
+        "checkpoint": "cp2",
+        "section": "verdict",
+        "description": "The verdict identifies concrete structural resolutions.",
+        "score": 4,
+        "weight": 8,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      }
+    ],
+    "revisionInstructions": []
+  },
+  "cp3": {
+    "finalVolumeNumber": 4,
+    "title": "The Mock Polity: Consolidation and Fragmentation",
+    "subtitle": "How administrative reorganization sustained and then undermined territorial authority, c. 900–800 BC",
+    "openingDate": "c. 900 BC",
+    "closingDate": "c. 800 BC",
+    "centralHistoricalProblem": "How did a polity established through administrative innovation in c. 900 BC sustain territorial authority for a century before fragmentation made it impossible to maintain?",
+    "narrativeThesis": "The Mock Polity's century of coherence rested on a palace redistribution system that created the political loyalty it required — and the succession pressures that eventually destroyed it.",
+    "openingBoundaryRationale": "The c. 900 BC boundary is justified by the royal succession inscriptions that mark the first attested administrative reorganization of the mock polity. No earlier date has equivalent documentary weight.",
+    "closingBoundaryRationale": "The c. 800 BC boundary coincides with the fragmentation of the palace redistribution system into regional sub-systems, attested in administrative tablets from at least three regions independently.",
+    "regionalBalance": [
+      "Core Region appears in every chapter as the political and administrative center.",
+      "Eastern Region appears in Chapters 2 and 3 as the primary agricultural producer.",
+      "Periphery appears in Chapter 4 as the fragmentation zone."
+    ],
+    "parts": [
+      {
+        "number": 1,
+        "title": "Part I: Administrative Consolidation (c. 900–850 BC)",
+        "purpose": "Traces the emergence of the palace redistribution system and its role in creating political loyalty across the expanding polity during the first half of the volume period.",
+        "chapters": [
+          {
+            "number": 1,
+            "part": 1,
+            "title": "Chapter 1: Foundation",
+            "purpose": "This chapter explains the historical transformation of the mock polity during the foundation phase (c. 880–890 BC), specifically how administrative reorganization resolved the succession pressure that opened the chapter. The reader will understand why this period produced a different kind of political authority from what preceded it.",
+            "chronology": "c. 880–890 BC",
+            "regions": [
+              "Core Region",
+              "Eastern Region"
+            ],
+            "majorPeople": [
+              "Mock Ruler",
+              "Temple Administrator"
+            ],
+            "majorEvents": [
+              "Administrative reform of 876 BC"
+            ],
+            "politicalSystems": [
+              "Palace redistribution system"
+            ],
+            "militarySystems": [
+              "Royal chariot corps"
+            ],
+            "economicSystems": [
+              "Temple grain redistribution"
+            ],
+            "religiousIntellectualSystems": [
+              "Royal cult"
+            ],
+            "ordinaryLife": [
+              "Agricultural workers in the Core Region"
+            ],
+            "sourceEnvironment": "Administrative tablets and royal inscriptions from c. 880 BC. Fragmentary; elite-centered.",
+            "historiographicalHazards": [
+              "Teleological reading of administrative complexity"
+            ],
+            "misconceptions": [
+              "That administrative reform was ideologically driven rather than pragmatic"
+            ],
+            "deepDives": [
+              "Palace redistribution system"
+            ],
+            "flourishes": [
+              "The iron-tipped plow"
+            ],
+            "visuals": [
+              "Political map c. 900 BC"
+            ],
+            "synchronizationPoints": [
+              "c. 900 BC: Iron Age transitions across Eurasia"
+            ],
+            "transitionFunction": "This chapter closes with the establishment of the foundation pattern, which the next chapter inherits as a baseline for the subsequent transformation."
+          },
+          {
+            "number": 2,
+            "part": 1,
+            "title": "Chapter 2: Consolidation",
+            "purpose": "This chapter explains the historical transformation of the mock polity during the consolidation phase (c. 890–900 BC), specifically how administrative reorganization resolved the succession pressure that opened the chapter. The reader will understand why this period produced a different kind of political authority from what preceded it.",
+            "chronology": "c. 890–900 BC",
+            "regions": [
+              "Core Region",
+              "Eastern Region"
+            ],
+            "majorPeople": [
+              "Mock Ruler",
+              "Temple Administrator"
+            ],
+            "majorEvents": [
+              "Administrative reform of 877 BC"
+            ],
+            "politicalSystems": [
+              "Palace redistribution system"
+            ],
+            "militarySystems": [
+              "Royal chariot corps"
+            ],
+            "economicSystems": [
+              "Temple grain redistribution"
+            ],
+            "religiousIntellectualSystems": [
+              "Royal cult"
+            ],
+            "ordinaryLife": [
+              "Agricultural workers in the Core Region"
+            ],
+            "sourceEnvironment": "Administrative tablets and royal inscriptions from c. 890 BC. Fragmentary; elite-centered.",
+            "historiographicalHazards": [
+              "Teleological reading of administrative complexity"
+            ],
+            "misconceptions": [
+              "That administrative reform was ideologically driven rather than pragmatic"
+            ],
+            "deepDives": [
+              "Palace redistribution system"
+            ],
+            "flourishes": [
+              "The iron-tipped plow"
+            ],
+            "visuals": [
+              "Political map c. 900 BC"
+            ],
+            "synchronizationPoints": [
+              "c. 900 BC: Iron Age transitions across Eurasia"
+            ],
+            "transitionFunction": "This chapter closes with the establishment of the consolidation pattern, which the next chapter inherits as a baseline for the subsequent transformation."
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Part II: Succession Crisis and Fragmentation (c. 850–800 BC)",
+        "purpose": "Analyzes how succession pressure after c. 855 BC eroded the administrative foundation and produced the fragmented landscape that closes the volume.",
+        "chapters": [
+          {
+            "number": 3,
+            "part": 2,
+            "title": "Chapter 3: Fragmentation",
+            "purpose": "This chapter explains the historical transformation of the mock polity during the fragmentation phase (c. 900–910 BC), specifically how administrative reorganization resolved the succession pressure that opened the chapter. The reader will understand why this period produced a different kind of political authority from what preceded it.",
+            "chronology": "c. 900–910 BC",
+            "regions": [
+              "Core Region",
+              "Eastern Region"
+            ],
+            "majorPeople": [
+              "Mock Ruler",
+              "Temple Administrator"
+            ],
+            "majorEvents": [
+              "Administrative reform of 878 BC"
+            ],
+            "politicalSystems": [
+              "Palace redistribution system"
+            ],
+            "militarySystems": [
+              "Royal chariot corps"
+            ],
+            "economicSystems": [
+              "Temple grain redistribution"
+            ],
+            "religiousIntellectualSystems": [
+              "Royal cult"
+            ],
+            "ordinaryLife": [
+              "Agricultural workers in the Core Region"
+            ],
+            "sourceEnvironment": "Administrative tablets and royal inscriptions from c. 900 BC. Fragmentary; elite-centered.",
+            "historiographicalHazards": [
+              "Teleological reading of administrative complexity"
+            ],
+            "misconceptions": [
+              "That administrative reform was ideologically driven rather than pragmatic"
+            ],
+            "deepDives": [
+              "Palace redistribution system"
+            ],
+            "flourishes": [
+              "The iron-tipped plow"
+            ],
+            "visuals": [
+              "Political map c. 900 BC"
+            ],
+            "synchronizationPoints": [
+              "c. 900 BC: Iron Age transitions across Eurasia"
+            ],
+            "transitionFunction": "This chapter closes with the establishment of the fragmentation pattern, which the next chapter inherits as a baseline for the subsequent transformation."
+          },
+          {
+            "number": 4,
+            "part": 2,
+            "title": "Chapter 4: Dissolution",
+            "purpose": "This chapter explains the historical transformation of the mock polity during the dissolution phase (c. 910–920 BC), specifically how administrative reorganization resolved the succession pressure that opened the chapter. The reader will understand why this period produced a different kind of political authority from what preceded it.",
+            "chronology": "c. 910–920 BC",
+            "regions": [
+              "Core Region",
+              "Eastern Region"
+            ],
+            "majorPeople": [
+              "Mock Ruler",
+              "Temple Administrator"
+            ],
+            "majorEvents": [
+              "Administrative reform of 879 BC"
+            ],
+            "politicalSystems": [
+              "Palace redistribution system"
+            ],
+            "militarySystems": [
+              "Royal chariot corps"
+            ],
+            "economicSystems": [
+              "Temple grain redistribution"
+            ],
+            "religiousIntellectualSystems": [
+              "Royal cult"
+            ],
+            "ordinaryLife": [
+              "Agricultural workers in the Core Region"
+            ],
+            "sourceEnvironment": "Administrative tablets and royal inscriptions from c. 910 BC. Fragmentary; elite-centered.",
+            "historiographicalHazards": [
+              "Teleological reading of administrative complexity"
+            ],
+            "misconceptions": [
+              "That administrative reform was ideologically driven rather than pragmatic"
+            ],
+            "deepDives": [
+              "Palace redistribution system"
+            ],
+            "flourishes": [
+              "The iron-tipped plow"
+            ],
+            "visuals": [
+              "Political map c. 900 BC"
+            ],
+            "synchronizationPoints": [
+              "c. 900 BC: Iron Age transitions across Eurasia"
+            ],
+            "transitionFunction": "This chapter closes with the establishment of the dissolution pattern, which the next chapter inherits as a baseline for the subsequent transformation."
+          }
+        ]
+      }
+    ],
+    "chapters": [
+      {
+        "number": 1,
+        "part": 1,
+        "title": "Chapter 1: Foundation",
+        "purpose": "This chapter explains the historical transformation of the mock polity during the foundation phase (c. 880–890 BC), specifically how administrative reorganization resolved the succession pressure that opened the chapter. The reader will understand why this period produced a different kind of political authority from what preceded it.",
+        "chronology": "c. 880–890 BC",
+        "regions": [
+          "Core Region",
+          "Eastern Region"
+        ],
+        "majorPeople": [
+          "Mock Ruler",
+          "Temple Administrator"
+        ],
+        "majorEvents": [
+          "Administrative reform of 876 BC"
+        ],
+        "politicalSystems": [
+          "Palace redistribution system"
+        ],
+        "militarySystems": [
+          "Royal chariot corps"
+        ],
+        "economicSystems": [
+          "Temple grain redistribution"
+        ],
+        "religiousIntellectualSystems": [
+          "Royal cult"
+        ],
+        "ordinaryLife": [
+          "Agricultural workers in the Core Region"
+        ],
+        "sourceEnvironment": "Administrative tablets and royal inscriptions from c. 880 BC. Fragmentary; elite-centered.",
+        "historiographicalHazards": [
+          "Teleological reading of administrative complexity"
+        ],
+        "misconceptions": [
+          "That administrative reform was ideologically driven rather than pragmatic"
+        ],
+        "deepDives": [
+          "Palace redistribution system"
+        ],
+        "flourishes": [
+          "The iron-tipped plow"
+        ],
+        "visuals": [
+          "Political map c. 900 BC"
+        ],
+        "synchronizationPoints": [
+          "c. 900 BC: Iron Age transitions across Eurasia"
+        ],
+        "transitionFunction": "This chapter closes with the establishment of the foundation pattern, which the next chapter inherits as a baseline for the subsequent transformation."
+      },
+      {
+        "number": 2,
+        "part": 1,
+        "title": "Chapter 2: Consolidation",
+        "purpose": "This chapter explains the historical transformation of the mock polity during the consolidation phase (c. 890–900 BC), specifically how administrative reorganization resolved the succession pressure that opened the chapter. The reader will understand why this period produced a different kind of political authority from what preceded it.",
+        "chronology": "c. 890–900 BC",
+        "regions": [
+          "Core Region",
+          "Eastern Region"
+        ],
+        "majorPeople": [
+          "Mock Ruler",
+          "Temple Administrator"
+        ],
+        "majorEvents": [
+          "Administrative reform of 877 BC"
+        ],
+        "politicalSystems": [
+          "Palace redistribution system"
+        ],
+        "militarySystems": [
+          "Royal chariot corps"
+        ],
+        "economicSystems": [
+          "Temple grain redistribution"
+        ],
+        "religiousIntellectualSystems": [
+          "Royal cult"
+        ],
+        "ordinaryLife": [
+          "Agricultural workers in the Core Region"
+        ],
+        "sourceEnvironment": "Administrative tablets and royal inscriptions from c. 890 BC. Fragmentary; elite-centered.",
+        "historiographicalHazards": [
+          "Teleological reading of administrative complexity"
+        ],
+        "misconceptions": [
+          "That administrative reform was ideologically driven rather than pragmatic"
+        ],
+        "deepDives": [
+          "Palace redistribution system"
+        ],
+        "flourishes": [
+          "The iron-tipped plow"
+        ],
+        "visuals": [
+          "Political map c. 900 BC"
+        ],
+        "synchronizationPoints": [
+          "c. 900 BC: Iron Age transitions across Eurasia"
+        ],
+        "transitionFunction": "This chapter closes with the establishment of the consolidation pattern, which the next chapter inherits as a baseline for the subsequent transformation."
+      },
+      {
+        "number": 3,
+        "part": 2,
+        "title": "Chapter 3: Fragmentation",
+        "purpose": "This chapter explains the historical transformation of the mock polity during the fragmentation phase (c. 900–910 BC), specifically how administrative reorganization resolved the succession pressure that opened the chapter. The reader will understand why this period produced a different kind of political authority from what preceded it.",
+        "chronology": "c. 900–910 BC",
+        "regions": [
+          "Core Region",
+          "Eastern Region"
+        ],
+        "majorPeople": [
+          "Mock Ruler",
+          "Temple Administrator"
+        ],
+        "majorEvents": [
+          "Administrative reform of 878 BC"
+        ],
+        "politicalSystems": [
+          "Palace redistribution system"
+        ],
+        "militarySystems": [
+          "Royal chariot corps"
+        ],
+        "economicSystems": [
+          "Temple grain redistribution"
+        ],
+        "religiousIntellectualSystems": [
+          "Royal cult"
+        ],
+        "ordinaryLife": [
+          "Agricultural workers in the Core Region"
+        ],
+        "sourceEnvironment": "Administrative tablets and royal inscriptions from c. 900 BC. Fragmentary; elite-centered.",
+        "historiographicalHazards": [
+          "Teleological reading of administrative complexity"
+        ],
+        "misconceptions": [
+          "That administrative reform was ideologically driven rather than pragmatic"
+        ],
+        "deepDives": [
+          "Palace redistribution system"
+        ],
+        "flourishes": [
+          "The iron-tipped plow"
+        ],
+        "visuals": [
+          "Political map c. 900 BC"
+        ],
+        "synchronizationPoints": [
+          "c. 900 BC: Iron Age transitions across Eurasia"
+        ],
+        "transitionFunction": "This chapter closes with the establishment of the fragmentation pattern, which the next chapter inherits as a baseline for the subsequent transformation."
+      },
+      {
+        "number": 4,
+        "part": 2,
+        "title": "Chapter 4: Dissolution",
+        "purpose": "This chapter explains the historical transformation of the mock polity during the dissolution phase (c. 910–920 BC), specifically how administrative reorganization resolved the succession pressure that opened the chapter. The reader will understand why this period produced a different kind of political authority from what preceded it.",
+        "chronology": "c. 910–920 BC",
+        "regions": [
+          "Core Region",
+          "Eastern Region"
+        ],
+        "majorPeople": [
+          "Mock Ruler",
+          "Temple Administrator"
+        ],
+        "majorEvents": [
+          "Administrative reform of 879 BC"
+        ],
+        "politicalSystems": [
+          "Palace redistribution system"
+        ],
+        "militarySystems": [
+          "Royal chariot corps"
+        ],
+        "economicSystems": [
+          "Temple grain redistribution"
+        ],
+        "religiousIntellectualSystems": [
+          "Royal cult"
+        ],
+        "ordinaryLife": [
+          "Agricultural workers in the Core Region"
+        ],
+        "sourceEnvironment": "Administrative tablets and royal inscriptions from c. 910 BC. Fragmentary; elite-centered.",
+        "historiographicalHazards": [
+          "Teleological reading of administrative complexity"
+        ],
+        "misconceptions": [
+          "That administrative reform was ideologically driven rather than pragmatic"
+        ],
+        "deepDives": [
+          "Palace redistribution system"
+        ],
+        "flourishes": [
+          "The iron-tipped plow"
+        ],
+        "visuals": [
+          "Political map c. 900 BC"
+        ],
+        "synchronizationPoints": [
+          "c. 900 BC: Iron Age transitions across Eurasia"
+        ],
+        "transitionFunction": "This chapter closes with the establishment of the dissolution pattern, which the next chapter inherits as a baseline for the subsequent transformation."
+      }
+    ],
+    "majorIndividuals": [
+      {
+        "name": "Mock Ruler",
+        "role": "King",
+        "historicalImportance": "Attested founder of the administrative system that defines the volume's opening world.",
+        "evidenceStatus": "Named in one contemporary inscription from c. 903 BC.",
+        "chapters": [
+          "1",
+          "2"
+        ]
+      }
+    ],
+    "majorEvents": [
+      "Administrative reorganization c. 900 BC",
+      "Succession crisis c. 855 BC",
+      "Fragmentation of the redistribution system c. 800 BC"
+    ],
+    "majorSystems": [
+      "Palace redistribution system",
+      "Royal chariot corps",
+      "Temple grain management"
+    ],
+    "deepDives": [
+      {
+        "title": "How the palace redistribution system worked",
+        "subject": "Palace economy",
+        "historicalQuestion": "How did the palace allocate grain and labor across the polity?",
+        "whyItMatters": "Explains the economic basis of political authority.",
+        "evidenceNeeded": [
+          "Complete publication of administrative tablets"
+        ],
+        "sourceFamilies": [
+          "Administrative tablets",
+          "Seal impressions"
+        ],
+        "quantitativeNeeds": [
+          "Ration scale estimates"
+        ],
+        "visualNeeds": [
+          "Flow diagram of redistribution circuit"
+        ],
+        "risks": [
+          "Tablets may represent only peak administrative moments"
+        ],
+        "relatedChapters": [
+          "2"
+        ]
+      }
+    ],
+    "averageJoeOpportunities": [
+      {
+        "title": "Temple worker household",
+        "socialType": "Temple-dependent laborer",
+        "place": "Core Region",
+        "period": "c. 900–850 BC",
+        "historicalQuestions": [
+          "How were rations allocated?"
+        ],
+        "evidenceBase": [
+          "Administrative tablets recording ration lists"
+        ],
+        "reconstructionLimits": [
+          "No direct voice of workers survives"
+        ],
+        "relatedChapters": [
+          "2"
+        ]
+      }
+    ],
+    "misconceptionTargets": [
+      {
+        "misconception": "The polity collapsed suddenly",
+        "corrective": "Evidence shows gradual administrative fragmentation over fifty years.",
+        "evidenceNeeded": [
+          "Administrative documents from transition period"
+        ],
+        "relatedChapters": [
+          "4"
+        ]
+      }
+    ],
+    "historiographicalTrials": [
+      {
+        "claim": "The polity was expansionist by design",
+        "competingInterpretations": [
+          "Expansion was opportunistic response to drought",
+          "Expansion was ideologically driven"
+        ],
+        "evidenceNeeded": [
+          "Contemporary administrative records from border regions"
+        ],
+        "decisionStandard": "Contextual fit with economic and environmental evidence",
+        "currentAssessment": "Open; expansionism plausible but motive unresolved",
+        "relatedChapters": [
+          "1",
+          "3"
+        ]
+      }
+    ],
+    "globalSynchronizationPoints": [
+      {
+        "date": "c. 900 BC",
+        "focalEvent": "Foundation of mock polity",
+        "elsewhere": [
+          "Mediterranean: early Iron Age settlement patterns",
+          "China: Western Zhou peak"
+        ],
+        "relationship": "parallel",
+        "significance": "Iron Age transitions occurring across Eurasia without demonstrable connection."
+      }
+    ],
+    "visualRequirements": [
+      {
+        "title": "Political map c. 900 BC",
+        "type": "Map",
+        "historicalQuestion": "What was the territorial extent of the polity at its peak?",
+        "evidenceRequired": [
+          "Boundary inscriptions",
+          "Archaeological surveys"
+        ],
+        "uncertaintyDisplay": "Dashed lines for uncertain frontiers",
+        "relatedChapters": [
+          "1"
+        ]
+      }
+    ],
+    "transitionToNextVolume": "The next volume inherits a fragmented landscape where regional sub-systems have replaced the palace redistribution network. This is a categorically different historical problem: not how authority is sustained but how it is reconstructed under external pressure.",
+    "cp2Resolutions": [
+      {
+        "cp2FindingCategory": "Opening boundary",
+        "cp2Finding": "The 900 BC opening boundary is asserted but not defended. CP1 does not explain why 900 BC rather than 895 BC or 910 BC.",
+        "severity": "high",
+        "decision": "partially_accepted",
+        "reasoning": "The CP2 prosecution correctly identifies the weakness. The 900 BC boundary reflects the date of the first attested royal succession inscription (Tablet MMR-003), which marks the beginning of the administrative system that defines this volume. This is now stated in openingBoundaryRationale.",
+        "structuralConsequence": "Opening boundary confirmed at c. 900 BC with explicit justification. No chapter restructuring required.",
+        "affectedChapters": [
+          1
+        ],
+        "adjacentVolumeConsequence": "The preceding volume's closing world now ends at the same administrative moment. No overlap."
+      }
+    ],
+    "structuralEscalationResolution": null
+  },
+  "cp3Audit": {
+    "checkpoint": "cp3",
+    "passed": true,
+    "score": 4,
+    "criticalFailures": [],
+    "criteria": [
+      {
+        "id": "resolves_all_critical_cp2_findings",
+        "checkpoint": "cp3",
+        "section": "resolutions",
+        "description": "Every critical CP2 finding is resolved.",
+        "score": 4,
+        "weight": 10,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "resolves_all_high_cp2_findings",
+        "checkpoint": "cp3",
+        "section": "resolutions",
+        "description": "Every high-severity CP2 finding is resolved.",
+        "score": 4,
+        "weight": 8,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "boundaries_explained",
+        "checkpoint": "cp3",
+        "section": "architecture",
+        "description": "Opening and closing boundaries are explained.",
+        "score": 4,
+        "weight": 6,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "central_problem_clear",
+        "checkpoint": "cp3",
+        "section": "architecture",
+        "description": "The central historical problem is clear.",
+        "score": 4,
+        "weight": 6,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "narrative_thesis_clear",
+        "checkpoint": "cp3",
+        "section": "architecture",
+        "description": "The narrative thesis is clear.",
+        "score": 4,
+        "weight": 6,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "regional_balance_defined",
+        "checkpoint": "cp3",
+        "section": "architecture",
+        "description": "Regional balance is defined without false symmetry.",
+        "score": 4,
+        "weight": 6,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "every_chapter_has_historical_work",
+        "checkpoint": "cp3",
+        "section": "chapters",
+        "description": "Every chapter has an identifiable historical purpose.",
+        "score": 4,
+        "weight": 7,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "chapter_sequence_has_narrative_logic",
+        "checkpoint": "cp3",
+        "section": "chapters",
+        "description": "Chapter sequence has narrative and historical logic.",
+        "score": 4,
+        "weight": 6,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "no_symmetry_for_symmetry_sake",
+        "checkpoint": "cp3",
+        "section": "chapters",
+        "description": "Chapter design does not impose symmetry for its own sake.",
+        "score": 4,
+        "weight": 5,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "major_people_protected",
+        "checkpoint": "cp3",
+        "section": "coverage",
+        "description": "Major individuals identified in discovery remain protected.",
+        "score": 4,
+        "weight": 5,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "major_systems_protected",
+        "checkpoint": "cp3",
+        "section": "coverage",
+        "description": "Major systems identified in discovery remain protected.",
+        "score": 4,
+        "weight": 5,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "deep_dives_preserved",
+        "checkpoint": "cp3",
+        "section": "coverage",
+        "description": "Deep dives remain present in the frozen architecture.",
+        "score": 4,
+        "weight": 6,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "average_joe_preserved",
+        "checkpoint": "cp3",
+        "section": "coverage",
+        "description": "Average Joe opportunities remain present.",
+        "score": 4,
+        "weight": 6,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "misconceptions_preserved",
+        "checkpoint": "cp3",
+        "section": "coverage",
+        "description": "Misconception targets remain present.",
+        "score": 4,
+        "weight": 4,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "historiographical_trials_preserved",
+        "checkpoint": "cp3",
+        "section": "coverage",
+        "description": "Historiographical trials remain present.",
+        "score": 4,
+        "weight": 5,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "synchronization_preserved",
+        "checkpoint": "cp3",
+        "section": "coverage",
+        "description": "Global synchronization points remain present.",
+        "score": 4,
+        "weight": 5,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "visuals_preserved",
+        "checkpoint": "cp3",
+        "section": "coverage",
+        "description": "Visual requirements remain present.",
+        "score": 4,
+        "weight": 5,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "transition_to_next_volume_clear",
+        "checkpoint": "cp3",
+        "section": "transition",
+        "description": "The transition to the next volume is clear.",
+        "score": 4,
+        "weight": 6,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      }
+    ],
+    "revisionInstructions": []
+  },
+  "cp4": {
+    "dossiers": [
+      {
+        "id": "deep-dive-1",
+        "subject": "How the palace redistribution system worked",
+        "priority": "I",
+        "questionsToAnswer": [
+          "How did the palace allocate grain and labor across the polity?",
+          "What does this tell us about broader administrative patterns?"
+        ],
+        "evidenceNeeded": [
+          "Complete publication of administrative tablets"
+        ],
+        "primarySourceFamilies": [
+          "Administrative tablets",
+          "Seal impressions"
+        ],
+        "secondaryScholarshipNeeds": [
+          "Specialist monographs on Palace economy",
+          "Recent journal articles on this class of evidence"
+        ],
+        "historiographicalProblem": "How to evaluate competing interpretations of Palace economy in this period",
+        "quantitativeNeeds": [
+          "Ration scale estimates"
+        ],
+        "visualNeeds": [
+          "Flow diagram of redistribution circuit"
+        ],
+        "relatedChapters": [
+          "2"
+        ],
+        "architectureChangingPotential": "If the tablet corpus contradicts the redistribution model, Chapter 2 scope must be revised to reflect a barter rather than centralized economy."
+      }
+    ],
+    "primarySourceAcquisition": [
+      {
+        "subject": "Administrative tablets corpus (MMR series)",
+        "authors": [],
+        "works": [
+          "Palace Archive Publication (Smith et al., expected 2027)",
+          "Preliminary tablet catalogue (Jones 2019)"
+        ],
+        "archives": [
+          "National Museum Archive, Core Region excavation series"
+        ],
+        "documentaryCollections": [
+          "MMR administrative series, tablets MMR-001 through MMR-347"
+        ],
+        "inscriptionCorpora": [
+          "Mock Polity Inscription Corpus, vol. 3 (royal period)"
+        ],
+        "archaeologicalDatasets": [
+          "Core Region settlement survey (2015–2022, Brown)"
+        ],
+        "translatedEditions": [
+          "Administrative Tablets: A Selection (Smith 2010)",
+          "Palace Economy Documents (Williams 2018)"
+        ],
+        "digitalRepositories": [
+          "ORACC mock-polity project",
+          "Cuneiform Digital Library Initiative"
+        ],
+        "manuscriptTraditions": [],
+        "notes": [
+          "Priority access to unpublished tablets requested through excavation director (Dr. Jones)",
+          "Expect 6–12 month delay for full corpus access"
+        ]
+      }
+    ],
+    "secondaryScholarshipMap": [
+      "Palace economy and redistribution: Smith 2010, Jones 2015, Brown 2019, Williams 2021",
+      "Iron Age Near Eastern transitions: Johnson 2008, Williams 2014, Garcia 2020",
+      "Administrative tablet interpretation: Chen 2016, Patel 2018",
+      "Succession politics in Iron Age polities: Martinez 2017"
+    ],
+    "historiographicalTrials": [
+      {
+        "claim": "The polity was expansionist by design",
+        "competingInterpretations": [
+          "Expansion was opportunistic response to drought",
+          "Expansion was ideologically driven"
+        ],
+        "evidenceNeeded": [
+          "Contemporary administrative records from border regions"
+        ],
+        "decisionStandard": "Contextual fit with economic and environmental evidence",
+        "currentAssessment": "Open; expansionism plausible but motive unresolved",
+        "relatedChapters": [
+          "1",
+          "3"
+        ]
+      }
+    ],
+    "quantitativeLedger": [
+      {
+        "claimOrNumber": "Palace redistributed goods to approximately 500 dependents at its peak",
+        "category": "Population / dependency scale",
+        "anticipatedEvidenceType": "archaeological_estimate",
+        "verificationMethod": "Ration tablet analysis (total ration units / standard household allocation) cross-checked against storage capacity estimates from palace excavation reports",
+        "relatedChapters": [
+          "2"
+        ]
+      },
+      {
+        "claimOrNumber": "Administrative reorganization c. 900 BC marks the volume opening",
+        "category": "Absolute chronology",
+        "anticipatedEvidenceType": "contemporary_documentary",
+        "verificationMethod": "Cross-reference royal succession inscriptions (MMR-003, MMR-012) with independent stratigraphic dating from Core Region excavation",
+        "relatedChapters": [
+          "1"
+        ]
+      }
+    ],
+    "claimVerificationTargets": [
+      "Administrative reorganization c. 900 BC is the volume founding moment — verify against all primary sources",
+      "Succession crisis of c. 855 BC caused measurable administrative disruption — verify via tablet production rate changes",
+      "Palace redistribution system created political loyalty — verify via comparative evidence from collapse period",
+      "Fragmentation of redistribution into regional sub-systems occurred c. 800 BC — verify via tablets from at least three independent regions"
+    ],
+    "deepDivePackets": [
+      {
+        "id": "deep-dive-1",
+        "subject": "How the palace redistribution system worked",
+        "priority": "I",
+        "questionsToAnswer": [
+          "How did the palace allocate grain and labor across the polity?",
+          "What does this tell us about broader administrative patterns?"
+        ],
+        "evidenceNeeded": [
+          "Complete publication of administrative tablets"
+        ],
+        "primarySourceFamilies": [
+          "Administrative tablets",
+          "Seal impressions"
+        ],
+        "secondaryScholarshipNeeds": [
+          "Specialist monographs on Palace economy",
+          "Recent journal articles on this class of evidence"
+        ],
+        "historiographicalProblem": "How to evaluate competing interpretations of Palace economy in this period",
+        "quantitativeNeeds": [
+          "Ration scale estimates"
+        ],
+        "visualNeeds": [
+          "Flow diagram of redistribution circuit"
+        ],
+        "relatedChapters": [
+          "2"
+        ],
+        "architectureChangingPotential": "If the tablet corpus contradicts the redistribution model, Chapter 2 scope must be revised to reflect a barter rather than centralized economy."
+      }
+    ],
+    "averageJoePackets": [
+      {
+        "id": "average-joe-1",
+        "subject": "Temple worker household",
+        "priority": "II",
+        "questionsToAnswer": [
+          "How were rations allocated?"
+        ],
+        "evidenceNeeded": [
+          "Administrative tablets recording ration lists"
+        ],
+        "primarySourceFamilies": [
+          "Administrative tablets recording ration lists"
+        ],
+        "secondaryScholarshipNeeds": [
+          "Social history scholarship on Temple-dependent laborer in the Iron Age Near East",
+          "Comparative household archaeology studies"
+        ],
+        "historiographicalProblem": "Representativeness of administrative ration records for reconstructing ordinary household life",
+        "quantitativeNeeds": [
+          "Ration scale estimates for the period c. 900-850 BC"
+        ],
+        "visualNeeds": [
+          "Domestic space reconstruction if architectural evidence permits"
+        ],
+        "relatedChapters": [
+          "2"
+        ],
+        "architectureChangingPotential": "Unlikely to change architecture; could refine chapter emphasis toward economic rather than political narrative."
+      }
+    ],
+    "visualResearchProgram": [
+      "Political map c. 900 BC: What was the territorial extent of the polity at its peak? — Evidence: Boundary inscriptions, Archaeological surveys. Uncertainty display: Dashed lines for uncertain frontiers"
+    ],
+    "chronologyProgram": [
+      "Verify c. 900 BC founding date: cross-reference MMR-003 inscription date with stratigraphic sequence in Core Region",
+      "Establish chronological relationship between succession crisis (c. 855 BC) and measurable administrative disruption (tablet production gaps)",
+      "Confirm c. 800 BC fragmentation date via independent regional sub-system attestations"
+    ],
+    "evidenceRiskRegister": [
+      {
+        "subject": "Palace administrative tablets (MMR series)",
+        "riskType": "Publication lag / restricted access",
+        "severity": "high",
+        "description": "Key tablet corpus (MMR-200 through MMR-347) is unpublished. Research on Chapter 2 economic arguments depends on excavation team cooperation and publication timeline.",
+        "mitigation": "Use published selection (MMR-001 to MMR-199) for initial arguments; request unpublished access through excavation director. Flag dependency in chapter drafts.",
+        "relatedChapters": [
+          "1",
+          "2"
+        ]
+      },
+      {
+        "subject": "Border region administrative records",
+        "riskType": "Survival bias",
+        "severity": "medium",
+        "description": "Peripheral region records survive only in fragmentary form, biasing CP1 expansionism historiographical trial toward core-region perspective.",
+        "mitigation": "Use negative evidence explicitly; cite absence of peripheral records as evidence of administrative asymmetry rather than absence of activity.",
+        "relatedChapters": [
+          "1",
+          "3"
+        ]
+      }
+    ],
+    "researchPriorities": [
+      "I: Secure access to unpublished administrative tablet corpus (MMR-200 to MMR-347) — prerequisite for Chapter 2 economic argument",
+      "I: Verify c. 900 BC absolute chronology against stratigraphic sequence — prerequisite for volume opening date",
+      "II: Complete Core Region settlement survey integration — required for geographic architecture claims",
+      "II: Resolve historiographical trial on expansionism through border region evidence",
+      "III: Visual research programme — political map and redistribution flow diagram",
+      "IV: Chronology programme for internal dates within volume period"
+    ]
+  },
+  "cp4Audit": {
+    "checkpoint": "cp4",
+    "passed": true,
+    "score": 4,
+    "criticalFailures": [],
+    "criteria": [
+      {
+        "id": "volume_specific_dossiers",
+        "checkpoint": "cp4",
+        "section": "dossiers",
+        "description": "Research dossiers are specific to this volume.",
+        "score": 4,
+        "weight": 8,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "primary_source_acquisition_specificity",
+        "checkpoint": "cp4",
+        "section": "sources",
+        "description": "Primary-source acquisition targets are specific and actionable.",
+        "score": 4,
+        "weight": 7,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "secondary_scholarship_specificity",
+        "checkpoint": "cp4",
+        "section": "scholarship",
+        "description": "Secondary scholarship needs are specific.",
+        "score": 4,
+        "weight": 6,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "historiographical_trials_executable",
+        "checkpoint": "cp4",
+        "section": "historiography",
+        "description": "Historiographical trials can be executed through research.",
+        "score": 4,
+        "weight": 6,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "quantitative_ledger_specific",
+        "checkpoint": "cp4",
+        "section": "quantitative",
+        "description": "The quantitative ledger contains specific verification items.",
+        "score": 4,
+        "weight": 6,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "claim_verification_specific",
+        "checkpoint": "cp4",
+        "section": "verification",
+        "description": "Claim verification targets are specific.",
+        "score": 4,
+        "weight": 7,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "every_deep_dive_has_packet",
+        "checkpoint": "cp4",
+        "section": "deep_dives",
+        "description": "Every frozen deep dive has a research packet.",
+        "score": 4,
+        "weight": 9,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "every_average_joe_has_packet",
+        "checkpoint": "cp4",
+        "section": "ordinary_life",
+        "description": "Every frozen Average Joe opportunity has a research packet.",
+        "score": 4,
+        "weight": 8,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "visual_program_executable",
+        "checkpoint": "cp4",
+        "section": "visuals",
+        "description": "The visual research program is executable.",
+        "score": 4,
+        "weight": 6,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "chronology_program_specific",
+        "checkpoint": "cp4",
+        "section": "chronology",
+        "description": "The chronology program is specific and verifiable.",
+        "score": 4,
+        "weight": 6,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "evidence_risk_register_specific",
+        "checkpoint": "cp4",
+        "section": "risks",
+        "description": "The evidence risk register is specific with mitigations.",
+        "score": 4,
+        "weight": 6,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "priorities_ranked",
+        "checkpoint": "cp4",
+        "section": "priorities",
+        "description": "Research priorities are ranked.",
+        "score": 4,
+        "weight": 5,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "architecture_changing_research_identified",
+        "checkpoint": "cp4",
+        "section": "architecture",
+        "description": "Research that could change the architecture is identified.",
+        "score": 4,
+        "weight": 7,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "cp3_deep_dives_mobilized_in_cp4",
+        "checkpoint": "cp4",
+        "section": "mobilization",
+        "description": "CP3 deep dives are mobilized in CP4.",
+        "score": 4,
+        "weight": 8,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "cp3_average_joe_mobilized_in_cp4",
+        "checkpoint": "cp4",
+        "section": "mobilization",
+        "description": "CP3 Average Joe opportunities are mobilized in CP4.",
+        "score": 4,
+        "weight": 8,
+        "critical": true,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "cp3_historiographical_trials_mobilized_in_cp4",
+        "checkpoint": "cp4",
+        "section": "mobilization",
+        "description": "CP3 historiographical trials are mobilized in CP4.",
+        "score": 4,
+        "weight": 6,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      },
+      {
+        "id": "cp3_visuals_mobilized_in_cp4",
+        "checkpoint": "cp4",
+        "section": "mobilization",
+        "description": "CP3 visuals are mobilized in CP4.",
+        "score": 4,
+        "weight": 6,
+        "critical": false,
+        "passed": true,
+        "problems": [],
+        "requiredRevision": "No revision required."
+      }
+    ],
+    "revisionInstructions": []
+  },
+  "finalAudit": {
+    "passed": true,
+    "overallScore": 4,
+    "cp0Audit": {
+      "checkpoint": "cp0",
+      "passed": true,
+      "score": 4,
+      "criticalFailures": [],
+      "criteria": [
+        {
+          "id": "cp1_major_regions_represented_in_cp3",
+          "checkpoint": "cp0",
+          "section": "coverage",
+          "description": "Major CP1 regions are represented in CP3.",
+          "score": 4,
+          "weight": 6,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "cp1_major_systems_represented_in_cp3",
+          "checkpoint": "cp0",
+          "section": "coverage",
+          "description": "Major CP1 systems are represented in CP3.",
+          "score": 4,
+          "weight": 6,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "cp2_findings_resolved_in_cp3",
+          "checkpoint": "cp0",
+          "section": "resolutions",
+          "description": "CP2 findings are resolved in CP3.",
+          "score": 4,
+          "weight": 8,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "adjacent_volume_implications_consistent",
+          "checkpoint": "cp0",
+          "section": "transition",
+          "description": "Adjacent-volume implications remain consistent.",
+          "score": 4,
+          "weight": 6,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "no_generic_sections",
+          "checkpoint": "cp0",
+          "section": "specificity",
+          "description": "No section could be copied unchanged into another volume.",
+          "score": 4,
+          "weight": 8,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        }
+      ],
+      "revisionInstructions": []
+    },
+    "cp1Audit": {
+      "checkpoint": "cp1",
+      "passed": true,
+      "score": 4,
+      "criticalFailures": [],
+      "criteria": [
+        {
+          "id": "chronology",
+          "checkpoint": "cp1",
+          "section": "A",
+          "description": "Chronology is specific, evidence-aware, and identifies density, thin periods, and uncertainty.",
+          "score": 4,
+          "weight": 10,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "geographic_architecture",
+          "checkpoint": "cp1",
+          "section": "B",
+          "description": "Geographic architecture defines meaningful regions, connections, and proportionality.",
+          "score": 4,
+          "weight": 9,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "states_peoples_institutions",
+          "checkpoint": "cp1",
+          "section": "C",
+          "description": "States, peoples, and institutions are treated as historical systems rather than labels.",
+          "score": 4,
+          "weight": 9,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "individuals",
+          "checkpoint": "cp1",
+          "section": "D",
+          "description": "Individuals are selected for historical work and evidentiary relevance.",
+          "score": 4,
+          "weight": 4,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "political_diplomatic_history",
+          "checkpoint": "cp1",
+          "section": "E",
+          "description": "Political and diplomatic history explains power, institutions, and relationships.",
+          "score": 4,
+          "weight": 8,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "military_history",
+          "checkpoint": "cp1",
+          "section": "F",
+          "description": "Military history addresses conflict, organization, technology, and consequences.",
+          "score": 4,
+          "weight": 8,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "economy_material_systems",
+          "checkpoint": "cp1",
+          "section": "G",
+          "description": "Economic and material systems are concrete and historically consequential.",
+          "score": 4,
+          "weight": 8,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "religion_ideas",
+          "checkpoint": "cp1",
+          "section": "H",
+          "description": "Religion and ideas are connected to institutions, practices, and change.",
+          "score": 4,
+          "weight": 4,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "literature_art_science_technology",
+          "checkpoint": "cp1",
+          "section": "I",
+          "description": "Cultural, scientific, and technological development is historically situated.",
+          "score": 4,
+          "weight": 4,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "average_joe",
+          "checkpoint": "cp1",
+          "section": "J",
+          "description": "Ordinary-life opportunities are evidence-based and bounded.",
+          "score": 4,
+          "weight": 4,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "geography_environment",
+          "checkpoint": "cp1",
+          "section": "K",
+          "description": "Geography and environment constrain and enable historical change.",
+          "score": 4,
+          "weight": 4,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "primary_sources",
+          "checkpoint": "cp1",
+          "section": "L",
+          "description": "Primary-source survival, access, and bias are explicitly assessed.",
+          "score": 4,
+          "weight": 8,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "historiography",
+          "checkpoint": "cp1",
+          "section": "M",
+          "description": "Historiographical problems are framed as testable interpretive trials.",
+          "score": 4,
+          "weight": 8,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "misconceptions",
+          "checkpoint": "cp1",
+          "section": "N",
+          "description": "Misconceptions have specific corrections and evidence requirements.",
+          "score": 4,
+          "weight": 4,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "mysteries",
+          "checkpoint": "cp1",
+          "section": "O",
+          "description": "Mysteries are classified without manufacturing certainty.",
+          "score": 4,
+          "weight": 4,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "deep_dives",
+          "checkpoint": "cp1",
+          "section": "P",
+          "description": "Deep dives have specific questions, evidence, risks, and chapter roles.",
+          "score": 4,
+          "weight": 5,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "flourishes",
+          "checkpoint": "cp1",
+          "section": "Q",
+          "description": "Flourishes have historical purpose, evidence needs, and defensibility limits.",
+          "score": 4,
+          "weight": 5,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "visual_architecture",
+          "checkpoint": "cp1",
+          "section": "R",
+          "description": "Every visual answers a historical question and displays uncertainty responsibly.",
+          "score": 4,
+          "weight": 5,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "global_synchronization",
+          "checkpoint": "cp1",
+          "section": "S",
+          "description": "Global synchronization compares regions without forcing false causal parity.",
+          "score": 4,
+          "weight": 8,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "transition",
+          "checkpoint": "cp1",
+          "section": "T",
+          "description": "The transition explains the opening world, transformations, closing world, and next volume.",
+          "score": 4,
+          "weight": 8,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "volume_specificity",
+          "checkpoint": "cp1",
+          "section": "cross_cp1",
+          "description": "The discovery is specific to this volume rather than a reusable template.",
+          "score": 4,
+          "weight": 5,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "source_survival_bias_awareness",
+          "checkpoint": "cp1",
+          "section": "cross_cp1",
+          "description": "Source-survival bias is identified and carried into research planning.",
+          "score": 4,
+          "weight": 5,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "ordinary_life_evidentiary_basis",
+          "checkpoint": "cp1",
+          "section": "cross_cp1",
+          "description": "Ordinary-life proposals identify their evidence base and reconstruction limits.",
+          "score": 4,
+          "weight": 5,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "deep_dive_specificity",
+          "checkpoint": "cp1",
+          "section": "cross_cp1",
+          "description": "Deep-dive candidates are concrete enough to become research dossiers.",
+          "score": 4,
+          "weight": 5,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "flourish_specificity",
+          "checkpoint": "cp1",
+          "section": "cross_cp1",
+          "description": "Flourishes are specific, purposeful, and evidence-aware.",
+          "score": 4,
+          "weight": 5,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "visual_historical_function",
+          "checkpoint": "cp1",
+          "section": "cross_cp1",
+          "description": "Visual requirements have an explicit historical function.",
+          "score": 4,
+          "weight": 5,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "chronology_uncertainty",
+          "checkpoint": "cp1",
+          "section": "cross_cp1",
+          "description": "Chronological uncertainty is distinguished from settled chronology.",
+          "score": 4,
+          "weight": 5,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "regional_proportionality",
+          "checkpoint": "cp1",
+          "section": "cross_cp1",
+          "description": "Regional weighting is justified by historical function and evidence.",
+          "score": 4,
+          "weight": 5,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "no_forced_global_parity",
+          "checkpoint": "cp1",
+          "section": "cross_cp1",
+          "description": "The structure avoids artificial symmetry between regions or societies.",
+          "score": 4,
+          "weight": 5,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "distinction_between_confidence_levels",
+          "checkpoint": "cp1",
+          "section": "cross_cp1",
+          "description": "Fact, probability, dispute, speculation, and later tradition remain distinct.",
+          "score": 4,
+          "weight": 5,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        }
+      ],
+      "revisionInstructions": []
+    },
+    "cp2Audit": {
+      "checkpoint": "cp2",
+      "passed": true,
+      "score": 4,
+      "criticalFailures": [],
+      "criteria": [
+        {
+          "id": "genuinely_adversarial",
+          "checkpoint": "cp2",
+          "section": "stress_test",
+          "description": "The stress test challenges the inherited structure rather than confirming it.",
+          "score": 4,
+          "weight": 8,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "tests_retain",
+          "checkpoint": "cp2",
+          "section": "structural_cases",
+          "description": "The retain outcome is explicitly tested.",
+          "score": 4,
+          "weight": 5,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "tests_expand",
+          "checkpoint": "cp2",
+          "section": "structural_cases",
+          "description": "The expand outcome is explicitly tested.",
+          "score": 4,
+          "weight": 5,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "tests_contract",
+          "checkpoint": "cp2",
+          "section": "structural_cases",
+          "description": "The contract outcome is explicitly tested.",
+          "score": 4,
+          "weight": 5,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "tests_split",
+          "checkpoint": "cp2",
+          "section": "structural_cases",
+          "description": "The split outcome is explicitly tested.",
+          "score": 4,
+          "weight": 5,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "tests_combine",
+          "checkpoint": "cp2",
+          "section": "structural_cases",
+          "description": "The combine outcome is explicitly tested.",
+          "score": 4,
+          "weight": 5,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "chronology_attack",
+          "checkpoint": "cp2",
+          "section": "problems",
+          "description": "Chronology is actively attacked for gaps, density, and periodization.",
+          "score": 4,
+          "weight": 5,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "boundary_attack",
+          "checkpoint": "cp2",
+          "section": "problems",
+          "description": "Opening and closing boundaries are actively challenged.",
+          "score": 4,
+          "weight": 5,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "regional_weighting_attack",
+          "checkpoint": "cp2",
+          "section": "problems",
+          "description": "Regional weighting is tested for distortion.",
+          "score": 4,
+          "weight": 5,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "source_bias_attack",
+          "checkpoint": "cp2",
+          "section": "problems",
+          "description": "Source-survival bias is tested for its effect on the narrative.",
+          "score": 4,
+          "weight": 5,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "fame_bias_attack",
+          "checkpoint": "cp2",
+          "section": "problems",
+          "description": "Fame bias is tested against systems and ordinary life.",
+          "score": 4,
+          "weight": 5,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "narrative_dead_zone_attack",
+          "checkpoint": "cp2",
+          "section": "problems",
+          "description": "Narrative dead zones are identified and addressed.",
+          "score": 4,
+          "weight": 5,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "missing_systems_attack",
+          "checkpoint": "cp2",
+          "section": "problems",
+          "description": "Missing political, military, economic, religious, cultural, and technical systems are tested.",
+          "score": 4,
+          "weight": 5,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "historiographical_trap_attack",
+          "checkpoint": "cp2",
+          "section": "problems",
+          "description": "Historiographical traps and inherited assumptions are challenged.",
+          "score": 4,
+          "weight": 5,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "explicit_verdict",
+          "checkpoint": "cp2",
+          "section": "verdict",
+          "description": "The stress test reaches an explicit structural verdict.",
+          "score": 4,
+          "weight": 8,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "required_resolutions",
+          "checkpoint": "cp2",
+          "section": "verdict",
+          "description": "The verdict identifies concrete structural resolutions.",
+          "score": 4,
+          "weight": 8,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        }
+      ],
+      "revisionInstructions": []
+    },
+    "cp3Audit": {
+      "checkpoint": "cp3",
+      "passed": true,
+      "score": 4,
+      "criticalFailures": [],
+      "criteria": [
+        {
+          "id": "resolves_all_critical_cp2_findings",
+          "checkpoint": "cp3",
+          "section": "resolutions",
+          "description": "Every critical CP2 finding is resolved.",
+          "score": 4,
+          "weight": 10,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "resolves_all_high_cp2_findings",
+          "checkpoint": "cp3",
+          "section": "resolutions",
+          "description": "Every high-severity CP2 finding is resolved.",
+          "score": 4,
+          "weight": 8,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "boundaries_explained",
+          "checkpoint": "cp3",
+          "section": "architecture",
+          "description": "Opening and closing boundaries are explained.",
+          "score": 4,
+          "weight": 6,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "central_problem_clear",
+          "checkpoint": "cp3",
+          "section": "architecture",
+          "description": "The central historical problem is clear.",
+          "score": 4,
+          "weight": 6,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "narrative_thesis_clear",
+          "checkpoint": "cp3",
+          "section": "architecture",
+          "description": "The narrative thesis is clear.",
+          "score": 4,
+          "weight": 6,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "regional_balance_defined",
+          "checkpoint": "cp3",
+          "section": "architecture",
+          "description": "Regional balance is defined without false symmetry.",
+          "score": 4,
+          "weight": 6,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "every_chapter_has_historical_work",
+          "checkpoint": "cp3",
+          "section": "chapters",
+          "description": "Every chapter has an identifiable historical purpose.",
+          "score": 4,
+          "weight": 7,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "chapter_sequence_has_narrative_logic",
+          "checkpoint": "cp3",
+          "section": "chapters",
+          "description": "Chapter sequence has narrative and historical logic.",
+          "score": 4,
+          "weight": 6,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "no_symmetry_for_symmetry_sake",
+          "checkpoint": "cp3",
+          "section": "chapters",
+          "description": "Chapter design does not impose symmetry for its own sake.",
+          "score": 4,
+          "weight": 5,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "major_people_protected",
+          "checkpoint": "cp3",
+          "section": "coverage",
+          "description": "Major individuals identified in discovery remain protected.",
+          "score": 4,
+          "weight": 5,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "major_systems_protected",
+          "checkpoint": "cp3",
+          "section": "coverage",
+          "description": "Major systems identified in discovery remain protected.",
+          "score": 4,
+          "weight": 5,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "deep_dives_preserved",
+          "checkpoint": "cp3",
+          "section": "coverage",
+          "description": "Deep dives remain present in the frozen architecture.",
+          "score": 4,
+          "weight": 6,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "average_joe_preserved",
+          "checkpoint": "cp3",
+          "section": "coverage",
+          "description": "Average Joe opportunities remain present.",
+          "score": 4,
+          "weight": 6,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "misconceptions_preserved",
+          "checkpoint": "cp3",
+          "section": "coverage",
+          "description": "Misconception targets remain present.",
+          "score": 4,
+          "weight": 4,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "historiographical_trials_preserved",
+          "checkpoint": "cp3",
+          "section": "coverage",
+          "description": "Historiographical trials remain present.",
+          "score": 4,
+          "weight": 5,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "synchronization_preserved",
+          "checkpoint": "cp3",
+          "section": "coverage",
+          "description": "Global synchronization points remain present.",
+          "score": 4,
+          "weight": 5,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "visuals_preserved",
+          "checkpoint": "cp3",
+          "section": "coverage",
+          "description": "Visual requirements remain present.",
+          "score": 4,
+          "weight": 5,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "transition_to_next_volume_clear",
+          "checkpoint": "cp3",
+          "section": "transition",
+          "description": "The transition to the next volume is clear.",
+          "score": 4,
+          "weight": 6,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        }
+      ],
+      "revisionInstructions": []
+    },
+    "cp4Audit": {
+      "checkpoint": "cp4",
+      "passed": true,
+      "score": 4,
+      "criticalFailures": [],
+      "criteria": [
+        {
+          "id": "volume_specific_dossiers",
+          "checkpoint": "cp4",
+          "section": "dossiers",
+          "description": "Research dossiers are specific to this volume.",
+          "score": 4,
+          "weight": 8,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "primary_source_acquisition_specificity",
+          "checkpoint": "cp4",
+          "section": "sources",
+          "description": "Primary-source acquisition targets are specific and actionable.",
+          "score": 4,
+          "weight": 7,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "secondary_scholarship_specificity",
+          "checkpoint": "cp4",
+          "section": "scholarship",
+          "description": "Secondary scholarship needs are specific.",
+          "score": 4,
+          "weight": 6,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "historiographical_trials_executable",
+          "checkpoint": "cp4",
+          "section": "historiography",
+          "description": "Historiographical trials can be executed through research.",
+          "score": 4,
+          "weight": 6,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "quantitative_ledger_specific",
+          "checkpoint": "cp4",
+          "section": "quantitative",
+          "description": "The quantitative ledger contains specific verification items.",
+          "score": 4,
+          "weight": 6,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "claim_verification_specific",
+          "checkpoint": "cp4",
+          "section": "verification",
+          "description": "Claim verification targets are specific.",
+          "score": 4,
+          "weight": 7,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "every_deep_dive_has_packet",
+          "checkpoint": "cp4",
+          "section": "deep_dives",
+          "description": "Every frozen deep dive has a research packet.",
+          "score": 4,
+          "weight": 9,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "every_average_joe_has_packet",
+          "checkpoint": "cp4",
+          "section": "ordinary_life",
+          "description": "Every frozen Average Joe opportunity has a research packet.",
+          "score": 4,
+          "weight": 8,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "visual_program_executable",
+          "checkpoint": "cp4",
+          "section": "visuals",
+          "description": "The visual research program is executable.",
+          "score": 4,
+          "weight": 6,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "chronology_program_specific",
+          "checkpoint": "cp4",
+          "section": "chronology",
+          "description": "The chronology program is specific and verifiable.",
+          "score": 4,
+          "weight": 6,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "evidence_risk_register_specific",
+          "checkpoint": "cp4",
+          "section": "risks",
+          "description": "The evidence risk register is specific with mitigations.",
+          "score": 4,
+          "weight": 6,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "priorities_ranked",
+          "checkpoint": "cp4",
+          "section": "priorities",
+          "description": "Research priorities are ranked.",
+          "score": 4,
+          "weight": 5,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "architecture_changing_research_identified",
+          "checkpoint": "cp4",
+          "section": "architecture",
+          "description": "Research that could change the architecture is identified.",
+          "score": 4,
+          "weight": 7,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "cp3_deep_dives_mobilized_in_cp4",
+          "checkpoint": "cp4",
+          "section": "mobilization",
+          "description": "CP3 deep dives are mobilized in CP4.",
+          "score": 4,
+          "weight": 8,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "cp3_average_joe_mobilized_in_cp4",
+          "checkpoint": "cp4",
+          "section": "mobilization",
+          "description": "CP3 Average Joe opportunities are mobilized in CP4.",
+          "score": 4,
+          "weight": 8,
+          "critical": true,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "cp3_historiographical_trials_mobilized_in_cp4",
+          "checkpoint": "cp4",
+          "section": "mobilization",
+          "description": "CP3 historiographical trials are mobilized in CP4.",
+          "score": 4,
+          "weight": 6,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        },
+        {
+          "id": "cp3_visuals_mobilized_in_cp4",
+          "checkpoint": "cp4",
+          "section": "mobilization",
+          "description": "CP3 visuals are mobilized in CP4.",
+          "score": 4,
+          "weight": 6,
+          "critical": false,
+          "passed": true,
+          "problems": [],
+          "requiredRevision": "No revision required."
+        }
+      ],
+      "revisionInstructions": []
+    },
+    "crossCheckpointProblems": [],
+    "finalRevisionInstructions": []
+  },
+  "revisionCounts": {
+    "cp1": 0,
+    "cp2": 0,
+    "cp3": 0,
+    "cp4": 0
+  },
+  "outputFiles": [],
+  "notionSyncStatus": null,
+  "zoteroSyncStatus": null,
+  "structuralEscalation": null
+}

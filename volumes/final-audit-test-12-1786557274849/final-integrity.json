@@ -1,0 +1,14 @@
+{
+  "passed": false,
+  "failures": [
+    {
+      "code": "contradictory_adjacent_volume_consequences",
+      "message": "The accepted structural change creates impossible overlap or gaps with adjacent volumes. This cannot be resolved by automated revision — human review required.",
+      "severity": "critical",
+      "owningCheckpoint": "cp3"
+    }
+  ],
+  "warnings": [],
+  "semanticAuditRequired": false,
+  "requiresHumanReview": true
+}
