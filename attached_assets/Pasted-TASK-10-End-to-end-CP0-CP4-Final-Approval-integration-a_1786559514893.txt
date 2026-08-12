@@ -1,0 +1,301 @@
+TASK 10: End-to-end CP0 → CP4 → Final Approval integration and resilience test.
+
+The repository now contains the complete intellectual Director:
+CP0
+→ CP1 generation/audit/revision
+→ CP2 adversarial testing/audit/revision
+→ CP3 adjudication/audit/revision
+→ CP4 research mobilization/audit/revision
+→ final cross-checkpoint audit/revision routing
+→ approved or human_review_required
+
+Do NOT add new historical features.
+
+Do NOT implement:
+- DOCX
+- Notion
+- Zotero
+- web research
+- batch processing
+- dashboard
+
+This task is verification and hardening.
+
+GOAL
+
+Prove that the entire Director behaves correctly as one integrated state machine before we allow real API calls or document generation.
+
+1. FULL MOCK VOLUME FIXTURE
+
+Create a realistic synthetic Memoria Mundi volume fixture.
+
+Do NOT use tiny placeholder strings such as:
+"chronology here"
+"military here"
+
+The fixture should be structurally realistic enough to exercise:
+- all CP1 A-T sections
+- multiple regions
+- multiple people
+- several deep dives
+- several Average Joe opportunities
+- several flourishes
+- several visuals
+- multiple historiographical trials
+- multiple synchronization points
+- CP2 high and critical findings
+- CP3 resolutions
+- multiple parts and chapters
+- CP4 dossiers and packets
+
+It does not need to be historically researched.
+It is a software integration fixture.
+
+Store under:
+tests/fixtures/integration/
+
+2. HAPPY-PATH END-TO-END TEST
+
+Run:
+
+raw CP0
+→ CP0 Reader mock
+→ CP1 mock
+→ CP1 completeness
+→ CP1 semantic PASS
+→ CP2 mock
+→ CP2 PASS
+→ CP3 mock
+→ CP3 PASS
+→ CP4 mock
+→ CP4 PASS
+→ cross-checkpoint integrity PASS
+→ final semantic PASS
+→ VolumeState approved
+
+Verify all expected canonical artifacts exist.
+
+3. REVISION-PATH END-TO-END TEST
+
+Simulate:
+
+CP1 first attempt fails because Flourishes are generic
+→ CP1 revision
+→ CP1 passes
+→ CP2 first attempt insufficiently adversarial
+→ CP2 revision
+→ CP2 passes
+→ CP3 misses one high CP2 resolution
+→ CP3 revision
+→ CP3 passes
+→ CP4 misses one deep-dive packet
+→ CP4 revision
+→ CP4 passes
+→ final audit passes
+
+Verify:
+- all revisions preserved
+- correct revision counts
+- final canonical checkpoints are the accepted versions
+- state ends approved
+
+4. FINAL ROUTING TEST
+
+Simulate a volume where checkpoint audits all passed individually but Final Audit discovers:
+
+CP3 dropped an important CP1 region.
+
+Verify:
+- final router sends failure to CP3
+- CP3 is revised
+- CP4 reruns because CP3 changed materially
+- final audit reruns
+- approved only after consistency is restored
+
+5. DEEP CP1 ROUTING TEST
+
+Final Audit discovers a fundamental CP1 chronology problem.
+
+Verify:
+CP1 revision
+→ CP1 reapproval
+→ CP2 rerun
+→ CP3 rerun
+→ CP4 rerun
+→ final audit rerun
+
+No stale downstream checkpoint may remain canonical.
+
+6. HUMAN REVIEW TEST
+
+Simulate repeated final failures until final revision budget is exhausted.
+
+Verify:
+- status human_review_required
+- no final-approved.json
+- failure reason preserved
+- all audit/routing history preserved
+- last known checkpoint state preserved
+
+7. STRUCTURAL SPLIT TEST
+
+Simulate:
+
+CP2 proposes split
+→ CP3 accepts split
+→ downstream consequences recorded
+→ CP4 mobilizes accepted architecture
+→ final audit verifies split consequences
+
+If adjacent-volume boundaries remain logically possible:
+allow approval with structural escalation recorded.
+
+If boundaries conflict:
+human_review_required.
+
+8. CRASH/RESUME TEST
+
+Simulate interruption after:
+
+CP1 approved
+CP2 approved
+CP3 approved
+
+Verify the Director can reload state and resume from the correct next checkpoint without rerunning already-approved checkpoints unnecessarily.
+
+Add a resume service if needed:
+
+src/director/resume-volume.ts
+
+The resume logic should identify the latest trustworthy canonical checkpoint from VolumeState plus artifact validation.
+
+Do not trust status alone if required artifact is missing/corrupt.
+
+9. CORRUPT ARTIFACT TEST
+
+Simulate:
+state says cp3_approved
+but cp3-approved.json is missing or invalid.
+
+Verify:
+- Director does not continue blindly
+- identifies integrity problem
+- either reconstructs from safe prior checkpoint or escalates
+- never marks approved using corrupt state
+
+10. IDEMPOTENCY TEST
+
+Running the approved volume again without force must:
+- not spend agent calls
+- not overwrite artifacts
+- report already approved
+
+Running with explicit force must:
+- preserve previous approved run in an archive/history location
+- begin a new run safely
+
+11. RUN MANIFEST
+
+Create a per-run manifest:
+
+volumes/<volumeId>/run-manifest.json
+
+Include:
+- runId
+- schemaVersion
+- qualityProfile
+- startedAt
+- completedAt
+- status
+- checkpointsExecuted
+- revisionCounts
+- artifactPaths
+- structuralEscalations
+- finalScore
+- agentCallCount
+- realApiCalls boolean
+
+For tests:
+realApiCalls = false
+
+12. EVENT LOG
+
+Create a simple append-only event log:
+
+volumes/<volumeId>/events.jsonl
+
+Examples:
+
+VOLUME_CREATED
+CP0_STARTED
+CP0_COMPLETED
+CP1_STARTED
+CP1_AUDIT_FAILED
+CP1_REVISION_STARTED
+CP1_APPROVED
+CP2_STARTED
+...
+FINAL_APPROVED
+HUMAN_REVIEW_REQUIRED
+
+Each event:
+- timestamp
+- runId
+- volumeId
+- eventType
+- checkpoint
+- message
+- metadata
+
+This will later power the dashboard.
+
+13. COST/USAGE PLACEHOLDER
+
+Create a usage structure now even though tests use mocks.
+
+Track:
+- agentCalls
+- inputTokens
+- outputTokens
+- estimatedCostUsd
+
+For mock runs:
+tokens and cost can be zero.
+
+Do not invent real pricing logic yet.
+
+14. TESTS
+
+Add integration tests covering all cases above.
+
+All tests must use mocks.
+
+No network.
+
+No OpenAI API.
+
+No Notion.
+
+No Zotero.
+
+15. VALIDATION
+
+Run:
+
+npm run typecheck
+npm test
+npm run build
+
+Then run the complete happy-path integration fixture through the Director once in mock mode.
+
+Report:
+- total tests
+- integration tests
+- final mock status
+- artifacts generated
+- event count
+- run manifest summary
+- confirmation zero real API calls
+
+Do not start DOCX work.
+Do not make a real OpenAI call.
