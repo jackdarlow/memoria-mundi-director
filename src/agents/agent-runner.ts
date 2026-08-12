@@ -2,6 +2,7 @@ import type { CP0Assessment } from "../schemas/cp0.js";
 import type { CP1Discovery } from "../schemas/cp1.js";
 import type { CP2StressTest } from "../schemas/cp2.js";
 import type { CP3StructuralFreeze } from "../schemas/cp3.js";
+import type { CP4ResearchMobilization } from "../schemas/cp4.js";
 import type { CheckpointAudit, AuditCriterion } from "../schemas/audit.js";
 import type { QualityCriterion, QualityProfileName } from "../config/quality-rubric.js";
 import type { StructuralEscalation } from "../schemas/volume-state.js";
@@ -112,4 +113,41 @@ export interface AgentRunner {
     adjacentVolumeContext?: string;
     revisionNumber: number;
   }): Promise<CP3StructuralFreeze>;
+
+  // ── CP4 ──────────────────────────────────────────────────────────────────────
+  runCp4Mobilizer(options: {
+    rawCp0Text: string;
+    cp0Assessment: CP0Assessment;
+    approvedCp1: CP1Discovery;
+    approvedCp2: CP2StressTest;
+    approvedCp3: CP3StructuralFreeze;
+    adjacentVolumeContext?: string;
+    revisionNumber: number;
+  }): Promise<CP4ResearchMobilization>;
+
+  runCp4Auditor(options: {
+    rawCp0Text: string;
+    cp0Assessment: CP0Assessment;
+    approvedCp1: CP1Discovery;
+    approvedCp2: CP2StressTest;
+    approvedCp3: CP3StructuralFreeze;
+    cp4: CP4ResearchMobilization;
+    rubricCriteria: QualityCriterion[];
+    profile: QualityProfileName;
+    adjacentVolumeContext?: string;
+    revisionNumber: number;
+  }): Promise<CheckpointAudit>;
+
+  runCp4Reviser(options: {
+    rawCp0Text: string;
+    cp0Assessment: CP0Assessment;
+    approvedCp1: CP1Discovery;
+    approvedCp2: CP2StressTest;
+    approvedCp3: CP3StructuralFreeze;
+    currentCp4: CP4ResearchMobilization;
+    failedCriteria: AuditCriterion[];
+    revisionInstructions: string[];
+    adjacentVolumeContext?: string;
+    revisionNumber: number;
+  }): Promise<CP4ResearchMobilization>;
 }

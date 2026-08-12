@@ -5,6 +5,7 @@ import type { CP0Assessment } from "../schemas/cp0.js";
 import type { CP1Discovery } from "../schemas/cp1.js";
 import type { CP2StressTest } from "../schemas/cp2.js";
 import type { CP3StructuralFreeze } from "../schemas/cp3.js";
+import type { CP4ResearchMobilization } from "../schemas/cp4.js";
 import type { CheckpointAudit } from "../schemas/audit.js";
 import type { CompletenessResult } from "./completeness-checker.js";
 
@@ -190,6 +191,36 @@ export function saveCp3RevisionSnapshot(volumeId: string, n: number, cp3: CP3Str
 /** n=0 → cp3-audit.json, n>0 → cp3-audit-NN.json. Never overwrites n>0. */
 export function saveCp3AuditSnapshot(volumeId: string, n: number, audit: CheckpointAudit): void {
   const name = n === 0 ? "cp3-audit.json" : `cp3-audit-${String(n).padStart(2, "0")}.json`;
+  const fp = path.join(volumeDir(volumeId), name);
+  if (fs.existsSync(fp) && n !== 0) return;
+  atomicWrite(fp, audit);
+}
+
+// ─── CP4 snapshot helpers ──────────────────────────────────────────────────────
+
+export function saveCp4Snapshot(volumeId: string, cp4: CP4ResearchMobilization): void {
+  atomicWrite(path.join(volumeDir(volumeId), "cp4.json"), cp4);
+}
+
+export function saveCp4CompletenessSnapshot(volumeId: string, result: CompletenessResult): void {
+  atomicWrite(path.join(volumeDir(volumeId), "cp4-completeness.json"), result);
+}
+
+export function saveCp4Approved(volumeId: string, cp4: CP4ResearchMobilization): void {
+  atomicWrite(path.join(volumeDir(volumeId), "cp4-approved.json"), cp4);
+}
+
+/** Never overwrites a prior revision. */
+export function saveCp4RevisionSnapshot(volumeId: string, n: number, cp4: CP4ResearchMobilization): void {
+  const name = `cp4-revision-${String(n).padStart(2, "0")}.json`;
+  const fp = path.join(volumeDir(volumeId), name);
+  if (fs.existsSync(fp)) return;
+  atomicWrite(fp, cp4);
+}
+
+/** n=0 → cp4-audit.json, n>0 → cp4-audit-NN.json. Never overwrites n>0. */
+export function saveCp4AuditSnapshot(volumeId: string, n: number, audit: CheckpointAudit): void {
+  const name = n === 0 ? "cp4-audit.json" : `cp4-audit-${String(n).padStart(2, "0")}.json`;
   const fp = path.join(volumeDir(volumeId), name);
   if (fs.existsSync(fp) && n !== 0) return;
   atomicWrite(fp, audit);

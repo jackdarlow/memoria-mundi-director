@@ -20,6 +20,7 @@ export const VolumeStatusSchema = z.enum([
   "cp3_in_progress",
   "cp3_approved",
   "cp4_in_progress",
+  "cp4_approved",
   "final_audit",
   "approved",
   "human_review_required",

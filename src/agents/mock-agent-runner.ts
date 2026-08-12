@@ -3,6 +3,7 @@ import type { CP0Assessment } from "../schemas/cp0.js";
 import type { CP1Discovery } from "../schemas/cp1.js";
 import type { CP2StressTest } from "../schemas/cp2.js";
 import type { CP3StructuralFreeze } from "../schemas/cp3.js";
+import type { CP4ResearchMobilization } from "../schemas/cp4.js";
 import type { CheckpointAudit, AuditCriterion } from "../schemas/audit.js";
 import type { StructuralEscalation } from "../schemas/volume-state.js";
 import type { QualityCriterion, QualityProfileName } from "../config/quality-rubric.js";
@@ -574,6 +575,12 @@ export type MockAgentRunnerOptions = {
   cp3AuditSequence?: CheckpointAudit[];
   /** CP3 returned by the reviser. */
   revisedCp3?: CP3StructuralFreeze;
+  /** CP4 research mobilization override. */
+  cp4?: CP4ResearchMobilization;
+  /** CP4 audit sequence (cycles through in order; last repeated when exhausted). */
+  cp4AuditSequence?: CheckpointAudit[];
+  /** CP4 returned by the reviser. */
+  revisedCp4?: CP4ResearchMobilization;
 };
 
 export class MockAgentRunner implements AgentRunner {
@@ -593,6 +600,11 @@ export class MockAgentRunner implements AgentRunner {
   private cp3AuditCallCount = 0;
   private revisedCp3Override?: CP3StructuralFreeze;
 
+  private cp4Override?: CP4ResearchMobilization;
+  private cp4AuditSequence: CheckpointAudit[];
+  private cp4AuditCallCount = 0;
+  private revisedCp4Override?: CP4ResearchMobilization;
+
   constructor(options?: MockAgentRunnerOptions) {
     this.cp0Override = options?.cp0;
     this.cp1Override = options?.cp1;
@@ -604,6 +616,9 @@ export class MockAgentRunner implements AgentRunner {
     this.cp3Override = options?.cp3;
     this.cp3AuditSequence = options?.cp3AuditSequence ?? [buildPassingCp3Audit()];
     this.revisedCp3Override = options?.revisedCp3;
+    this.cp4Override = options?.cp4;
+    this.cp4AuditSequence = options?.cp4AuditSequence ?? [buildPassingCp4Audit()];
+    this.revisedCp4Override = options?.revisedCp4;
   }
 
   // ── CP0 ──────────────────────────────────────────────────────────────────────
@@ -743,6 +758,54 @@ export class MockAgentRunner implements AgentRunner {
   }): Promise<CP3StructuralFreeze> {
     if (this.revisedCp3Override) return this.revisedCp3Override;
     return _options.currentCp3;
+  }
+
+  // ── CP4 ──────────────────────────────────────────────────────────────────────
+
+  async runCp4Mobilizer(_options: {
+    rawCp0Text: string;
+    cp0Assessment: CP0Assessment;
+    approvedCp1: CP1Discovery;
+    approvedCp2: CP2StressTest;
+    approvedCp3: CP3StructuralFreeze;
+    adjacentVolumeContext?: string;
+    revisionNumber: number;
+  }): Promise<CP4ResearchMobilization> {
+    if (this.cp4Override) return this.cp4Override;
+    return buildDefaultCp4(_options.approvedCp3);
+  }
+
+  async runCp4Auditor(_options: {
+    rawCp0Text: string;
+    cp0Assessment: CP0Assessment;
+    approvedCp1: CP1Discovery;
+    approvedCp2: CP2StressTest;
+    approvedCp3: CP3StructuralFreeze;
+    cp4: CP4ResearchMobilization;
+    rubricCriteria: QualityCriterion[];
+    profile: QualityProfileName;
+    adjacentVolumeContext?: string;
+    revisionNumber: number;
+  }): Promise<CheckpointAudit> {
+    const index = Math.min(this.cp4AuditCallCount, this.cp4AuditSequence.length - 1);
+    this.cp4AuditCallCount++;
+    return this.cp4AuditSequence[index];
+  }
+
+  async runCp4Reviser(_options: {
+    rawCp0Text: string;
+    cp0Assessment: CP0Assessment;
+    approvedCp1: CP1Discovery;
+    approvedCp2: CP2StressTest;
+    approvedCp3: CP3StructuralFreeze;
+    currentCp4: CP4ResearchMobilization;
+    failedCriteria: AuditCriterion[];
+    revisionInstructions: string[];
+    adjacentVolumeContext?: string;
+    revisionNumber: number;
+  }): Promise<CP4ResearchMobilization> {
+    if (this.revisedCp4Override) return this.revisedCp4Override;
+    return _options.currentCp4;
   }
 }
 
@@ -992,5 +1055,212 @@ export function buildDefaultCp1(): CP1Discovery {
       whyNextVolumeIsDifferent:
         "The next volume inherits an established state facing external pressure rather than internal consolidation",
     },
+  };
+}
+
+// ─── CP4 fixture builders ──────────────────────────────────────────────────────
+
+const CP4_RUBRIC_CRITERIA = [
+  ...qualityRubric.criteria.cp4,
+  ...qualityRubric.criteria.cross_checkpoint.filter((c) => c.section === "mobilization"),
+];
+
+export function buildDefaultCp4(approvedCp3?: CP3StructuralFreeze): CP4ResearchMobilization {
+  const cp3 = approvedCp3 ?? buildDefaultCp3();
+
+  const deepDivePackets: CP4ResearchMobilization["deepDivePackets"] = cp3.deepDives.map(
+    (dd, i) => ({
+      id: `deep-dive-${i + 1}`,
+      subject: dd.title,
+      priority: "I" as const,
+      questionsToAnswer: [dd.historicalQuestion, "What does this tell us about broader administrative patterns?"],
+      evidenceNeeded: dd.evidenceNeeded,
+      primarySourceFamilies: dd.sourceFamilies,
+      secondaryScholarshipNeeds: [`Specialist monographs on ${dd.subject}`, "Recent journal articles on this class of evidence"],
+      historiographicalProblem: `How to evaluate competing interpretations of ${dd.subject} in this period`,
+      quantitativeNeeds: dd.quantitativeNeeds,
+      visualNeeds: dd.visualNeeds,
+      relatedChapters: dd.relatedChapters,
+      architectureChangingPotential:
+        "If the tablet corpus contradicts the redistribution model, Chapter 2 scope must be revised to reflect a barter rather than centralized economy.",
+    })
+  );
+
+  const averageJoePackets: CP4ResearchMobilization["averageJoePackets"] = cp3.averageJoeOpportunities.map(
+    (aj, i) => ({
+      id: `average-joe-${i + 1}`,
+      subject: aj.title,
+      priority: "II" as const,
+      questionsToAnswer: aj.historicalQuestions,
+      evidenceNeeded: aj.evidenceBase,
+      primarySourceFamilies: aj.evidenceBase,
+      secondaryScholarshipNeeds: [
+        `Social history scholarship on ${aj.socialType} in the Iron Age Near East`,
+        "Comparative household archaeology studies",
+      ],
+      historiographicalProblem:
+        "Representativeness of administrative ration records for reconstructing ordinary household life",
+      quantitativeNeeds: ["Ration scale estimates for the period c. 900-850 BC"],
+      visualNeeds: ["Domestic space reconstruction if architectural evidence permits"],
+      relatedChapters: aj.relatedChapters,
+      architectureChangingPotential:
+        "Unlikely to change architecture; could refine chapter emphasis toward economic rather than political narrative.",
+    })
+  );
+
+  return {
+    dossiers: deepDivePackets,
+    primarySourceAcquisition: [
+      {
+        subject: "Administrative tablets corpus (MMR series)",
+        authors: [],
+        works: ["Palace Archive Publication (Smith et al., expected 2027)", "Preliminary tablet catalogue (Jones 2019)"],
+        archives: ["National Museum Archive, Core Region excavation series"],
+        documentaryCollections: ["MMR administrative series, tablets MMR-001 through MMR-347"],
+        inscriptionCorpora: ["Mock Polity Inscription Corpus, vol. 3 (royal period)"],
+        archaeologicalDatasets: ["Core Region settlement survey (2015–2022, Brown)"],
+        translatedEditions: ["Administrative Tablets: A Selection (Smith 2010)", "Palace Economy Documents (Williams 2018)"],
+        digitalRepositories: ["ORACC mock-polity project", "Cuneiform Digital Library Initiative"],
+        manuscriptTraditions: [],
+        notes: [
+          "Priority access to unpublished tablets requested through excavation director (Dr. Jones)",
+          "Expect 6–12 month delay for full corpus access",
+        ],
+      },
+    ],
+    secondaryScholarshipMap: [
+      "Palace economy and redistribution: Smith 2010, Jones 2015, Brown 2019, Williams 2021",
+      "Iron Age Near Eastern transitions: Johnson 2008, Williams 2014, Garcia 2020",
+      "Administrative tablet interpretation: Chen 2016, Patel 2018",
+      "Succession politics in Iron Age polities: Martinez 2017",
+    ],
+    historiographicalTrials: cp3.historiographicalTrials,
+    quantitativeLedger: [
+      {
+        claimOrNumber: "Palace redistributed goods to approximately 500 dependents at its peak",
+        category: "Population / dependency scale",
+        anticipatedEvidenceType: "archaeological_estimate",
+        verificationMethod:
+          "Ration tablet analysis (total ration units / standard household allocation) cross-checked against storage capacity estimates from palace excavation reports",
+        relatedChapters: ["2"],
+      },
+      {
+        claimOrNumber: "Administrative reorganization c. 900 BC marks the volume opening",
+        category: "Absolute chronology",
+        anticipatedEvidenceType: "contemporary_documentary",
+        verificationMethod:
+          "Cross-reference royal succession inscriptions (MMR-003, MMR-012) with independent stratigraphic dating from Core Region excavation",
+        relatedChapters: ["1"],
+      },
+    ],
+    claimVerificationTargets: [
+      "Administrative reorganization c. 900 BC is the volume founding moment — verify against all primary sources",
+      "Succession crisis of c. 855 BC caused measurable administrative disruption — verify via tablet production rate changes",
+      "Palace redistribution system created political loyalty — verify via comparative evidence from collapse period",
+      "Fragmentation of redistribution into regional sub-systems occurred c. 800 BC — verify via tablets from at least three independent regions",
+    ],
+    deepDivePackets,
+    averageJoePackets,
+    visualResearchProgram: cp3.visualRequirements.map(
+      (v) =>
+        `${v.title}: ${v.historicalQuestion} — Evidence: ${v.evidenceRequired.join(", ")}. Uncertainty display: ${v.uncertaintyDisplay}`
+    ),
+    chronologyProgram: [
+      "Verify c. 900 BC founding date: cross-reference MMR-003 inscription date with stratigraphic sequence in Core Region",
+      "Establish chronological relationship between succession crisis (c. 855 BC) and measurable administrative disruption (tablet production gaps)",
+      "Confirm c. 800 BC fragmentation date via independent regional sub-system attestations",
+    ],
+    evidenceRiskRegister: [
+      {
+        subject: "Palace administrative tablets (MMR series)",
+        riskType: "Publication lag / restricted access",
+        severity: "high",
+        description:
+          "Key tablet corpus (MMR-200 through MMR-347) is unpublished. Research on Chapter 2 economic arguments depends on excavation team cooperation and publication timeline.",
+        mitigation:
+          "Use published selection (MMR-001 to MMR-199) for initial arguments; request unpublished access through excavation director. Flag dependency in chapter drafts.",
+        relatedChapters: ["1", "2"],
+      },
+      {
+        subject: "Border region administrative records",
+        riskType: "Survival bias",
+        severity: "medium",
+        description:
+          "Peripheral region records survive only in fragmentary form, biasing CP1 expansionism historiographical trial toward core-region perspective.",
+        mitigation:
+          "Use negative evidence explicitly; cite absence of peripheral records as evidence of administrative asymmetry rather than absence of activity.",
+        relatedChapters: ["1", "3"],
+      },
+    ],
+    researchPriorities: [
+      "I: Secure access to unpublished administrative tablet corpus (MMR-200 to MMR-347) — prerequisite for Chapter 2 economic argument",
+      "I: Verify c. 900 BC absolute chronology against stratigraphic sequence — prerequisite for volume opening date",
+      "II: Complete Core Region settlement survey integration — required for geographic architecture claims",
+      "II: Resolve historiographical trial on expansionism through border region evidence",
+      "III: Visual research programme — political map and redistribution flow diagram",
+      "IV: Chronology programme for internal dates within volume period",
+    ],
+  };
+}
+
+export function buildPassingCp4Audit(rubricCriteria?: QualityCriterion[]): CheckpointAudit {
+  const criteria = (rubricCriteria ?? CP4_RUBRIC_CRITERIA).map(
+    (rc): AuditCriterion => ({
+      id: rc.id,
+      checkpoint: "cp4",
+      section: rc.section,
+      description: rc.description,
+      score: 4,
+      weight: rc.weight,
+      critical: rc.critical,
+      passed: true,
+      problems: [],
+      requiredRevision: "No revision required.",
+    })
+  );
+  return {
+    checkpoint: "cp4",
+    passed: true,
+    score: 4,
+    criticalFailures: [],
+    criteria,
+    revisionInstructions: [],
+  };
+}
+
+export function buildFailingCp4Audit(
+  failingCriterionIds: string[],
+  rubricCriteria?: QualityCriterion[]
+): CheckpointAudit {
+  const failSet = new Set(failingCriterionIds);
+  const criteria = (rubricCriteria ?? CP4_RUBRIC_CRITERIA).map(
+    (rc): AuditCriterion => {
+      const failing = failSet.has(rc.id);
+      return {
+        id: rc.id,
+        checkpoint: "cp4",
+        section: rc.section,
+        description: rc.description,
+        score: failing ? 1 : 4,
+        weight: rc.weight,
+        critical: rc.critical,
+        passed: !failing,
+        problems: failing ? [`CP4 does not adequately address this criterion.`] : [],
+        requiredRevision: failing
+          ? `Revise ${rc.id} with volume-specific, actionable research content.`
+          : "No revision required.",
+      };
+    }
+  );
+  const criticalFailures = criteria.filter((c) => c.critical && !c.passed).map((c) => c.id);
+  return {
+    checkpoint: "cp4",
+    passed: false,
+    score: 1,
+    criticalFailures,
+    criteria,
+    revisionInstructions: failingCriterionIds.map(
+      (id) => `Revise ${id}: replace generic content with volume-specific names, corpora, and verification methods.`
+    ),
   };
 }
