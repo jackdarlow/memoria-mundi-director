@@ -1,0 +1,289 @@
+TASK 3: Build the Memoria Mundi quality rubric and deterministic audit engine.
+
+The schemas already exist and all current tests pass.
+
+Do not implement AI agents yet.
+Do not implement Notion or Zotero.
+Do not add API keys.
+Do not break existing tests.
+
+GOAL
+
+Create a machine-readable quality rubric and deterministic pre-audit system.
+
+The Director must distinguish between:
+- missing
+- generic placeholder
+- shallow but usable
+- strong skeleton
+- deep development
+- exceptional
+
+A section being present is NOT sufficient for passing.
+
+CREATE
+
+project/quality-rubric.json
+
+src/config/quality-rubric.ts
+src/services/audit-engine.ts
+src/services/completeness-checker.ts
+
+tests/audit-engine.test.ts
+tests/completeness-checker.test.ts
+
+QUALITY SCALE
+
+Use:
+
+0 = missing
+1 = generic or templated
+2 = shallow
+3 = useful skeleton
+4 = strong
+5 = exceptional
+
+For the CURRENT Memoria Mundi batch-development phase, use:
+
+- minimum overall score: 80%
+- no critical criterion below 3
+- every CP1 A-T section required
+- CP2 must test all five structural outcomes
+- CP3 must resolve all high/critical CP2 findings
+- CP4 must mobilize every frozen deep dive
+- CP4 must mobilize every frozen Average Joe opportunity
+- every major disputed chronology must have a verification target
+- every visual must state what historical question it answers
+- every flourish must have a historical purpose and evidence requirement
+
+Create the rubric with weighted criteria.
+
+CP1 CRITERIA
+
+Create criteria for all A-T sections individually.
+
+Use higher weights for:
+A chronology
+B geographic architecture
+C states/peoples/institutions
+E political/diplomatic
+F military
+G economy/material
+L primary sources
+M historiography
+S global synchronization
+T transition
+
+Make all A-T criteria critical.
+
+Add additional CP1 criteria:
+
+- volume_specificity
+- source_survival_bias_awareness
+- ordinary_life_evidentiary_basis
+- deep_dive_specificity
+- flourish_specificity
+- visual_historical_function
+- chronology_uncertainty
+- regional_proportionality
+- no_forced_global_parity
+- distinction_between_fact_probability_dispute_speculation_tradition
+
+CP2 CRITERIA
+
+Include:
+
+- genuinely_adversarial
+- tests_retain
+- tests_expand
+- tests_contract
+- tests_split
+- tests_combine
+- chronology_attack
+- boundary_attack
+- regional_weighting_attack
+- source_bias_attack
+- fame_bias_attack
+- narrative_dead_zone_attack
+- missing_systems_attack
+- historiographical_trap_attack
+- explicit_verdict
+- required_resolutions
+
+CP3 CRITERIA
+
+Include:
+
+- resolves_all_critical_cp2_findings
+- resolves_all_high_cp2_findings
+- boundaries_explained
+- central_problem_clear
+- narrative_thesis_clear
+- regional_balance_defined
+- every_chapter_has_historical_work
+- chapter_sequence_has_narrative_logic
+- no_symmetry_for_symmetry_sake
+- major_people_protected
+- major_systems_protected
+- deep_dives_preserved
+- average_joe_preserved
+- misconceptions_preserved
+- historiographical_trials_preserved
+- synchronization_preserved
+- visuals_preserved
+- transition_to_next_volume_clear
+
+CP4 CRITERIA
+
+Include:
+
+- volume_specific_dossiers
+- primary_source_acquisition_specificity
+- secondary_scholarship_specificity
+- historiographical_trials_executable
+- quantitative_ledger_specific
+- claim_verification_specific
+- every_deep_dive_has_packet
+- every_average_joe_has_packet
+- visual_program_executable
+- chronology_program_specific
+- evidence_risk_register_specific
+- priorities_ranked
+- architecture_changing_research_identified
+
+CROSS-CHECKPOINT CRITERIA
+
+Include:
+
+- cp1_major_regions_represented_in_cp3
+- cp1_major_systems_represented_in_cp3
+- cp2_findings_resolved_in_cp3
+- cp3_deep_dives_mobilized_in_cp4
+- cp3_average_joe_mobilized_in_cp4
+- cp3_historiographical_trials_mobilized_in_cp4
+- cp3_visuals_mobilized_in_cp4
+- adjacent_volume_implications_consistent
+- no_generic_sections_that_could_be_copied_to_another_volume
+
+DETERMINISTIC COMPLETENESS CHECKER
+
+The completeness checker should identify objective failures without an LLM.
+
+Examples:
+
+- missing A-T section
+- zero chronology events
+- zero regions
+- zero people
+- zero deep dives
+- zero flourishes
+- zero visuals
+- zero synchronization points
+- zero historiographical trials
+- CP2 structural case missing
+- CP3 has zero chapters
+- a CP3 chapter has empty purpose
+- CP4 has zero dossiers
+- number of CP4 deep-dive packets is less than frozen CP3 deep dives
+- number of CP4 Average Joe packets is less than frozen CP3 Average Joe opportunities
+
+Do not attempt to determine intellectual quality deterministically when semantic judgment is required.
+
+Instead return:
+- objectiveFailures
+- semanticAuditRequired boolean
+
+AUDIT ENGINE
+
+Build functions that:
+
+1. load and validate the rubric
+2. calculate weighted scores from AuditCriterion objects
+3. identify critical failures
+4. determine PASS/REVISE/HUMAN_REVIEW_REQUIRED
+5. enforce the current 80% skeleton threshold
+
+Define:
+
+PASS:
+- overall >= 80
+- no critical criterion below 3
+- no objective completeness failure
+
+REVISE:
+- potentially fixable automatically
+- revision count below configured maximum
+
+HUMAN_REVIEW_REQUIRED:
+- maximum revision count exceeded
+- contradictory structural decisions
+- unresolved volume split/merge with major adjacent-volume consequences
+- final audit still has critical failures after retry limit
+
+RETRY CONFIGURATION
+
+Create:
+
+src/config/retry-policy.ts
+
+Defaults:
+- CP1 max revisions: 3
+- CP2 max revisions: 2
+- CP3 max revisions: 3
+- CP4 max revisions: 3
+- final audit max revisions: 2
+
+Make these configurable.
+
+QUALITY PROFILES
+
+Create two profiles:
+
+SKELETON:
+- threshold 80
+- critical minimum 3
+
+DEEP_DEVELOPMENT:
+- threshold 92
+- critical minimum 4
+
+The current batch workflow will use SKELETON.
+
+Later dedicated volume conversations can use DEEP_DEVELOPMENT.
+
+This distinction is important.
+
+TESTS
+
+Add tests proving:
+
+1. A technically complete CP1 with no flourishes fails completeness.
+2. A CP1 with one valid flourish passes that objective check.
+3. Overall 85 with a critical criterion scored 2 fails.
+4. Overall 79 fails skeleton profile.
+5. Overall 85 with all critical criteria >=3 passes skeleton profile.
+6. Overall 93 with a critical criterion scored 3 fails deep-development profile.
+7. CP4 fails completeness when frozen CP3 has 3 deep dives but CP4 has only 2 packets.
+8. Retry policy escalates to human review after the maximum revision count.
+9. Missing CP2 splitCase is caught by schema/completeness validation.
+10. A valid audit result returns the correct weighted percentage.
+
+Update src/index.ts to run a small rubric validation and print:
+
+"Memoria Mundi Director quality system initialized"
+
+Then run:
+
+npm run typecheck
+npm test
+npm run build
+npm start
+
+Fix all errors before stopping.
+
+At the end summarize:
+- rubric criteria created
+- objective completeness rules
+- quality profiles
+- retry behavior
+- tests passed

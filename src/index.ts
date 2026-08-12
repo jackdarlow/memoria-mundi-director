@@ -1,4 +1,5 @@
 import { VolumeStateSchema, type VolumeState } from "./schemas/index.js";
+import { loadAndValidateRubric } from "./services/audit-engine.js";
 
 const now = new Date().toISOString();
 const dummyVolumeState: VolumeState = {
@@ -37,4 +38,5 @@ const dummyVolumeState: VolumeState = {
 };
 
 VolumeStateSchema.parse(dummyVolumeState);
-console.log("Memoria Mundi Director schemas initialized");
+loadAndValidateRubric();
+console.log("Memoria Mundi Director quality system initialized");

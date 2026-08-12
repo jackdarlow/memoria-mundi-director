@@ -1,0 +1,120 @@
+{
+  "version": "0.1.0",
+  "scale": {
+    "0": "missing",
+    "1": "generic or templated",
+    "2": "shallow",
+    "3": "useful skeleton",
+    "4": "strong",
+    "5": "exceptional"
+  },
+  "activeProfile": "SKELETON",
+  "profiles": {
+    "SKELETON": {
+      "threshold": 80,
+      "criticalMinimum": 3
+    },
+    "DEEP_DEVELOPMENT": {
+      "threshold": 92,
+      "criticalMinimum": 4
+    }
+  },
+  "criteria": {
+    "cp1": [
+      { "id": "chronology", "section": "A", "description": "Chronology is specific, evidence-aware, and identifies density, thin periods, and uncertainty.", "weight": 10, "critical": true },
+      { "id": "geographic_architecture", "section": "B", "description": "Geographic architecture defines meaningful regions, connections, and proportionality.", "weight": 9, "critical": true },
+      { "id": "states_peoples_institutions", "section": "C", "description": "States, peoples, and institutions are treated as historical systems rather than labels.", "weight": 9, "critical": true },
+      { "id": "individuals", "section": "D", "description": "Individuals are selected for historical work and evidentiary relevance.", "weight": 4, "critical": true },
+      { "id": "political_diplomatic_history", "section": "E", "description": "Political and diplomatic history explains power, institutions, and relationships.", "weight": 8, "critical": true },
+      { "id": "military_history", "section": "F", "description": "Military history addresses conflict, organization, technology, and consequences.", "weight": 8, "critical": true },
+      { "id": "economy_material_systems", "section": "G", "description": "Economic and material systems are concrete and historically consequential.", "weight": 8, "critical": true },
+      { "id": "religion_ideas", "section": "H", "description": "Religion and ideas are connected to institutions, practices, and change.", "weight": 4, "critical": true },
+      { "id": "literature_art_science_technology", "section": "I", "description": "Cultural, scientific, and technological development is historically situated.", "weight": 4, "critical": true },
+      { "id": "average_joe", "section": "J", "description": "Ordinary-life opportunities are evidence-based and bounded.", "weight": 4, "critical": true },
+      { "id": "geography_environment", "section": "K", "description": "Geography and environment constrain and enable historical change.", "weight": 4, "critical": true },
+      { "id": "primary_sources", "section": "L", "description": "Primary-source survival, access, and bias are explicitly assessed.", "weight": 8, "critical": true },
+      { "id": "historiography", "section": "M", "description": "Historiographical problems are framed as testable interpretive trials.", "weight": 8, "critical": true },
+      { "id": "misconceptions", "section": "N", "description": "Misconceptions have specific corrections and evidence requirements.", "weight": 4, "critical": true },
+      { "id": "mysteries", "section": "O", "description": "Mysteries are classified without manufacturing certainty.", "weight": 4, "critical": true },
+      { "id": "deep_dives", "section": "P", "description": "Deep dives have specific questions, evidence, risks, and chapter roles.", "weight": 5, "critical": true },
+      { "id": "flourishes", "section": "Q", "description": "Flourishes have historical purpose, evidence needs, and defensibility limits.", "weight": 5, "critical": true },
+      { "id": "visual_architecture", "section": "R", "description": "Every visual answers a historical question and displays uncertainty responsibly.", "weight": 5, "critical": true },
+      { "id": "global_synchronization", "section": "S", "description": "Global synchronization compares regions without forcing false causal parity.", "weight": 8, "critical": true },
+      { "id": "transition", "section": "T", "description": "The transition explains the opening world, transformations, closing world, and next volume.", "weight": 8, "critical": true },
+      { "id": "volume_specificity", "section": "cross_cp1", "description": "The discovery is specific to this volume rather than a reusable template.", "weight": 5, "critical": false },
+      { "id": "source_survival_bias_awareness", "section": "cross_cp1", "description": "Source-survival bias is identified and carried into research planning.", "weight": 5, "critical": false },
+      { "id": "ordinary_life_evidentiary_basis", "section": "cross_cp1", "description": "Ordinary-life proposals identify their evidence base and reconstruction limits.", "weight": 5, "critical": false },
+      { "id": "deep_dive_specificity", "section": "cross_cp1", "description": "Deep-dive candidates are concrete enough to become research dossiers.", "weight": 5, "critical": false },
+      { "id": "flourish_specificity", "section": "cross_cp1", "description": "Flourishes are specific, purposeful, and evidence-aware.", "weight": 5, "critical": false },
+      { "id": "visual_historical_function", "section": "cross_cp1", "description": "Visual requirements have an explicit historical function.", "weight": 5, "critical": false },
+      { "id": "chronology_uncertainty", "section": "cross_cp1", "description": "Chronological uncertainty is distinguished from settled chronology.", "weight": 5, "critical": false },
+      { "id": "regional_proportionality", "section": "cross_cp1", "description": "Regional weighting is justified by historical function and evidence.", "weight": 5, "critical": false },
+      { "id": "no_forced_global_parity", "section": "cross_cp1", "description": "The structure avoids artificial symmetry between regions or societies.", "weight": 5, "critical": false },
+      { "id": "distinction_between_confidence_levels", "section": "cross_cp1", "description": "Fact, probability, dispute, speculation, and later tradition remain distinct.", "weight": 5, "critical": false }
+    ],
+    "cp2": [
+      { "id": "genuinely_adversarial", "section": "stress_test", "description": "The stress test challenges the inherited structure rather than confirming it.", "weight": 8, "critical": true },
+      { "id": "tests_retain", "section": "structural_cases", "description": "The retain outcome is explicitly tested.", "weight": 5, "critical": true },
+      { "id": "tests_expand", "section": "structural_cases", "description": "The expand outcome is explicitly tested.", "weight": 5, "critical": true },
+      { "id": "tests_contract", "section": "structural_cases", "description": "The contract outcome is explicitly tested.", "weight": 5, "critical": true },
+      { "id": "tests_split", "section": "structural_cases", "description": "The split outcome is explicitly tested.", "weight": 5, "critical": true },
+      { "id": "tests_combine", "section": "structural_cases", "description": "The combine outcome is explicitly tested.", "weight": 5, "critical": true },
+      { "id": "chronology_attack", "section": "problems", "description": "Chronology is actively attacked for gaps, density, and periodization.", "weight": 5, "critical": false },
+      { "id": "boundary_attack", "section": "problems", "description": "Opening and closing boundaries are actively challenged.", "weight": 5, "critical": false },
+      { "id": "regional_weighting_attack", "section": "problems", "description": "Regional weighting is tested for distortion.", "weight": 5, "critical": false },
+      { "id": "source_bias_attack", "section": "problems", "description": "Source-survival bias is tested for its effect on the narrative.", "weight": 5, "critical": false },
+      { "id": "fame_bias_attack", "section": "problems", "description": "Fame bias is tested against systems and ordinary life.", "weight": 5, "critical": false },
+      { "id": "narrative_dead_zone_attack", "section": "problems", "description": "Narrative dead zones are identified and addressed.", "weight": 5, "critical": false },
+      { "id": "missing_systems_attack", "section": "problems", "description": "Missing political, military, economic, religious, cultural, and technical systems are tested.", "weight": 5, "critical": false },
+      { "id": "historiographical_trap_attack", "section": "problems", "description": "Historiographical traps and inherited assumptions are challenged.", "weight": 5, "critical": false },
+      { "id": "explicit_verdict", "section": "verdict", "description": "The stress test reaches an explicit structural verdict.", "weight": 8, "critical": true },
+      { "id": "required_resolutions", "section": "verdict", "description": "The verdict identifies concrete structural resolutions.", "weight": 8, "critical": true }
+    ],
+    "cp3": [
+      { "id": "resolves_all_critical_cp2_findings", "section": "resolutions", "description": "Every critical CP2 finding is resolved.", "weight": 10, "critical": true },
+      { "id": "resolves_all_high_cp2_findings", "section": "resolutions", "description": "Every high-severity CP2 finding is resolved.", "weight": 8, "critical": true },
+      { "id": "boundaries_explained", "section": "architecture", "description": "Opening and closing boundaries are explained.", "weight": 6, "critical": false },
+      { "id": "central_problem_clear", "section": "architecture", "description": "The central historical problem is clear.", "weight": 6, "critical": false },
+      { "id": "narrative_thesis_clear", "section": "architecture", "description": "The narrative thesis is clear.", "weight": 6, "critical": false },
+      { "id": "regional_balance_defined", "section": "architecture", "description": "Regional balance is defined without false symmetry.", "weight": 6, "critical": false },
+      { "id": "every_chapter_has_historical_work", "section": "chapters", "description": "Every chapter has an identifiable historical purpose.", "weight": 7, "critical": true },
+      { "id": "chapter_sequence_has_narrative_logic", "section": "chapters", "description": "Chapter sequence has narrative and historical logic.", "weight": 6, "critical": false },
+      { "id": "no_symmetry_for_symmetry_sake", "section": "chapters", "description": "Chapter design does not impose symmetry for its own sake.", "weight": 5, "critical": false },
+      { "id": "major_people_protected", "section": "coverage", "description": "Major individuals identified in discovery remain protected.", "weight": 5, "critical": false },
+      { "id": "major_systems_protected", "section": "coverage", "description": "Major systems identified in discovery remain protected.", "weight": 5, "critical": false },
+      { "id": "deep_dives_preserved", "section": "coverage", "description": "Deep dives remain present in the frozen architecture.", "weight": 6, "critical": true },
+      { "id": "average_joe_preserved", "section": "coverage", "description": "Average Joe opportunities remain present.", "weight": 6, "critical": true },
+      { "id": "misconceptions_preserved", "section": "coverage", "description": "Misconception targets remain present.", "weight": 4, "critical": false },
+      { "id": "historiographical_trials_preserved", "section": "coverage", "description": "Historiographical trials remain present.", "weight": 5, "critical": false },
+      { "id": "synchronization_preserved", "section": "coverage", "description": "Global synchronization points remain present.", "weight": 5, "critical": false },
+      { "id": "visuals_preserved", "section": "coverage", "description": "Visual requirements remain present.", "weight": 5, "critical": false },
+      { "id": "transition_to_next_volume_clear", "section": "transition", "description": "The transition to the next volume is clear.", "weight": 6, "critical": false }
+    ],
+    "cp4": [
+      { "id": "volume_specific_dossiers", "section": "dossiers", "description": "Research dossiers are specific to this volume.", "weight": 8, "critical": true },
+      { "id": "primary_source_acquisition_specificity", "section": "sources", "description": "Primary-source acquisition targets are specific and actionable.", "weight": 7, "critical": true },
+      { "id": "secondary_scholarship_specificity", "section": "scholarship", "description": "Secondary scholarship needs are specific.", "weight": 6, "critical": false },
+      { "id": "historiographical_trials_executable", "section": "historiography", "description": "Historiographical trials can be executed through research.", "weight": 6, "critical": false },
+      { "id": "quantitative_ledger_specific", "section": "quantitative", "description": "The quantitative ledger contains specific verification items.", "weight": 6, "critical": false },
+      { "id": "claim_verification_specific", "section": "verification", "description": "Claim verification targets are specific.", "weight": 7, "critical": true },
+      { "id": "every_deep_dive_has_packet", "section": "deep_dives", "description": "Every frozen deep dive has a research packet.", "weight": 9, "critical": true },
+      { "id": "every_average_joe_has_packet", "section": "ordinary_life", "description": "Every frozen Average Joe opportunity has a research packet.", "weight": 8, "critical": true },
+      { "id": "visual_program_executable", "section": "visuals", "description": "The visual research program is executable.", "weight": 6, "critical": false },
+      { "id": "chronology_program_specific", "section": "chronology", "description": "The chronology program is specific and verifiable.", "weight": 6, "critical": false },
+      { "id": "evidence_risk_register_specific", "section": "risks", "description": "The evidence risk register is specific with mitigations.", "weight": 6, "critical": false },
+      { "id": "priorities_ranked", "section": "priorities", "description": "Research priorities are ranked.", "weight": 5, "critical": false },
+      { "id": "architecture_changing_research_identified", "section": "architecture", "description": "Research that could change the architecture is identified.", "weight": 7, "critical": true }
+    ],
+    "cross_checkpoint": [
+      { "id": "cp1_major_regions_represented_in_cp3", "section": "coverage", "description": "Major CP1 regions are represented in CP3.", "weight": 6, "critical": false },
+      { "id": "cp1_major_systems_represented_in_cp3", "section": "coverage", "description": "Major CP1 systems are represented in CP3.", "weight": 6, "critical": false },
+      { "id": "cp2_findings_resolved_in_cp3", "section": "resolutions", "description": "CP2 findings are resolved in CP3.", "weight": 8, "critical": true },
+      { "id": "cp3_deep_dives_mobilized_in_cp4", "section": "mobilization", "description": "CP3 deep dives are mobilized in CP4.", "weight": 8, "critical": true },
+      { "id": "cp3_average_joe_mobilized_in_cp4", "section": "mobilization", "description": "CP3 Average Joe opportunities are mobilized in CP4.", "weight": 8, "critical": true },
+      { "id": "cp3_historiographical_trials_mobilized_in_cp4", "section": "mobilization", "description": "CP3 historiographical trials are mobilized in CP4.", "weight": 6, "critical": false },
+      { "id": "cp3_visuals_mobilized_in_cp4", "section": "mobilization", "description": "CP3 visuals are mobilized in CP4.", "weight": 6, "critical": false },
+      { "id": "adjacent_volume_implications_consistent", "section": "transition", "description": "Adjacent-volume implications remain consistent.", "weight": 6, "critical": false },
+      { "id": "no_generic_sections", "section": "specificity", "description": "No section could be copied unchanged into another volume.", "weight": 8, "critical": true }
+    ]
+  }
+}
