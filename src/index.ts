@@ -1,0 +1,1 @@
+console.log("Memoria Mundi Director initialized");
