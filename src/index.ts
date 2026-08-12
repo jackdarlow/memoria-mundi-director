@@ -1,5 +1,6 @@
 import { VolumeStateSchema, type VolumeState } from "./schemas/index.js";
 import { loadAndValidateRubric } from "./services/audit-engine.js";
+import { getModelConfig } from "./config/models.js";
 
 const now = new Date().toISOString();
 const dummyVolumeState: VolumeState = {
@@ -39,4 +40,5 @@ const dummyVolumeState: VolumeState = {
 
 VolumeStateSchema.parse(dummyVolumeState);
 loadAndValidateRubric();
+const _models = getModelConfig(); // validates env without requiring API key
 console.log("Memoria Mundi Director quality system initialized");

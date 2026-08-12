@@ -1,0 +1,395 @@
+TASK 4: Build the first AI stage of Memoria Mundi Director.
+
+The schema and quality systems are complete and passing.
+
+We will now implement:
+
+1. CP0 Reader
+2. CP1 Discovery Historian
+3. Volume-state persistence
+4. CP1 deterministic completeness validation
+5. A local test harness
+
+Do NOT implement:
+- CP1 semantic auditor yet
+- CP2
+- CP3
+- CP4
+- Notion
+- Zotero
+- DOCX generation
+- batch processing
+
+Do not weaken or modify existing schema requirements or quality gates merely to make agent output easier.
+
+TECHNOLOGY
+
+Use the installed/current OpenAI Agents SDK for TypeScript:
+@openai/agents
+
+Use:
+- Agent
+- run or Runner according to the installed SDK's documented/current API
+- Zod structured outputs using the schemas already created
+
+Do not invent SDK methods.
+Inspect the installed package/types if necessary.
+
+CONFIGURATION
+
+Create:
+
+src/config/models.ts
+src/config/environment.ts
+
+Environment variables:
+
+OPENAI_API_KEY
+MM_DIRECTOR_MODEL
+MM_HISTORIAN_MODEL
+
+Do not hardcode API keys.
+
+Use sensible defaults for model names only if the installed/current OpenAI SDK accepts them.
+
+All model selection must be centralized in src/config/models.ts so we can later change model strategy without editing every agent.
+
+Update .env.example.
+
+PROMPTS
+
+Create:
+
+src/prompts/governing-directive.ts
+src/prompts/cp0-reader.ts
+src/prompts/cp1-discovery.ts
+
+governing-directive.ts should contain the permanent Memoria Mundi governing principles:
+
+- Make history easy to understand, not simplistic.
+- Make it interesting without making things up.
+- Evidence-driven, narratively compelling, globally aware without artificial representational equality.
+- Empirical, classical and conventional historical approach in the broad historiographical sense.
+- Do not silently impose a postmodern, Marxist, nationalist, providential, identity-centered, civilizational, progressive or declensionist master framework.
+- Political, military, diplomatic, economic, religious, intellectual, social, cultural, technological, environmental and demographic history should interact naturally.
+- Marginalized groups are included according to demonstrated historical relevance and surviving evidence, not quotas.
+- Kings, generals, elites, institutions, wars and states are not artificially minimized.
+- Distinguish:
+  secure
+  probable
+  plausible but disputed
+  speculative
+  later tradition
+- Historical coherence takes precedence over inherited architecture.
+- CP0 is a hypothesis, not an authority.
+- Do not compress merely to meet chapter/page/volume counts.
+- Ordinary life must be evidence-based.
+- Do not invent composite historical characters.
+- Geography should explain constraints and decisions.
+- Treat religious beliefs seriously as historical beliefs without affirming theological claims as historical facts or reducing religion automatically to material interest.
+- Surviving evidence is not identical to historical importance.
+- Global synchronization must distinguish direct connection, indirect connection, parallel development and pure simultaneity.
+- The eventual narration should explain why events mattered, what alternatives contemporaries perceived, how institutions functioned, and how historians know what they claim.
+
+CP0 READER
+
+Create:
+
+src/agents/cp0-reader.ts
+
+Input should contain:
+- raw CP0 text
+- source filename
+- optional expected volume number
+
+The agent must:
+
+- read CP0 as a preliminary hypothesis
+- extract inherited identity
+- identify strengths
+- identify weaknesses
+- identify boundary problems
+- identify regional problems
+- identify structural problems
+- issue a provisional verdict
+
+It must output CP0Assessment using the existing Zod schema.
+
+The CP0 Reader must NOT redesign the volume yet.
+It diagnoses CP0.
+
+CP1 DISCOVERY HISTORIAN
+
+Create:
+
+src/agents/cp1-discovery.ts
+
+Input:
+- approved/validated CP0Assessment
+- original raw CP0 text
+- adjacent volume context if supplied
+- governing directive
+
+Output:
+CP1Discovery using the existing strict schema.
+
+CRITICAL INSTRUCTION:
+
+The CP1 agent must independently investigate all A-T categories.
+
+It must not merely expand the CP0 chapter list.
+
+It must treat every section as a genuine historical discovery task.
+
+Its instructions must explicitly include the full A-T requirements:
+
+A chronology
+B geographic architecture
+C states/peoples/institutions
+D individuals
+E political/diplomatic
+F military
+G economy/material
+H religion/ideas
+I literature/art/science/technology
+J Average Joe
+K geography/environment
+L primary-source environment
+M historiography
+N misconceptions
+O mysteries
+P deep dives
+Q flourishes/marginalia
+R visual architecture
+S global synchronization
+T transition
+
+For Q Flourishes specifically instruct:
+
+Do not return generic categories such as:
+"interesting artifacts"
+"food"
+"unusual laws"
+
+Return actual volume-specific provisional candidates and state:
+- what the item is
+- why it is memorable
+- what historical question it helps answer
+- what evidence is needed
+- what could make it indefensible
+
+For P Deep Dives:
+Every candidate must teach the reader how a larger historical system worked.
+
+For J Average Joe:
+Identify actual evidentiary environments.
+Do not invent a generic farmer/soldier/sailor if the evidence cannot support reconstruction.
+
+For L Primary Sources:
+Identify source deserts, hostile outsiders, later sources mistaken for contemporary evidence, archaeological evidence, scientific evidence and quantitative datasets where applicable.
+
+For M Historiography:
+Identify actual disputes, competing interpretations, evidence driving the dispute and what remains unresolved.
+
+For S Synchronization:
+Explicitly label each relationship:
+direct
+indirect
+parallel
+simultaneity
+
+DEPTH RULE
+
+The CP1 agent should prefer specificity over brevity.
+
+A section that could be copied into another historical volume is a failure.
+
+Do not optimize for equal section lengths.
+
+STATE PERSISTENCE
+
+Create:
+
+src/services/volume-state-store.ts
+
+Use filesystem JSON persistence for v0.1.
+
+Functions:
+- createVolumeState
+- loadVolumeState
+- saveVolumeState
+- updateVolumeState
+- volumeStateExists
+
+Store under:
+
+volumes/<volumeId>/state.json
+
+Also store checkpoint snapshots:
+
+volumes/<volumeId>/cp0.json
+volumes/<volumeId>/cp1.json
+volumes/<volumeId>/cp1-completeness.json
+
+Use atomic writes if practical:
+write temporary file then rename.
+
+Never silently overwrite an approved volume without an explicit force option.
+
+PIPELINE
+
+Create:
+
+src/director/run-cp0-cp1.ts
+
+Function:
+
+runCp0Cp1({
+  volumeId,
+  sourceFile,
+  rawCp0Text,
+  expectedVolumeNumber?,
+  adjacentVolumeContext?,
+  force?
+})
+
+Workflow:
+
+1. Create/load VolumeState.
+2. Run CP0 Reader.
+3. Validate CP0 against schema.
+4. Save cp0.json.
+5. Update state to cp0_ingested.
+6. Run CP1 Discovery Historian.
+7. Validate CP1 schema.
+8. Run deterministic completeness checker.
+9. Save cp1.json.
+10. Save cp1-completeness.json.
+11. If objective completeness failures exist:
+    - do NOT mark CP1 approved
+    - update status appropriately
+    - return failure information
+12. If structurally complete:
+    - update state to cp1_audit
+    - semantic audit remains pending for Task 5
+
+Do not automatically retry semantic quality yet.
+Task 5 will implement that.
+
+INPUT FILE SERVICE
+
+Create:
+
+src/services/cp0-input.ts
+
+For v0.1 support:
+- .txt
+- .md
+
+Return normalized UTF-8 text.
+
+Design the interface so .docx can be added later without changing the Director API.
+
+CLI
+
+Create:
+
+src/cli/run-volume.ts
+
+Usage:
+
+npm run volume -- --volume volume_04 --file ./input/volume_04_cp0.txt
+
+Add package.json script:
+
+"volume": appropriate command
+
+The CLI should:
+
+- verify OPENAI_API_KEY exists
+- read input
+- run CP0 → CP1
+- print concise progress:
+  CP0: complete
+  CP1: complete
+  CP1 completeness: PASS/FAIL
+  state path
+
+Do not print the full historical output to the terminal.
+
+MOCK MODE
+
+This is important for testing without spending API credits.
+
+Create an agent abstraction/interface allowing tests to inject mock CP0 and CP1 outputs.
+
+Tests must NOT call the real OpenAI API.
+
+TESTS
+
+Add tests for:
+
+1. CP0 output saves to the correct volume directory.
+2. CP1 output saves to the correct volume directory.
+3. State advances:
+   cp0_ingested → cp1_audit
+   when completeness passes.
+4. Missing flourishes causes completeness failure.
+5. Failed completeness does not advance to cp1_audit.
+6. Existing approved volume cannot be silently overwritten.
+7. force option permits explicit rerun where appropriate.
+8. .txt CP0 input loads correctly.
+9. .md CP0 input loads correctly.
+10. unsupported input extension produces a useful error.
+11. Mock mode performs the entire CP0 → CP1 flow without an API key.
+12. No test performs a network/API request.
+
+DOCUMENTATION
+
+Add to README:
+
+## Architecture
+
+Explain:
+- deterministic Director
+- AI specialists
+- canonical JSON state
+- quality gates
+- current implemented pipeline
+
+Add:
+
+## Current Status
+
+Schemas: complete
+Quality system: complete
+CP0 Reader: implemented
+CP1 Discovery: implemented
+CP1 semantic audit: not yet implemented
+CP2-CP4: not yet implemented
+Notion: not yet implemented
+Zotero: not yet implemented
+
+VALIDATION
+
+Run:
+
+npm run typecheck
+npm test
+npm run build
+
+Do NOT run a real OpenAI request yet.
+
+Do not require OPENAI_API_KEY for normal test/build commands.
+
+At the end summarize:
+
+- files created
+- agent architecture
+- model configuration
+- persistence behavior
+- CLI usage
+- tests passed
+- confirmation that zero real API calls were made
+
+Do not start Task 5.

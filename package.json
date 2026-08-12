@@ -9,7 +9,8 @@
     "build": "tsc",
     "start": "node dist/src/index.js",
     "test": "node --import tsx --test tests/**/*.test.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "volume": "tsx src/cli/run-volume.ts"
   },
   "dependencies": {
     "@openai/agents": "^0.15.0",
